@@ -17,7 +17,7 @@ export const villes: Ville[] = [
     slug: 'les-issambres',
     name: 'Les Issambres',
     title: "Activités nautiques aux Issambres — comptoir La Gaillarde -10 %",
-    description: "Que faire aux Issambres côté mer ? Kayak, paddle, ski nautique, parachute ascensionnel, bateau sans permis : tout se réserve au comptoir unique de la plage de La Gaillarde, avec 10 % de remise immédiate. Bon offrable, paiement sur place. Tél 06 50 26 94 75.",
+    description: "Que faire aux Issambres côté mer ? Kayak, paddle, ski nautique, parachute ascensionnel, bateau sans permis : tout se réserve au comptoir unique de la plage de La Gaillarde, avec 10 % de remise immédiate. Bon offrable, paiement sur place. Tél 07 69 95 38 31.",
     h1: "Activités nautiques aux Issambres — réservez au comptoir de La Gaillarde (-10 %)",
     contentHtml: `<h2>Les Issambres, le port d'attache du Pass Nautique</h2>
 <p>Les Issambres, c'est ici que tout commence. Le comptoir Pass Nautique se trouve directement sur le sable, à la plage de <strong>La Gaillarde</strong>. Vous n'avez pas à chercher loin : vous êtes déjà au bon endroit.</p>
@@ -43,12 +43,12 @@ export const villes: Ville[] = [
 <h2>Comment profiter des 10 % au comptoir de La Gaillarde</h2>
 <p>Le principe est simple. Tout se réserve et se paie <strong>sur place</strong>, au comptoir unique de La Gaillarde, aux Issambres. Pas de réservation en ligne. Vous passez, vous choisissez, vous payez.</p>
 <p>À chaque passage au comptoir, vous obtenez <strong>10 % de remise immédiate</strong> sur tout le catalogue. Vous repartez avec un bon à utiliser sur la base qui opère l'activité. Ce bon n'est pas figé à l'heure près, et il est <strong>offrable</strong> : idéal comme cadeau.</p>
-<p>Une question avant de venir ? Appelez le <strong>06 50 26 94 75</strong>. On vous oriente vers l'activité qui vous va, et vous passez au comptoir de La Gaillarde quand vous voulez.</p>`,
+<p>Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>. On vous oriente vers l'activité qui vous va, et vous passez au comptoir de La Gaillarde quand vous voulez.</p>`,
     faq: [
       { question: "Où se trouve le comptoir Pass Nautique aux Issambres ?", answer: "Directement sur le sable, à la plage de La Gaillarde, aux Issambres. C'est le comptoir unique du réseau : c'est ici que vous réservez et payez toutes les activités.", answered: true },
       { question: "Quelles activités puis-je faire à la plage de La Gaillarde ?", answer: "En location libre sur place : kayak, paddle, paddle géant, pédalo, trottinettes des mers, paddles électriques et scooter sous-marin. Côté port des Issambres, on ajoute ski nautique, wakeboard, bouées tractées, bateau sans permis et balade en bateau avec skipper.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "En passant au comptoir de La Gaillarde. La remise de 10 % s'applique immédiatement sur tout le catalogue, et vous repartez avec un bon à utiliser sur la base qui opère l'activité.", answered: true },
-      { question: "Peut-on réserver en ligne ?", answer: "Non. Tout se réserve et se paie sur place, au comptoir unique de La Gaillarde. Pour toute question, appelez le 06 50 26 94 75.", answered: true },
+      { question: "Peut-on réserver en ligne ?", answer: "Non. Tout se réserve et se paie sur place, au comptoir unique de La Gaillarde. Pour toute question, appelez le 07 69 95 38 31.", answered: true },
       { question: "Le bon peut-il être offert en cadeau ?", answer: "Oui. Le bon obtenu au comptoir n'est pas figé à l'heure près et il est offrable : c'est une bonne idée de cadeau pour une activité nautique dans l'Est-Var.", answered: true },
     ],
   },
@@ -56,7 +56,7 @@ export const villes: Ville[] = [
     slug: 'sainte-maxime',
     name: 'Sainte-Maxime',
     title: "Activités nautiques à Sainte-Maxime | −10 % La Gaillarde",
-    description: "Envie d'activités nautiques à Sainte-Maxime ? Ski nautique, wakeboard, parachute ascensionnel, bouées, paddle : tout se réserve au comptoir unique de La Gaillarde (aux Issambres) avec −10 % de remise immédiate. Bon offrable, non daté. Tél 06 50 26 94 75.",
+    description: "Envie d'activités nautiques à Sainte-Maxime ? Ski nautique, wakeboard, parachute ascensionnel, bouées, paddle : tout se réserve au comptoir unique de La Gaillarde (aux Issambres) avec −10 % de remise immédiate. Bon offrable, non daté. Tél 07 69 95 38 31.",
     h1: "Activités nautiques à Sainte-Maxime — réservez au comptoir de La Gaillarde (−10 %)",
     contentHtml: `<h2>Sainte-Maxime, la station familiale du golfe de Saint-Tropez</h2>
 <p>Sainte-Maxime tient une place à part sur la côte varoise. Posée sur la rive nord du golfe de Saint-Tropez, elle regarde Saint-Tropez droit dans les yeux, de l'autre côté de la baie. Ici, on vient en famille, souvent depuis des générations. C'est un grand classique des vacances dans le Var.</p>
@@ -68,11 +68,11 @@ export const villes: Ville[] = [
 
 <h2>Comment profiter des −10 % au comptoir de La Gaillarde</h2>
 <p>Tout se réserve et se règle au même endroit : le <strong>comptoir unique de la Base nautique de La Gaillarde</strong>, sur la plage, aux Issambres. Vous passez, vous choisissez vos activités, vous payez sur place. Ce simple passage déclenche <strong>10 % de remise immédiate</strong> sur tout le catalogue du réseau nautique de l'Est-Var, d'Agay à Pampelonne.</p>
-<p>Pas de réservation en ligne, pas de compte à créer. Vous repartez avec un <strong>bon</strong> et une facture. Le bon n'est pas daté à l'heure près : vous fixez votre journée comme vous voulez, et il est <strong>offrable</strong> — idéal pour un cadeau ou une surprise de fin de séjour. Chaque activité est ensuite honorée sur la base qui l'opère. Vous pouvez régler plusieurs activités et plusieurs personnes en un seul passage, la remise s'appliquant à chaque ligne. Une question avant de venir ? Le comptoir répond au <strong>06 50 26 94 75</strong>.</p>`,
+<p>Pas de réservation en ligne, pas de compte à créer. Vous repartez avec un <strong>bon</strong> et une facture. Le bon n'est pas daté à l'heure près : vous fixez votre journée comme vous voulez, et il est <strong>offrable</strong> — idéal pour un cadeau ou une surprise de fin de séjour. Chaque activité est ensuite honorée sur la base qui l'opère. Vous pouvez régler plusieurs activités et plusieurs personnes en un seul passage, la remise s'appliquant à chaque ligne. Une question avant de venir ? Le comptoir répond au <strong>07 69 95 38 31</strong>.</p>`,
     faq: [
-      { question: "Peut-on réserver des activités nautiques pour Sainte-Maxime en ligne ?", answer: "Non. La réservation se fait uniquement au comptoir de la Base nautique de La Gaillarde, sur la plage des Issambres. Vous passez, vous réglez sur place et vous repartez avec votre bon et votre facture. Ce passage au comptoir donne 10 % de remise immédiate sur tout le catalogue du réseau, d'Agay à Pampelonne. Renseignements au 06 50 26 94 75.", answered: true },
+      { question: "Peut-on réserver des activités nautiques pour Sainte-Maxime en ligne ?", answer: "Non. La réservation se fait uniquement au comptoir de la Base nautique de La Gaillarde, sur la plage des Issambres. Vous passez, vous réglez sur place et vous repartez avec votre bon et votre facture. Ce passage au comptoir donne 10 % de remise immédiate sur tout le catalogue du réseau, d'Agay à Pampelonne. Renseignements au 07 69 95 38 31.", answered: true },
       { question: "Quelles activités nautiques peut-on faire dans le secteur de Sainte-Maxime ?", answer: "Le golfe de Saint-Tropez concentre beaucoup de sensations en mer : ski nautique, wakeboard, bouées tractées et parachute ascensionnel, ainsi que pédalo, kayak, paddle et paddle géant pour un moment plus doux. Le catalogue du réseau propose aussi bateau sans permis, balade avec skipper, trottinettes des mers, scooter sous-marin et le parc aquatique géant. Le tout se réserve au comptoir de La Gaillarde, avec 10 % de remise.", answered: true },
-      { question: "Où réserve-t-on pour bénéficier de la remise de 10 % ?", answer: "Au comptoir unique de la Base nautique de La Gaillarde, aux Issambres. C'est ce passage sur place qui déclenche les 10 % de remise immédiate sur l'ensemble du catalogue. Vous pouvez régler plusieurs activités et plusieurs personnes en une seule fois. Le comptoir se trouve directement sur la plage ; pour préparer votre venue, appelez le 06 50 26 94 75.", answered: true },
+      { question: "Où réserve-t-on pour bénéficier de la remise de 10 % ?", answer: "Au comptoir unique de la Base nautique de La Gaillarde, aux Issambres. C'est ce passage sur place qui déclenche les 10 % de remise immédiate sur l'ensemble du catalogue. Vous pouvez régler plusieurs activités et plusieurs personnes en une seule fois. Le comptoir se trouve directement sur la plage ; pour préparer votre venue, appelez le 07 69 95 38 31.", answered: true },
       { question: "Le bon peut-il être offert et utilisé un autre jour ?", answer: "Oui. Le bon obtenu au comptoir n'est pas daté à l'heure près : vous choisissez votre journée librement, sur la base qui opère l'activité. Il est aussi offrable, ce qui en fait un cadeau pratique pour un anniversaire ou une fin de vacances. La remise de 10 % s'applique sur tout le catalogue du réseau, d'Agay à Pampelonne.", answered: true },
     ],
   },
@@ -98,15 +98,15 @@ export const villes: Ville[] = [
 <h2>Sur place à Roquebrune-sur-Argens, en dehors des horaires du comptoir</h2>
 <p>Si vous logez à Roquebrune-sur-Argens ou près du lac de l'Aréna, un rendez-vous d'achat est aussi possible directement sur place, <strong>tôt le matin (7h30-8h30)</strong> ou <strong>en soirée après 19h</strong>, en dehors des horaires du comptoir de La Gaillarde. Ce rendez-vous se prend uniquement par téléphone.</p>
 
-<p>Une question avant de venir ? Appelez le <strong>06 50 26 94 75</strong>.</p>`,
+<p>Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>`,
     faq: [
       { question: "Quelle activité nautique faire à Roquebrune-sur-Argens ?", answer: "Le grand rendez-vous est le parc aquatique géant du lac de l'Aréna : jeux gonflables, tour de saut de 12 m dès 8 ans, espace enfants de 2 à 8 ans, accrobranche, tyrolienne, trampolines, ainsi que pédalos, kayaks et paddles. Tout se réserve au comptoir de La Gaillarde, aux Issambres, avec 10 % de remise.", answered: true },
       { question: "Où réserve-t-on les activités de Roquebrune-sur-Argens ?", answer: "Au comptoir de La Gaillarde, sur la plage, aux Issambres, sur la commune de Roquebrune-sur-Argens. C'est le point unique de réservation et de paiement du réseau, d'Agay à Pampelonne. Vous y obtenez 10 % de remise immédiate, puis vous vous rendez sur la base avec votre bon.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "Passez au comptoir de La Gaillarde. La remise de 10 % s'applique immédiatement sur tout le catalogue, parc aquatique de l'Aréna inclus. Il n'y a aucune réservation en ligne.", answered: true },
-      { question: "À partir de quel âge peut-on profiter du parc aquatique ?", answer: "Il y a un espace pour les 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, confirmez au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: true },
+      { question: "À partir de quel âge peut-on profiter du parc aquatique ?", answer: "Il y a un espace pour les 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, confirmez au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: true },
       { question: "Le bon peut-il être offert ?", answer: "Oui. Le bon remis au comptoir est offrable et n'est pas daté à l'heure près. Vous, ou la personne à qui vous l'offrez, l'utilisez plus tard sur la base qui opère l'activité.", answered: true },
       { question: "Y a-t-il un parking sur place au lac de l'Aréna ?", answer: "Oui, un grand parking gratuit est disponible sur place, à Roquebrune-sur-Argens, avec restauration 7j/7, tables de pique-nique, vestiaires et casiers.", answered: true },
-      { question: "Peut-on acheter sur place à Roquebrune-sur-Argens sans passer par le comptoir de La Gaillarde ?", answer: "Oui, sur rendez-vous. En dehors des horaires du comptoir de La Gaillarde, un rendez-vous d'achat est possible directement à Roquebrune-sur-Argens, tôt le matin (7h30-8h30) ou après 19h le soir. Ce rendez-vous se prend uniquement par téléphone, au 06 50 26 94 75.", answered: true },
+      { question: "Peut-on acheter sur place à Roquebrune-sur-Argens sans passer par le comptoir de La Gaillarde ?", answer: "Oui, sur rendez-vous. En dehors des horaires du comptoir de La Gaillarde, un rendez-vous d'achat est possible directement à Roquebrune-sur-Argens, tôt le matin (7h30-8h30) ou après 19h le soir. Ce rendez-vous se prend uniquement par téléphone, au 07 69 95 38 31.", answered: true },
     ],
   },
   {
@@ -127,13 +127,13 @@ export const villes: Ville[] = [
 <h2>Comment profiter des -10 % au comptoir de La Gaillarde</h2>
 <p>Tout se réserve à un seul endroit : le <strong>comptoir unique de Pass Nautique Var</strong>, sur la plage de la Base de La Gaillarde, aux Issambres. Pas de réservation en ligne, pas de compte à créer. On passe, on choisit, on paie sur place.</p>
 <p>Et au comptoir, vous gagnez <strong>10 % de remise immédiate</strong> sur tout le catalogue du réseau. Vous repartez avec un <strong>bon à utiliser sur la base qui opère votre activité</strong>. Ce bon n'est pas figé à l'heure près : vous choisissez votre créneau ensuite. Il est aussi <strong>offrable</strong> — un beau cadeau à glisser à quelqu'un qui aime la mer.</p>
-<p>Une question sur une activité, une envie précise ? Appelez le <strong>06 50 26 94 75</strong>. On vous oriente vers ce qui vous correspond, et on vous attend au comptoir de La Gaillarde pour bloquer votre remise.</p>`,
+<p>Une question sur une activité, une envie précise ? Appelez le <strong>07 69 95 38 31</strong>. On vous oriente vers ce qui vous correspond, et on vous attend au comptoir de La Gaillarde pour bloquer votre remise.</p>`,
     faq: [
       { question: "Où réserver mes activités nautiques quand je suis à Fréjus ?", answer: "Toutes les activités du réseau se réservent au comptoir unique de Pass Nautique Var, sur la plage de la Base de La Gaillarde, aux Issambres. C'est le seul point de réservation, et il donne droit à 10 % de remise immédiate sur tout le catalogue.", answered: true },
       { question: "Quelles activités puis-je faire dans le secteur de Fréjus ?", answer: "En mer : ski nautique, wakeboard, bouées tractées, parachute ascensionnel, kayak, paddle et pédalo. Tout proche, à Roquebrune-sur-Argens, le parc aquatique géant du lac de l'Aréna avec ses structures gonflables sur l'eau.", answered: true },
       { question: "Peut-on réserver en ligne ?", answer: "Non. La réservation et le paiement se font sur place, au comptoir de La Gaillarde. C'est justement ce passage au comptoir qui déclenche les 10 % de remise sur toutes les activités.", answered: true },
       { question: "Le bon a-t-il une date et une heure fixes ?", answer: "Non. Vous repartez avec un bon à utiliser sur la base qui opère votre activité, sans horaire imposé à l'avance. Il est aussi offrable : c'est une idée de cadeau pour un proche qui aime la mer.", answered: true },
-      { question: "Comment avoir un renseignement avant de venir ?", answer: "Appelez le 06 50 26 94 75. On vous oriente vers l'activité qui vous convient, puis rendez-vous au comptoir de La Gaillarde, aux Issambres, pour réserver et bénéficier des 10 %.", answered: true },
+      { question: "Comment avoir un renseignement avant de venir ?", answer: "Appelez le 07 69 95 38 31. On vous oriente vers l'activité qui vous convient, puis rendez-vous au comptoir de La Gaillarde, aux Issambres, pour réserver et bénéficier des 10 %.", answered: true },
     ],
   },
   {
@@ -159,13 +159,13 @@ export const villes: Ville[] = [
 <p>Le principe est simple, et il n'y a pas de réservation en ligne. Tout passe par le comptoir unique installé sur la plage de la Base de La Gaillarde, aux Issambres.</p>
 <p>Vous venez au comptoir, vous choisissez votre activité, vous réservez et payez sur place. En passant par le comptoir, vous obtenez <strong>10 % de remise immédiate sur tout le catalogue</strong>. Vous repartez avec un bon à utiliser sur la base qui opère l'activité.</p>
 <p>Ce bon n'est pas figé à l'heure près : vous choisissez votre créneau ensuite. Et comme il est <strong>offrable</strong>, c'est aussi une belle idée cadeau pour un proche en vacances à Saint-Raphaël.</p>
-<p>Une question, un conseil sur l'activité qui vous conviendra le mieux ? Appelez le <strong>06 50 26 94 75</strong>. On vous oriente, et on vous attend au comptoir de La Gaillarde.</p>`,
+<p>Une question, un conseil sur l'activité qui vous conviendra le mieux ? Appelez le <strong>07 69 95 38 31</strong>. On vous oriente, et on vous attend au comptoir de La Gaillarde.</p>`,
     faq: [
       { question: "Où réserver les activités nautiques quand on séjourne à Saint-Raphaël ?", answer: "Toutes les activités se réservent au comptoir unique de la Base de La Gaillarde, aux Issambres. Il n'y a pas de réservation en ligne : vous venez sur place, vous choisissez, et vous repartez avec votre bon.", answered: true },
       { question: "Y a-t-il une remise sur les activités ?", answer: "Oui. En réservant directement au comptoir de La Gaillarde, vous bénéficiez de 10 % de remise immédiate sur tout le catalogue du réseau.", answered: true },
       { question: "Quelles activités nautiques puis-je faire depuis Saint-Raphaël ?", answer: "Parachute ascensionnel, ski nautique, wakeboard, baby-ski, bouées tractées, bateau sans permis, balade avec skipper, kayak, paddle, paddle géant, pédalo, trottinettes des mers, scooter sous-marin, et le parc aquatique géant du lac de l'Aréna à Roquebrune-sur-Argens.", answered: true },
       { question: "Le bon d'activité peut-il être offert en cadeau ?", answer: "Oui. Le bon obtenu au comptoir est offrable et n'est pas figé à l'heure près : le créneau se choisit ensuite. C'est une idée cadeau simple pour un proche en vacances à Saint-Raphaël.", answered: true },
-      { question: "Comment avoir un conseil avant de réserver ?", answer: "Appelez le 06 50 26 94 75. On vous oriente vers l'activité la plus adaptée, puis vous finalisez au comptoir de La Gaillarde avec vos 10 % de remise.", answered: true },
+      { question: "Comment avoir un conseil avant de réserver ?", answer: "Appelez le 07 69 95 38 31. On vous oriente vers l'activité la plus adaptée, puis vous finalisez au comptoir de La Gaillarde avec vos 10 % de remise.", answered: true },
     ],
   },
   {
@@ -190,13 +190,13 @@ export const villes: Ville[] = [
 <p>Le principe est simple, et c'est ce qui rend Pass Nautique Var différent. Il n'y a <strong>aucune réservation en ligne</strong>. Tout se passe à un seul endroit : le <strong>comptoir unique de la Base de La Gaillarde, aux Issambres</strong>, directement sur la plage.</p>
 <p>Vous passez au comptoir, vous choisissez votre activité parmi tout le catalogue du réseau, et vous réservez sur place. Le simple fait de passer par le comptoir vous donne <strong>10 % de remise immédiate</strong> sur tout le catalogue. Pas de code, pas de condition compliquée : la remise est appliquée au comptoir, point.</p>
 <p>Vous repartez avec un <strong>bon à utiliser sur la base qui opère l'activité</strong>. Ce bon n'est pas figé à l'heure près, et il est <strong>offrable</strong> : parfait pour un cadeau ou pour caler la date selon la météo et vos envies. Une seule adresse, une seule visite, et tout le nautique de l'Est-Var devient accessible, moins cher.</p>
-<p>Une question avant de venir ? Appelez le <strong>06 50 26 94 75</strong>.</p>`,
+<p>Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>`,
     faq: [
       { question: "Peut-on réserver des activités nautiques pour Agay directement en ligne ?", answer: "Non. Toutes les activités du réseau se réservent et se paient sur place, au comptoir unique de la Base de La Gaillarde, aux Issambres. Passer par le comptoir vous donne 10 % de remise immédiate sur tout le catalogue.", answered: true },
       { question: "Quelles activités nautiques faire au départ du secteur d'Agay ?", answer: "Le bateau sans permis et la balade en bateau avec skipper sont idéaux pour longer la côte rouge de l'Estérel. Tout le reste du catalogue du réseau reste accessible, ainsi que le parc aquatique géant du lac de l'Aréna à Roquebrune-sur-Argens non loin.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "La remise de 10 % est appliquée automatiquement dès que vous réservez au comptoir de La Gaillarde, aux Issambres. Aucun code ni condition compliquée : vous repartez avec un bon à utiliser sur la base qui opère l'activité.", answered: true },
       { question: "Le bon est-il offrable et peut-on choisir la date plus tard ?", answer: "Oui. Le bon remis au comptoir est offrable, idéal pour un cadeau. Il n'est pas figé à l'heure près, ce qui vous laisse caler la date selon la météo et vos envies.", answered: true },
-      { question: "Où se trouve le comptoir et comment le contacter ?", answer: "Le comptoir unique est sur la plage de la Base de La Gaillarde, aux Issambres. Pour toute question, appelez le 06 50 26 94 75.", answered: true },
+      { question: "Où se trouve le comptoir et comment le contacter ?", answer: "Le comptoir unique est sur la plage de la Base de La Gaillarde, aux Issambres. Pour toute question, appelez le 07 69 95 38 31.", answered: true },
     ],
   },
   {
@@ -216,14 +216,14 @@ export const villes: Ville[] = [
 <h2>Comment profiter des -10 % au comptoir de La Gaillarde</h2>
 <p>Tout se réserve et se paie au même endroit : le comptoir unique de la Base de La Gaillarde, sur la plage, aux Issambres. Il n'y a pas de réservation en ligne, et c'est voulu. Vous passez sur place, on vous explique chaque activité, on vous conseille selon l'âge et l'envie, et vous repartez avec votre bon.</p>
 <p>Le passage au comptoir donne <strong>10 % de remise immédiate sur tout le catalogue</strong>. Le bon n'est pas figé à l'heure près : vous choisissez votre créneau ensuite, et il est offrable, idéal pour un cadeau. Vous l'utilisez directement sur la base qui opère l'activité, quelque part entre Agay et Pampelonne.</p>
-<p>Une question avant de venir, ou envie de préparer votre journée ? Appelez le <strong>06 50 26 94 75</strong>. Depuis Saint-Aygulf, le réflexe est simple : un seul comptoir, tout le réseau, et 10 % de moins.</p>`,
+<p>Une question avant de venir, ou envie de préparer votre journée ? Appelez le <strong>07 69 95 38 31</strong>. Depuis Saint-Aygulf, le réflexe est simple : un seul comptoir, tout le réseau, et 10 % de moins.</p>`,
     faq: [
       { question: "Où réserver une activité nautique quand on est à Saint-Aygulf ?", answer: "Au comptoir unique de la Base de La Gaillarde, sur la plage, aux Issambres. Tout le catalogue du réseau nautique de l'Est-Var s'y réserve et s'y paie sur place, avec 10 % de remise immédiate. Il n'y a pas de réservation en ligne.", answered: true },
       { question: "Quelles activités nautiques peut-on faire près de Saint-Aygulf ?", answer: "Tout le catalogue est à portée : parc aquatique géant du lac de l'Aréna, parachute ascensionnel, ski nautique, wakeboard, bouées tractées, kayak, paddle, paddle géant, pédalo, bateau sans permis, balade avec skipper, trottinettes des mers et scooter sous-marin.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "La remise de 10 % est automatique dès que vous passez au comptoir de La Gaillarde aux Issambres. Vous repartez avec un bon à utiliser sur la base qui opère l'activité choisie.", answered: true },
       { question: "Le bon d'activité est-il offrable ?", answer: "Oui. Le bon n'est pas daté à l'heure près : vous choisissez votre créneau ensuite. Il est parfaitement offrable, ce qui en fait une bonne idée de cadeau.", answered: true },
       { question: "Y a-t-il des activités adaptées aux familles à Saint-Aygulf ?", answer: "Oui. Saint-Aygulf est une station très familiale, et le réseau propose notamment le parc aquatique géant du lac de l'Aréna, le kayak, le paddle et le pédalo, faciles à partager en famille. Le comptoir vous conseille selon les envies de chacun.", answered: true },
-      { question: "Comment contacter Pass Nautique Var ?", answer: "Par téléphone au 06 50 26 94 75 pour préparer votre journée ou poser vos questions avant de passer au comptoir de La Gaillarde.", answered: true },
+      { question: "Comment contacter Pass Nautique Var ?", answer: "Par téléphone au 07 69 95 38 31 pour préparer votre journée ou poser vos questions avant de passer au comptoir de La Gaillarde.", answered: true },
     ],
   },
   {
@@ -251,14 +251,14 @@ export const villes: Ville[] = [
 <h3>Le comptoir unique de La Gaillarde : -10 % sur tout</h3>
 <p>Le principe est simple et sans piège. Il n'y a <strong>pas de réservation en ligne</strong>. Tout se réserve et se paie <strong>sur place, au comptoir unique de la Base de La Gaillarde, aux Issambres</strong>.</p>
 <p>Ce passage au comptoir vous donne <strong>10 % de remise immédiate</strong> sur l'ensemble du catalogue du réseau, activités de Pampelonne comprises. Vous repartez avec un <strong>bon</strong> à présenter sur la base qui opère votre activité. Ce bon est <strong>offrable</strong> et n'est <strong>pas figé à l'heure près</strong> : idéal pour un cadeau ou pour caler votre sortie selon la météo et vos envies.</p>
-<p>Un doute sur une activité, une envie de conseil avant de venir ? Appelez le <strong>06 50 26 94 75</strong>. On vous oriente vers ce qui colle à votre journée, votre groupe et le secteur de Pampelonne.</p>`,
+<p>Un doute sur une activité, une envie de conseil avant de venir ? Appelez le <strong>07 69 95 38 31</strong>. On vous oriente vers ce qui colle à votre journée, votre groupe et le secteur de Pampelonne.</p>`,
     faq: [
       { question: "Quelles activités nautiques peut-on faire à Pampelonne (Ramatuelle) ?", answer: "Sur le secteur de Pampelonne, une base du réseau propose paddle, paddle géant, paddles transparents, kayak, surf, scooter sous-marin et trottinettes électriques. Le reste du catalogue du réseau (parachute ascensionnel, ski nautique, bouées tractées, bateau sans permis, balade avec skipper, parc aquatique géant) reste aussi accessible via le même comptoir.", answered: true },
       { question: "Comment réserver une activité nautique à Ramatuelle ou Pampelonne ?", answer: "Il n'y a pas de réservation en ligne. Tout se réserve et se paie sur place, au comptoir unique de la Base de La Gaillarde, aux Issambres. Vous y repartez avec un bon à présenter sur la base qui opère votre activité.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "La remise de 10 % est immédiate et s'applique sur tout le catalogue du réseau dès que vous passez au comptoir unique de La Gaillarde. Aucune démarche en ligne : le passage au comptoir suffit.", answered: true },
       { question: "Le bon est-il offrable et daté ?", answer: "Oui, le bon est offrable et il n'est pas figé à l'heure près. C'est parfait pour offrir une sortie ou pour caler votre activité selon la météo et vos envies.", answered: true },
       { question: "Le paddle transparent, c'est quoi exactement ?", answer: "C'est un paddle dont la coque laisse voir le fond. Vous pagayez au-dessus de l'eau claire de Pampelonne en observant ce qui se passe sous la surface. Réservation au comptoir de La Gaillarde avec -10 %.", answered: true },
-      { question: "Quel numéro appeler pour être conseillé ?", answer: "Vous pouvez appeler le 06 50 26 94 75 pour être orienté vers l'activité qui correspond à votre journée et à votre groupe. La réservation et le paiement se font ensuite au comptoir de La Gaillarde.", answered: true },
+      { question: "Quel numéro appeler pour être conseillé ?", answer: "Vous pouvez appeler le 07 69 95 38 31 pour être orienté vers l'activité qui correspond à votre journée et à votre groupe. La réservation et le paiement se font ensuite au comptoir de La Gaillarde.", answered: true },
     ],
   },
 ];

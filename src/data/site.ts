@@ -10,8 +10,8 @@ export const site = {
   tagline: "Toutes les activités de l'Est-Var, −10 % au comptoir de La Gaillarde.",
 
   // Contact
-  phone: '06 50 26 94 75',
-  phoneIntl: '+33650269475',
+  phone: '07 69 95 38 31',
+  phoneIntl: '+33769953831',
 
   // Lieu
   place: 'Base nautique de La Gaillarde (El Moritto Plage)',

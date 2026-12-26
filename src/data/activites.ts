@@ -43,14 +43,14 @@ export const activites: Activite[] = [
 
 <h2>Où réserver ?</h2>
 <p>Au comptoir de La Gaillarde, sur la plage, aux Issambres. C'est le seul endroit pour bénéficier des 10 % de remise sur le parc aquatique du lac de l'Aréna.</p>
-<p>Une question avant de venir ? Appelez le <strong>06 50 26 94 75</strong>.</p>`,
+<p>Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>`,
     faq: [
       { question: "Où réserve-t-on le parc aquatique du lac de l'Aréna ?", answer: "Au comptoir de La Gaillarde, sur la plage, aux Issambres. C'est le point unique de réservation et de paiement du réseau. Vous y obtenez 10 % de remise immédiate, puis vous vous rendez sur place à Roquebrune-sur-Argens avec votre bon.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "Passez au comptoir de La Gaillarde. La remise de 10 % s'applique immédiatement sur tout le catalogue, parc aquatique inclus. Il n'y a aucune réservation en ligne.", answered: true },
-      { question: "À partir de quel âge peut-on accéder au parc ?", answer: "Il y a un espace pour les enfants de 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans, et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, confirmez au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: true },
+      { question: "À partir de quel âge peut-on accéder au parc ?", answer: "Il y a un espace pour les enfants de 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans, et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, confirmez au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: true },
       { question: "Le bon peut-il être offert ?", answer: "Oui. Le bon remis au comptoir est offrable. Il n'est pas daté à l'heure près, vous ou la personne à qui vous l'offrez l'utilisez plus tard sur la base qui opère l'activité.", answered: true },
       { question: "Y a-t-il un parking sur place ?", answer: "Oui, un grand parking gratuit est disponible sur place, à Roquebrune-sur-Argens.", answered: true },
-      { question: "Les casiers sont-ils gratuits et quels sont les horaires ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "Les casiers sont-ils gratuits et quels sont les horaires ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const activites: Activite[] = [
 
 <h2>Pour qui ?</h2>
 <p>Le vol se fait harnaché sous la voile, tracté par le bateau. C'est accessible à beaucoup de monde.</p>
-<p>L'âge minimum, le poids minimum et maximum, et la possibilité de voler à deux ou à trois se confirment au comptoir de La Gaillarde. Un coup de fil suffit : 06 50 26 94 75.</p>
+<p>L'âge minimum, le poids minimum et maximum, et la possibilité de voler à deux ou à trois se confirment au comptoir de La Gaillarde. Un coup de fil suffit : 07 69 95 38 31.</p>
 
 <h2>Comment réserver avec 10 % de remise</h2>
 <p>Tout se passe au comptoir de La Gaillarde, sur la plage aux Issambres. Pas de réservation en ligne.</p>
@@ -83,14 +83,14 @@ export const activites: Activite[] = [
 <h2>Le bon plan du comptoir unique</h2>
 <p>Le comptoir de La Gaillarde réunit toutes les activités nautiques et de loisirs du réseau, d'Agay à Pampelonne. Un seul passage, une seule remise, tout le catalogue.</p>
 <p>Vous pouvez ajouter d'autres activités à votre bon lors du même passage. Le tout à -10 %.</p>
-<p><strong>Passez au comptoir de La Gaillarde, aux Issambres, ou appelez le 06 50 26 94 75.</strong></p>`,
+<p><strong>Passez au comptoir de La Gaillarde, aux Issambres, ou appelez le 07 69 95 38 31.</strong></p>`,
     faq: [
       { question: "Où réserve-t-on le parachute ascensionnel ?", answer: "Au comptoir de La Gaillarde, sur la plage aux Issambres. Vous réservez et payez sur place, avec 10 % de remise immédiate. Il n'y a pas de réservation en ligne.", answered: true },
       { question: "Comment obtenir la remise de 10 % ?", answer: "En passant au comptoir de La Gaillarde. Le simple fait de réserver et payer sur place vous donne 10 % de remise immédiate sur tout le catalogue, dont le parachute ascensionnel.", answered: true },
       { question: "Où vole-t-on avec le parachute ascensionnel ?", answer: "En mer, dans le golfe de Saint-Tropez et sur l'Est-Var. L'activité est proposée sur plusieurs bases du réseau, autour des Issambres, de Sainte-Maxime et jusqu'à Cannes.", answered: true },
       { question: "Le bon peut-il être offert en cadeau ?", answer: "Oui. Le bon remis au comptoir est offrable et n'est pas daté à l'heure près. La personne choisit son moment et l'utilise sur la base qui opère le vol.", answered: true },
-      { question: "Quel est l'âge minimum et le poids requis pour voler ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
-      { question: "Peut-on voler à deux ou à trois, et se mouille-t-on ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "Quel est l'âge minimum et le poids requis pour voler ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Peut-on voler à deux ou à trois, et se mouille-t-on ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -119,15 +119,15 @@ export const activites: Activite[] = [
 <p>Tout passe par un seul point : le <strong>comptoir de la Base de La Gaillarde, aux Issambres</strong>. C'est là qu'on réserve et qu'on paie, sur place.</p>
 <p>Le passage au comptoir donne <strong>10 % de remise immédiate</strong> sur tout le catalogue. Pas de réservation en ligne, pas de détour.</p>
 <p>Vous repartez avec un <strong>bon</strong> et une facture. Le bon n'est pas daté à l'heure près : vous choisissez votre moment. Il est aussi <strong>offrable</strong> — une belle idée de cadeau pour un proche qui aime les sensations.</p>
-<p>Une question avant de venir ? Appelez le comptoir au <strong>06 50 26 94 75</strong>.</p>
+<p>Une question avant de venir ? Appelez le comptoir au <strong>07 69 95 38 31</strong>.</p>
 
 <h2>Le matériel</h2>
 <p>Les sessions sont encadrées. Le détail du matériel fourni, le nombre de séances pour tenir debout et les conditions précises se confirment directement au comptoir. On vous oriente vers l'activité qui vous convient.</p>`,
     faq: [
       { question: "Quelle est la différence entre ski nautique et wakeboard ?", answer: "Le ski nautique se pratique sur deux skis, un pied sur chacun. Le wakeboard utilise une planche unique, les pieds placés en travers, pour sauter sur la vague du bateau.", answered: true },
-      { question: "À partir de quel âge un enfant peut-il commencer ?", answer: "Le baby-ski est réservé aux enfants de moins de 10 ans : c'est la première approche avant de passer au ski nautique ou au wakeboard classique. L'âge minimum exact au sein de cette tranche se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: true },
-      { question: "Combien de séances faut-il pour tenir debout ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
-      { question: "Le matériel est-il fourni ?", answer: "Le détail du matériel fourni se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "À partir de quel âge un enfant peut-il commencer ?", answer: "Le baby-ski est réservé aux enfants de moins de 10 ans : c'est la première approche avant de passer au ski nautique ou au wakeboard classique. L'âge minimum exact au sein de cette tranche se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: true },
+      { question: "Combien de séances faut-il pour tenir debout ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Le matériel est-il fourni ?", answer: "Le détail du matériel fourni se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
       { question: "Comment obtenir les 10 % de remise ?", answer: "Rendez-vous au comptoir de la Base de La Gaillarde, aux Issambres. Vous réservez et payez sur place, avec 10 % de remise immédiate sur tout le catalogue. Aucune réservation en ligne.", answered: true },
       { question: "Peut-on offrir une session en cadeau ?", answer: "Oui. Vous repartez du comptoir avec un bon, offrable et non daté à l'heure près. La personne choisit son moment pour venir glisser.", answered: true },
     ],
@@ -158,15 +158,15 @@ export const activites: Activite[] = [
 <p>Vous recevez un bon et une facture. Le bon n'est pas daté à l'heure près : vous choisissez votre moment plus tard, directement sur la base qui opère l'activité. Et bonne nouvelle, <strong>le bon est offrable</strong> — parfait comme cadeau.</p>
 
 <h2>Où se trouve le comptoir</h2>
-<p>Le comptoir est installé sur la plage de la Base de La Gaillarde, aux Issambres, dans le Var. Une question avant de venir ? Appelez le <strong>06 50 26 94 75</strong>.</p>
+<p>Le comptoir est installé sur la plage de la Base de La Gaillarde, aux Issambres, dans le Var. Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>
 <p>Âge minimum pour piloter, zone de navigation autorisée, carburant, durée : ces détails se confirment au comptoir, selon la formule choisie.</p>`,
     faq: [
       { question: "Faut-il un permis pour la location de bateau sans permis ?", answer: "Non. Pour cette catégorie de location, aucun permis n'est requis. Vous pilotez vous-même après un briefing donné au départ.", answered: true },
       { question: "Quelle est la différence entre le bateau sans permis et la balade avec skipper ?", answer: "Avec le bateau sans permis, vous pilotez vous-même. Avec la balade encadrée, un skipper tient la barre et vous êtes passager.", answered: true },
-      { question: "Combien de personnes peuvent monter à bord de la balade avec skipper ?", answer: "Le nombre de places dépend du bateau utilisé ce jour-là. Confirmez la capacité au comptoir de La Gaillarde avant de réserver : 06 50 26 94 75.", answered: false },
+      { question: "Combien de personnes peuvent monter à bord de la balade avec skipper ?", answer: "Le nombre de places dépend du bateau utilisé ce jour-là. Confirmez la capacité au comptoir de La Gaillarde avant de réserver : 07 69 95 38 31.", answered: false },
       { question: "Comment obtenir les 10 % de remise ?", answer: "En passant au comptoir de La Gaillarde, aux Issambres. Vous réservez et payez sur place, et la remise de 10 % s'applique immédiatement sur tout le catalogue. Il n'y a pas de réservation en ligne.", answered: true },
       { question: "Le bon peut-il être offert en cadeau ?", answer: "Oui. Le bon est offrable et n'est pas daté à l'heure près : la personne choisit son moment plus tard, sur la base qui opère l'activité.", answered: true },
-      { question: "Quel est l'âge minimum pour piloter et quelle est la zone de navigation ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "Quel est l'âge minimum pour piloter et quelle est la zone de navigation ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -183,7 +183,7 @@ export const activites: Activite[] = [
 
 <h2>Pour qui ?</h2>
 <p>Pour à peu près tout le monde. Les familles qui veulent une première montée en douceur. Les groupes d'amis qui cherchent l'adrénaline. Vous montez, on adapte l'allure à vos envies.</p>
-<p>L'âge minimum et le nombre de personnes par bouée se confirment sur place, selon le modèle. Un doute avant de venir ? Appelez le comptoir au <strong>06 50 26 94 75</strong>.</p>
+<p>L'âge minimum et le nombre de personnes par bouée se confirment sur place, selon le modèle. Un doute avant de venir ? Appelez le comptoir au <strong>07 69 95 38 31</strong>.</p>
 
 <h2>Où pratiquer dans l'Est-Var ?</h2>
 <p>La bouée tractée est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Selon la journée et la météo, on vous oriente vers la base la plus adaptée : Saint-Raphaël, Agay, Les Issambres, Sainte-Maxime, ou plus loin vers Ramatuelle.</p>
@@ -204,14 +204,14 @@ export const activites: Activite[] = [
 <p>Le bon est <strong>offrable</strong>. C'est une belle idée cadeau : une montée en bouée tractée à faire quand la personne le souhaite, sans contrainte d'horaire. Passez au comptoir pour le prendre.</p>
 
 <h2>Où nous trouver</h2>
-<p>Comptoir de la Base de La Gaillarde, sur la plage des Issambres, dans l'Est-Var. Une question sur la bouée tractée, un modèle précis, ou une réservation ? Un seul numéro : <strong>06 50 26 94 75</strong>.</p>`,
+<p>Comptoir de la Base de La Gaillarde, sur la plage des Issambres, dans l'Est-Var. Une question sur la bouée tractée, un modèle précis, ou une réservation ? Un seul numéro : <strong>07 69 95 38 31</strong>.</p>`,
     faq: [
       { question: "Où réserve-t-on la bouée tractée ?", answer: "Au comptoir de la Base de La Gaillarde, sur la plage des Issambres. C'est le point unique du réseau : vous réservez et payez sur place, et vous repartez avec un bon à utiliser plus tard sur la base qui opère l'activité.", answered: true },
       { question: "Comment obtenir les 10 % de remise ?", answer: "En passant au comptoir de La Gaillarde. Le règlement sur place donne 10 % de remise immédiate sur tout le catalogue. Il n'y a pas de réservation en ligne.", answered: true },
-      { question: "La bouée tractée est-elle adaptée aux enfants ?", answer: "Il existe une version douce, au rythme calme, adaptée aux enfants, et une version plus sportive. L'âge minimum se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
-      { question: "Combien de personnes peuvent monter sur une bouée ?", answer: "Cela dépend du modèle de bouée. Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "La bouée tractée est-elle adaptée aux enfants ?", answer: "Il existe une version douce, au rythme calme, adaptée aux enfants, et une version plus sportive. L'âge minimum se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Combien de personnes peuvent monter sur une bouée ?", answer: "Cela dépend du modèle de bouée. Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
       { question: "Peut-on offrir la bouée tractée en cadeau ?", answer: "Oui. Le bon remis au comptoir est offrable et n'est pas daté à l'heure près : la personne l'utilise quand elle le souhaite, sur la base qui opère l'activité.", answered: true },
-      { question: "Sur quelles bases pratique-t-on la bouée tractée ?", answer: "Elle est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Le comptoir de La Gaillarde vous oriente vers la base adaptée le jour même : appelez le 06 50 26 94 75.", answered: true },
+      { question: "Sur quelles bases pratique-t-on la bouée tractée ?", answer: "Elle est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Le comptoir de La Gaillarde vous oriente vers la base adaptée le jour même : appelez le 07 69 95 38 31.", answered: true },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const activites: Activite[] = [
 <p>Le bon est <strong>offrable</strong>. C'est une idée de cadeau simple pour une sortie kayak, paddle ou pédalo : vous réservez au comptoir, la personne profite de l'activité quand elle veut.</p>
 
 <h2>Sur place, à votre rythme</h2>
-<p>Toutes ces locations sont des <strong>sorties libres, en autonomie</strong>. Vous gérez votre temps sur l'eau et votre parcours. Pour préparer votre venue, l'équipe du comptoir répond à toutes vos questions au <strong>06 50 26 94 75</strong>.</p>
+<p>Toutes ces locations sont des <strong>sorties libres, en autonomie</strong>. Vous gérez votre temps sur l'eau et votre parcours. Pour préparer votre venue, l'équipe du comptoir répond à toutes vos questions au <strong>07 69 95 38 31</strong>.</p>
 
 <h2>Où ça se passe</h2>
 <p>Sur la <strong>plage de la Base de La Gaillarde, aux Issambres</strong> (Var). C'est le point de départ direct pour le kayak, le paddle et le pédalo, et le comptoir unique pour réserver tout le réseau nautique de l'Est-Var avec la remise.</p>`,
@@ -254,8 +254,8 @@ export const activites: Activite[] = [
       { question: "Comment profiter des -10 % de remise ?", answer: "En réservant et en payant au comptoir de La Gaillarde. La remise de 10 % s'applique immédiatement sur tout le catalogue, sans code ni condition cachée.", answered: true },
       { question: "Peut-on réserver en ligne ?", answer: "Non. La réservation et le paiement se font uniquement sur place, au comptoir de La Gaillarde. Vous repartez avec un bon et une facture.", answered: true },
       { question: "Le bon peut-il être offert ?", answer: "Oui. Le bon est offrable et n'est pas daté à l'heure près : la personne l'utilise plus tard, sur la base qui opère l'activité.", answered: true },
-      { question: "Faut-il savoir nager et y a-t-il un âge minimum ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
-      { question: "Combien de temps dure une location ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 06 50 26 94 75.", answered: false },
+      { question: "Faut-il savoir nager et y a-t-il un âge minimum ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Combien de temps dure une location ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
     ],
   },
 ];
