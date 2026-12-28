@@ -1,0 +1,13 @@
+---
+// Trois activités (ou plus) en vidéo, choisies par leur adresse.
+import Vid from './Vid.astro';
+import { mer } from '../data/mer';
+interface Props { titre: string; slugs: string[]; }
+const { titre, slugs } = Astro.props;
+const l = slugs.map((s) => mer.find((x) => x.slug === s)!);
+---
+<section class="blanc">
+  <div class="large"><div class="chapeau"><h2>{titre}</h2></div>
+    <div class="tuiles trois">{l.map((x) => <a class="tuile" href={`/${x.slug}/`}><Vid n={x.clip} alt={x.alt} /><span class="tuile-t"><h3>{x.carte}</h3></span></a>)}</div>
+  </div>
+</section>

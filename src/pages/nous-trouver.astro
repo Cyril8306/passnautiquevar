@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = 'Nous trouver — Comptoir de La Gaillarde, Les Issambres';
+const title = "Nous trouver : plage de La Gaillarde, Les Issambres | Var";
 const description =
-  "Un seul comptoir aux Issambres, sur la plage de La Gaillarde : réservez et payez sur place pour les 10 bases nautiques de l'Est-Var, d'Agay à Pampelonne.";
+  "Le comptoir est sur la plage de La Gaillarde, aux Issambres (83380). Tous les jours de 9h à 19h en juillet-août. Itinéraire et téléphone : 07 69 95 38 31.";
 
 const schema = [
   {
@@ -39,26 +40,15 @@ const content = `
 <p>Ce rendez-vous se prend uniquement par téléphone : appelez le <strong>${site.phone}</strong> pour convenir d'un horaire.</p>
 `;
 ---
-<Base title={title} description={description} path="/nous-trouver/" schema={schema}>
-  <section class="content">
-    <div class="wrap">
-      <p class="eyebrow">Nous trouver</p>
-      <h1>Le comptoir de la Base de La Gaillarde</h1>
-      <div class="prose" set:html={content}></div>
-
-      <div class="visit" style="margin-top:2.8rem">
-        <div class="map">
-          <img src="/media/card-base.webp" alt="Plage de La Gaillarde aux Issambres vue du ciel" width="720" height="540" loading="lazy" />
-        </div>
-        <dl>
-          <dt>Adresse</dt>
-          <dd>{site.place}<br />{site.town} ({site.postal}), {site.region}</dd>
-          <dt>Téléphone</dt>
-          <dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd>
-          <dt>Y aller</dt>
-          <dd><a href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire →</a></dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-</Base>
+<Mer title={title} description={description} path="/nous-trouver/" schema={schema} image="/media/v/plage.webp">
+  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Nous trouver sur la plage de La Gaillarde, aux Issambres"
+    bref="Le comptoir est directement sur la plage de La Gaillarde, aux Issambres, dans le Var. Vous venez, vous choisissez, vous payez sur place, pour les 10 bases du réseau." />
+  <section class="reperes" aria-label="Coordonnées"><dl class="large">
+    <div><dt>Adresse</dt><dd>{site.place}, {site.town} ({site.postal})</dd></div>
+    <div><dt>Horaires</dt><dd>{site.hoursHuman}</dd></div>
+    <div><dt>Téléphone</dt><dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd></div>
+    <div><dt>Y aller</dt><dd><a href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a></dd></div>
+  </dl></section>
+  <section class="blanc"><div class="large texte" set:html={content}></div></section>
+  <section class="groupes court fin"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
+</Mer>

@@ -1,5 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Mer from '../../layouts/Mer.astro';
+import Entete from '../../components/Entete.astro';
+import Questions from '../../components/Questions.astro';
 import ProgrammeGroupe from '../../components/ProgrammeGroupe.astro';
 import { site } from '../../data/site';
 import { groupes } from '../../data/groupes';
@@ -39,71 +41,36 @@ const schema = [
   },
 ];
 ---
-<Base title={g.title} description={g.description} path={`/groupes/${g.slug}/`} schema={schema} image={g.image}>
-  <header class="hero hero--groupe">
-    <div class="ph scrim">
-      <img src={g.image} alt={g.imageAlt} style={g.cadrage && `object-position:${g.cadrage}`} fetchpriority="high" />
-    </div>
-    <div class="hero-in">
-      <div class="wrap">
-        <p class="eyebrow"><a href="/groupes/">Groupes</a> · {g.menu}</p>
-        <h1><span>{g.h1}</span> <span class="hl">{g.h1hl}</span></h1>
-        <p class="lede">{g.accroche}</p>
-        <div class="hero-cta">
-          <a class="btn btn-y" href="#programme">Créer mon programme</a>
-          <a class="btn btn-o" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <section class="reponse">
-    <div class="wrap"><p>{g.reponse}</p></div>
-  </section>
-
-  <section class="steps offres">
-    <div class="wrap">
-      <div class="head rv"><p class="eyebrow">Trois idées qui marchent</p><h2>Ce qu'on monte <span class="hl">pour vous</span></h2></div>
-      <div class="steps-g">
-        {g.offres.map((o) => <div class="step rv"><h3>{o.titre}</h3><p>{o.texte}</p></div>)}
-      </div>
+<Mer title={g.title} description={g.description} path={`/groupes/${g.slug}/`} schema={schema} image={g.image}>
+  <Entete clip={g.clip} alt={g.clipAlt} h1={g.h1} slogan={g.slogan} bref={g.reponse} fil={[['Groupes', '/groupes/']]} action={['Créer mon programme', '#programme']} />
+  <section class="reperes" aria-label="Capacité groupes"><dl class="large">
+    <div><dt>Au lac de l'Aréna</dt><dd>Jusqu'à 1&nbsp;500 personnes</dd></div>
+    <div><dt>Parking gratuit</dt><dd>Voitures et 40 bus</dd></div>
+    <div><dt>Âges</dt><dd>Dès 2 ans au parc</dd></div>
+    <div><dt>En mer</dt><dd>D'Agay à Pampelonne</dd></div>
+  </dl></section>
+  <section class="blanc">
+    <div class="large">
+      <div class="chapeau"><h2>Trois formules qui marchent</h2></div>
+      <div class="idees">{g.offres.map((o) => <div><h3>{o.titre}</h3><p>{o.texte}</p></div>)}</div>
     </div>
   </section>
-
   <ProgrammeGroupe cle={g.cle} />
-
-  <section class="flip">
-    <div class="wrap flip-g">
-      <div>
-        <p class="eyebrow">Bon à savoir</p>
-        <h2>{g.prouver.titre}</h2>
-      </div>
+  <section class="groupes">
+    <div class="large preuves-g">
+      <h2>{g.prouver.titre}</h2>
       <div>
         <ul class="preuves">{g.prouver.points.map((p) => <li>{p}</li>)}</ul>
         {g.prouver.source && <p class="source">Source : <a href={g.prouver.source.url} target="_blank" rel="noopener">{g.prouver.source.texte}</a></p>}
       </div>
     </div>
   </section>
-
-  <section>
-    <div class="wrap">
-      <div class="head rv"><p class="eyebrow">De l'idée au jour J</p><h2>Quatre étapes</h2></div>
-      <ol class="etapes">{g.etapes.map((e) => <li class="rv">{e}</li>)}</ol>
+  <section class="blanc">
+    <div class="large">
+      <div class="chapeau"><h2>De l'idée au jour J</h2></div>
+      <ol class="pas quatre">{g.etapes.map((e) => <li><p>{e}</p></li>)}</ol>
     </div>
   </section>
-
-  <section class="faqpage" style="padding-top:0">
-    <div class="wrap">
-      <p class="eyebrow">Questions fréquentes</p>
-      {g.faq.map((f) => (
-        <details>
-          <summary><h2>{f.question}</h2></summary>
-          <div class="answer"><p>{f.answer}{f.source && <Fragment> <a href={f.source} target="_blank" rel="noopener">Texte officiel</a></Fragment>}</p></div>
-        </details>
-      ))}
-      <nav class="villes-grid" aria-label="Autres groupes" style="margin-top:3rem">
-        {autres.map((x) => <a class="ville-link" href={`/groupes/${x.slug}/`}>{x.menu}</a>)}
-      </nav>
-    </div>
-  </section>
-</Base>
+  <Questions faq={g.faq} />
+  <section class="blanc"><div class="large"><h2 class="petit">Les autres groupes</h2><nav class="liens" aria-label="Autres groupes">{autres.map((x) => <a href={`/groupes/${x.slug}/`}>{x.menu}</a>)}</nav></div></section>
+</Mer>

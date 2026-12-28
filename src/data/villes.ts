@@ -8,6 +8,12 @@ export interface Ville {
   title: string;
   description: string;
   h1: string;
+  clip: string;
+  clipAlt: string;
+  clipLarge?: boolean;
+  bref: string;
+  reperes: [string, string][];
+  phares: string[];
   contentHtml: string;
   faq: VilleFaq[];
 }
@@ -16,9 +22,14 @@ export const villes: Ville[] = [
   {
     slug: 'les-issambres',
     name: 'Les Issambres',
-    title: "Activités nautiques aux Issambres | Comptoir de La Gaillarde",
-    description: "Que faire aux Issambres côté mer ? Kayak, paddle, ski nautique, parachute ascensionnel, bateau sans permis : tout se réserve au comptoir unique de la plage de La Gaillarde. Bon offrable, non daté, paiement sur place. Tél 07 69 95 38 31.",
-    h1: "Activités nautiques aux Issambres — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques aux Issambres : plage et port | Var",
+    description: "Aux Issambres, kayak, paddle et pédalo partent de la plage de La Gaillarde. Ski nautique, bouées et bateau sans permis partent du port. Tél. 07 69 95 38 31.",
+    h1: "Activités nautiques aux Issambres",
+    clip: "plage",
+    clipAlt: "Eau claire devant la plage de La Gaillarde, aux Issambres",
+    bref: "Aux Issambres, les activités nautiques partent de deux endroits. Sur la plage de La Gaillarde : kayak, paddle, pédalo, trottinette des mers et scooter sous-marin. Côté port : ski nautique, wakeboard, bouées tractées et bateau sans permis. Tout se règle au comptoir de La Gaillarde.",
+    reperes: [["Sur la plage", "Kayak, paddle, pédalo"], ["Au port", "Ski nautique, bouées, bateau"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["kayak-paddle-pedalo", "bouees-tractees", "bateau-sans-permis"],
     contentHtml: `<h2>Les Issambres, le port d'attache du Pass Nautique</h2>
 <p>Les Issambres, c'est ici que tout commence. Le comptoir Pass Nautique se trouve directement sur le sable, à la plage de <strong>La Gaillarde</strong>. Vous n'avez pas à chercher loin : vous êtes déjà au bon endroit.</p>
 <p>Le village est un vrai coin de Var balnéaire. Une suite de petites plages et de criques, des ports de plaisance, une ambiance familiale et calme. On y vient pour se poser, pas pour la cohue. Les Issambres fait partie de la commune de Roquebrune-sur-Argens, entre mer et collines. C'est ce cadre tranquille qui rend le secteur parfait pour se mettre à l'eau, en famille ou entre amis.</p>
@@ -55,9 +66,14 @@ export const villes: Ville[] = [
   {
     slug: 'sainte-maxime',
     name: 'Sainte-Maxime',
-    title: "Activités nautiques à Sainte-Maxime | Comptoir La Gaillarde",
-    description: "Envie d'activités nautiques à Sainte-Maxime ? Ski nautique, wakeboard, parachute ascensionnel, bouées, paddle : tout se réserve au comptoir unique de La Gaillarde (aux Issambres). Un seul passage, bon offrable, non daté. Tél 07 69 95 38 31.",
-    h1: "Activités nautiques à Sainte-Maxime — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques à Sainte-Maxime et dans le golfe | Var",
+    description: "Ski nautique, wakeboard, parachute ascensionnel, bouées et paddle dans le golfe de Saint-Tropez, côté Sainte-Maxime. Un seul comptoir : La Gaillarde.",
+    h1: "Activités nautiques à Sainte-Maxime",
+    clip: "parachute",
+    clipAlt: "Parachute ascensionnel jaune à visage souriant au-dessus de la mer",
+    bref: "Autour de Sainte-Maxime, dans le golfe de Saint-Tropez, vous pouvez faire du parachute ascensionnel, du ski nautique, du wakeboard et de la bouée tractée, ou choisir plus calme avec le pédalo, le kayak et le paddle. La réservation se fait au comptoir de La Gaillarde, aux Issambres.",
+    reperes: [["Sensations", "Parachute, ski nautique, bouées"], ["Au calme", "Pédalo, kayak, paddle"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["parachute-ascensionnel", "ski-nautique-wakeboard", "bouees-tractees"],
     contentHtml: `<h2>Sainte-Maxime, la station familiale du golfe de Saint-Tropez</h2>
 <p>Sainte-Maxime tient une place à part sur la côte varoise. Posée sur la rive nord du golfe de Saint-Tropez, elle regarde Saint-Tropez droit dans les yeux, de l'autre côté de la baie. Ici, on vient en famille, souvent depuis des générations. C'est un grand classique des vacances dans le Var.</p>
 <p>Sa longue plage de sable donne le ton : baignade tranquille, front de mer vivant, port de plaisance animé et marché qui rythme les matinées. On flâne, on prend son temps, et l'eau du golfe reste à portée de serviette toute la journée. C'est cette ambiance décontractée, tournée vers la mer, qui fait revenir les habitués année après année.</p>
@@ -79,9 +95,14 @@ export const villes: Ville[] = [
   {
     slug: 'roquebrune-sur-argens',
     name: 'Roquebrune-sur-Argens',
-    title: "Activités nautiques à Roquebrune-sur-Argens | Pass Nautique",
-    description: "Que faire côté nautique à Roquebrune-sur-Argens ? Le parc aquatique géant du lac de l'Aréna et toutes les activités du réseau. Réservez au comptoir de La Gaillarde : bon offrable, non daté.",
-    h1: "Activités nautiques à Roquebrune-sur-Argens — réservez au comptoir de La Gaillarde",
+    title: "Que faire à Roquebrune-sur-Argens ? Lac et mer | Var",
+    description: "Le parc aquatique géant du lac de l'Aréna est à Roquebrune-sur-Argens : espace 2-8 ans, tour de 12 m dès 8 ans, accrobranche, très grand parking gratuit.",
+    h1: "Activités nautiques à Roquebrune-sur-Argens",
+    clip: "jeux",
+    clipAlt: "Structures gonflables du parc aquatique du lac de l'Aréna, à Roquebrune-sur-Argens",
+    bref: "À Roquebrune-sur-Argens, l'activité phare est le parc aquatique géant du lac de l'Aréna : espace pour les 2 à 8 ans, tour de saut de 12 m dès 8 ans, accrobranche et tyrolienne géante. Le lac propose aussi pédalos, kayaks et paddles. Le bon s'achète au comptoir de La Gaillarde.",
+    reperes: [["Au lac", "Parc géant, accrobranche, tyrolienne"], ["Âges", "Dès 2 ans, tour de 12 m dès 8 ans"], ["Sur place", "Très grand parking gratuit, restaurant"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["parc-aquatique-arena", "kayak-paddle-pedalo", "bateau-sans-permis"],
     contentHtml: `<h2>Roquebrune-sur-Argens, la commune au grand rocher rouge</h2>
 <p>On la reconnaît de loin. Son grand rocher rouge domine la plaine de l'Argens, au cœur de l'Est-Var. C'est une commune à deux visages : le village provençal et son massif d'un côté, le bord de mer et les plages de sable des Issambres de l'autre. Une station familiale, calme, où l'on vient passer la journée en plein air.</p>
 <p>Et surtout, c'est ici que bat le cœur du réseau nautique. Le produit phare de tout le catalogue se trouve sur le lac de l'Aréna, à Roquebrune-sur-Argens.</p>
@@ -112,9 +133,14 @@ export const villes: Ville[] = [
   {
     slug: 'frejus',
     name: 'Fréjus',
-    title: "Activités nautiques à Fréjus | Comptoir de La Gaillarde",
-    description: "Envie d'activités nautiques à Fréjus ? Réservez ski nautique, wakeboard, parachute ascensionnel et le parc aquatique géant au comptoir unique de La Gaillarde, aux Issambres. Un seul passage, bon offrable et non daté.",
-    h1: "Activités nautiques à Fréjus — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques à Fréjus : mer et parc aquatique | Var",
+    description: "Près de Fréjus : ski nautique, bouées tractées et parachute en mer, parc aquatique géant à Roquebrune-sur-Argens. Tout se règle au comptoir de La Gaillarde.",
+    h1: "Activités nautiques à Fréjus",
+    clip: "bouee",
+    clipAlt: "Bouée tractée lancée derrière un bateau, face au littoral varois",
+    bref: "Depuis Fréjus, vous avez deux choix : la mer, avec le ski nautique, le wakeboard, les bouées tractées et le parachute ascensionnel, ou le parc aquatique géant du lac de l'Aréna, à Roquebrune-sur-Argens. Les deux se réservent au même comptoir, à La Gaillarde, aux Issambres.",
+    reperes: [["En mer", "Ski nautique, bouées, parachute"], ["Au lac", "Parc aquatique géant"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["parc-aquatique-arena", "bouees-tractees", "parachute-ascensionnel"],
     contentHtml: `<h2>Fréjus, la porte romaine de l'Est-Var</h2>
 <p>Fréjus ne ressemble à aucune autre ville de la côte. Ici, on marche dans deux mille ans d'histoire. Les arènes romaines, le port antique, les vieilles pierres qui racontent la Rome de Provence. C'est une ville d'art et d'histoire, classée, vivante. Et juste devant, la mer. De grandes plages de sable qui s'étirent au soleil, faciles, familiales.</p>
 <p>C'est cette double identité qui rend Fréjus unique. Le matin, on visite le patrimoine. L'après-midi, on file sur l'eau. La ville est la porte d'entrée ouest de l'Est-Var : de là, tout le littoral des activités nautiques s'ouvre à vous.</p>
@@ -139,9 +165,15 @@ export const villes: Ville[] = [
   {
     slug: 'saint-raphael',
     name: 'Saint-Raphaël',
-    title: "Activités nautiques à Saint-Raphaël | Comptoir La Gaillarde",
-    description: "Envie de sensations en mer à Saint-Raphaël ? Réservez toutes les activités nautiques de l'Est-Var au comptoir unique de la Base de La Gaillarde, aux Issambres, et repartez avec un bon offrable et non daté.",
-    h1: "Activités nautiques à Saint-Raphaël — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques à Saint-Raphaël, côté Estérel | Var",
+    description: "Bateau sans permis, parachute, ski nautique, kayak ou parc aquatique : les activités nautiques à faire depuis Saint-Raphaël, réservées en un seul passage.",
+    h1: "Activités nautiques à Saint-Raphaël",
+    clip: "esterel",
+    clipAlt: "Massif de l'Estérel et ses roches rouges vus de la mer",
+    clipLarge: true,
+    bref: "Depuis Saint-Raphaël, le réseau propose des sensations en mer (parachute ascensionnel, ski nautique, bouées tractées), des sorties à votre rythme (bateau sans permis, kayak, paddle) et le parc aquatique géant du lac de l'Aréna. Un seul passage au comptoir de La Gaillarde couvre tout.",
+    reperes: [["Sensations", "Parachute, ski nautique, bouées"], ["À votre rythme", "Bateau sans permis, kayak"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["bateau-sans-permis", "parachute-ascensionnel", "parc-aquatique-arena"],
     contentHtml: `<h2>Saint-Raphaël, la grande station entre mer et Estérel</h2>
 <p>Saint-Raphaël, c'est l'une des grandes stations de la Côte d'Azur varoise. Ici, la mer rencontre le massif de l'Estérel et ses roches rouges. Des ports animés, un bord de mer vivant, des criques de porphyre à deux pas, et Fréjus et Agay pour voisines. On vient à Saint-Raphaël pour la plage de sable, l'ambiance familiale et le grand air. Mais surtout, on y vient pour l'eau.</p>
 <p>Parce qu'une fois sur place, une question revient toujours : <strong>quoi faire côté nautique ?</strong> La réponse tient en un lieu : le comptoir unique de la Base de La Gaillarde, aux Issambres.</p>
@@ -171,9 +203,14 @@ export const villes: Ville[] = [
   {
     slug: 'agay',
     name: 'Agay',
-    title: "Activités nautiques à Agay | Comptoir de La Gaillarde",
-    description: "Envie d'activités nautiques à Agay ? Bateau sans permis, balade en mer, parc aquatique géant : tout se réserve au comptoir unique de La Gaillarde aux Issambres, et repartez avec un bon offrable et non daté.",
-    h1: "Activités nautiques à Agay — réservez au comptoir de La Gaillarde",
+    title: "Bateau sans permis et activités nautiques à Agay | Var",
+    description: "À Agay, prenez la barre d'un bateau sans permis le long de l'Estérel, ou partez en balade avec skipper. Réservation au comptoir de La Gaillarde, aux Issambres.",
+    h1: "Activités nautiques et bateau sans permis à Agay",
+    clip: "bateau",
+    clipAlt: "Bateau sans permis en mer devant les roches rouges de l'Estérel",
+    bref: "À Agay, au pied de l'Estérel, deux sorties reviennent souvent : le bateau sans permis, pour longer la côte rouge à votre rythme, et la balade avec skipper, pour ne rien piloter. Elles se réservent au comptoir de La Gaillarde, aux Issambres, avec tout le reste du réseau.",
+    reperes: [["Vous pilotez", "Bateau sans permis"], ["On vous emmène", "Balade avec skipper"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["bateau-sans-permis", "kayak-paddle-pedalo", "parc-aquatique-arena"],
     contentHtml: `<h2>Agay, la baie rouge de l'Estérel</h2>
 <p>Agay, c'est une baie abritée, blottie au pied du massif de l'Estérel, sur la commune de Saint-Raphaël. Ici la roche est rouge, l'eau est claire, et le cadre reste avant tout nature. Une station familiale où la mer se vit simplement, sans artifice.</p>
 <p>C'est justement ce décor qui donne envie de mettre le nez sur l'eau. Pas besoin d'un grand programme : une balade, un bateau, un plongeon dans le bleu et la journée prend une autre couleur. Agay se prête à ça, tranquillement, en famille comme entre amis.</p>
@@ -202,9 +239,14 @@ export const villes: Ville[] = [
   {
     slug: 'saint-aygulf',
     name: 'Saint-Aygulf',
-    title: "Activités nautiques à Saint-Aygulf | Comptoir La Gaillarde",
-    description: "Quoi faire côté mer à Saint-Aygulf : parc aquatique, parachute ascensionnel, ski nautique, bouées, kayak, paddle. Tout se réserve au comptoir unique de La Gaillarde aux Issambres, avec un bon offrable et non daté.",
-    h1: "Activités nautiques à Saint-Aygulf — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques à Saint-Aygulf, en famille | Var",
+    description: "Pédalo, kayak, paddle, bouées tractées ou parc aquatique géant : que faire sur l'eau en famille à Saint-Aygulf, entre Fréjus et Les Issambres.",
+    h1: "Activités nautiques à Saint-Aygulf",
+    clip: "pedalo",
+    clipAlt: "Pédalo à toboggan vu du ciel sur une eau turquoise",
+    bref: "Saint-Aygulf se trouve entre Fréjus et Les Issambres. En famille, on choisit souvent le pédalo, le kayak et le paddle, ou le parc aquatique géant du lac de l'Aréna. Pour plus de sensations : parachute ascensionnel, ski nautique et bouées. Tout se réserve au comptoir de La Gaillarde.",
+    reperes: [["En famille", "Pédalo, kayak, parc aquatique"], ["Sensations", "Parachute, ski nautique, bouées"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["kayak-paddle-pedalo", "parc-aquatique-arena", "bouees-tractees"],
     contentHtml: `<h2>Saint-Aygulf, la station familiale entre Fréjus et Les Issambres</h2>
 <p>Saint-Aygulf a un caractère bien à elle. Coincée entre Fréjus et Les Issambres, la station alterne longues plages de sable et petites criques discrètes. L'ambiance y est tranquille, posée, très appréciée des familles qui reviennent chaque été. On vient ici pour la douceur de vivre, la baignade facile et des journées qui ne se pressent pas.</p>
 <p>C'est justement ce rythme calme qui rend le nautique aussi agréable depuis Saint-Aygulf. Pas besoin de tout organiser à l'avance. On profite de la plage le matin, on décide de l'activité selon l'envie du jour, et on passe au comptoir pour caler tout ça.</p>
@@ -229,9 +271,14 @@ export const villes: Ville[] = [
   {
     slug: 'ramatuelle-pampelonne',
     name: 'Ramatuelle (Pampelonne)',
-    title: "Activités nautiques à Ramatuelle et Pampelonne | Comptoir unique",
-    description: "Quoi faire sur l'eau à Ramatuelle et la plage de Pampelonne : paddle, kayak, scooter sous-marin, surf. Tout se réserve au comptoir unique de La Gaillarde (Les Issambres).",
-    h1: "Activités nautiques à Ramatuelle et la plage de Pampelonne — réservez au comptoir de La Gaillarde",
+    title: "Activités nautiques à Ramatuelle, plage de Pampelonne | Var",
+    description: "Paddle, paddle transparent, kayak, surf et scooter sous-marin sur la plage de Pampelonne, à Ramatuelle. Réservation au comptoir de La Gaillarde.",
+    h1: "Activités nautiques à Ramatuelle, plage de Pampelonne",
+    clip: "scooter",
+    clipAlt: "Nageur tiré par un scooter sous-marin dans une eau bleue",
+    bref: "Sur la plage de Pampelonne, à Ramatuelle, une base du réseau propose paddle, paddle géant, paddle transparent, kayak, surf, scooter sous-marin et trottinette électrique. La réservation et le paiement se font avant, au comptoir de La Gaillarde, aux Issambres.",
+    reperes: [["Sur l'eau", "Paddle, kayak, surf"], ["Sous l'eau", "Scooter sous-marin"], ["Réservation", "Au comptoir de La Gaillarde"], ["Bon", "Offrable, sans date imposée"]],
+    phares: ["kayak-paddle-pedalo", "parachute-ascensionnel", "bateau-sans-permis"],
     contentHtml: `<h2>Ramatuelle et Pampelonne, le sable mythique du golfe de Saint-Tropez</h2>
 <p>Au sud du golfe de Saint-Tropez, Ramatuelle veille sur l'une des plages les plus célèbres de la Côte d'Azur : Pampelonne. Une longue étendue de sable, une eau claire, un horizon dégagé. Ici, on vient pour la mer. Et la mer, à Pampelonne, ce n'est pas juste bronzer : c'est aussi glisser, pagayer et plonger le regard sous la surface.</p>
 <p>C'est exactement ce que propose le réseau nautique de l'Est-Var, qui couvre le littoral d'Agay jusqu'à Pampelonne. Une base du réseau opère directement sur ce secteur mythique, au ras du sable.</p>

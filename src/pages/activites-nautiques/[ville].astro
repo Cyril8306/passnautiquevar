@@ -1,5 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Mer from '../../layouts/Mer.astro';
+import Entete from '../../components/Entete.astro';
+import Questions from '../../components/Questions.astro';
+import Tuiles from '../../components/Tuiles.astro';
+import Cote from '../../components/Cote.astro';
 import { site } from '../../data/site';
 import { villes } from '../../data/villes';
 
@@ -31,27 +35,12 @@ const schema = [
   },
 ];
 ---
-<Base title={v.title} description={v.description} path={`/activites-nautiques/${v.slug}/`} schema={schema}>
-  <section class="content">
-    <div class="wrap">
-      <p class="eyebrow">Activités nautiques · {v.name}</p>
-      <h1>{v.h1}</h1>
-      <div class="prose" set:html={v.contentHtml}></div>
-
-      <div class="faqpage" style="margin-top:2.6rem">
-        <p class="faq-name">Questions fréquentes</p>
-        {v.faq.map((f) => (
-          <details>
-            <summary><h2>{f.question}</h2></summary>
-            <div class="answer"><p>{f.answer}</p></div>
-          </details>
-        ))}
-      </div>
-
-      <div class="content-cta">
-        <a class="btn btn-y" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>
-        <a class="btn btn-o" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
-      </div>
-    </div>
-  </section>
-</Base>
+<Mer title={v.title} description={v.description} path={`/activites-nautiques/${v.slug}/`} schema={schema} image={`/media/v/${v.clip}.webp`}>
+  <Entete clip={v.clip} alt={v.clipAlt} large={v.clipLarge} h1={v.h1} bref={v.bref} fil={[['Activités', '/#activites']]} />
+  <section class="reperes" aria-label="Repères"><dl class="large">{v.reperes.map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl></section>
+  <Tuiles titre="À faire en premier" slugs={v.phares} />
+  <section class="blanc"><div class="large texte" set:html={v.contentHtml}></div></section>
+  <Questions faq={v.faq} />
+  <section class="groupes court"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
+  <Cote ici={v.slug} />
+</Mer>

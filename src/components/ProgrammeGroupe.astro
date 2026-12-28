@@ -6,17 +6,17 @@ const { cle = 'camping' } = Astro.props;
 const publics = [
   ['camping', 'Camping, village vacances'],
   ['mairie', 'Mairie, centre de loisirs'],
+  ['colonie', 'Colonie, séjour jeunes'],
   ['cse', 'CSE, entreprise'],
   ['seminaire', 'Séminaire, team building'],
   ['club', 'Club, association'],
 ];
 ---
 <section class="pg" id="programme">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Votre programme en 60 secondes</p>
-      <h2>Composez, <span class="hl">montrez, validez</span></h2>
-      <p class="pg-intro">Le programme se remplit pendant que vous répondez. Vous l'imprimez en PDF ou vous l'envoyez pour recevoir un devis.</p>
+  <div class="large">
+    <div class="chapeau">
+      <h2>Votre programme de groupe en 60 secondes</h2>
+      <p>Le programme se remplit pendant que vous répondez. Vous l'imprimez en PDF ou vous l'envoyez pour recevoir un devis.</p>
     </div>
     <div class="pg-g">
       <form class="pg-form" data-pg-form>
@@ -63,14 +63,14 @@ const publics = [
           <p>À préparer</p>
           <ul data-pg-prep></ul>
         </div>
-        <p class="pg-pied">Proposition indicative, à confirmer par devis selon la date et les places. {site.phone}</p>
+        <p class="pg-pied">Proposition indicative, à confirmer par devis selon la date et les places. <span style="white-space:nowrap">{site.phone}</span></p>
       </div>
     </div>
     <div class="pg-cta">
-      <a class="btn btn-y" data-pg-sms href={`sms:${site.phoneIntl}`}>Demander le devis par SMS</a>
-      {site.email && <a class="btn btn-o" data-pg-mail data-mail={site.email} href={`mailto:${site.email}`}>Demander par email</a>}
-      <button type="button" class="btn btn-o" data-pg-print>Imprimer / PDF</button>
-      <button type="button" class="btn btn-o" data-pg-copy>Copier le programme</button>
+      <a class="bt nuit" data-pg-sms href={`sms:${site.phoneIntl}`}>Demander le devis par SMS</a>
+      {site.email && <a class="bt ligne-b" data-pg-mail data-mail={site.email} href={`mailto:${site.email}`}>Demander par email</a>}
+      <button type="button" class="bt ligne-b" data-pg-print>Imprimer / PDF</button>
+      <button type="button" class="bt ligne-b" data-pg-copy>Copier le programme</button>
     </div>
   </div>
 </section>
@@ -80,6 +80,7 @@ const publics = [
   const PUBLIC: Record<string, { t: string; prep: string[] }> = {
     camping: { t: 'Sortie vacanciers', prep: ['Le nombre de places à prévoir', "Le nombre d'animateurs présents", 'Le jour qui revient chaque semaine'] },
     mairie: { t: 'Sortie jeunesse', prep: ["L'effectif, les âges et le nombre d'animateurs", "Les attestations d'aisance aquatique pour le kayak et le paddle", 'Le nom du service pour le devis'] },
+    colonie: { t: 'Séjour jeunes', prep: ["L'effectif par tranche d'âge et le nombre d'animateurs", "Les attestations d'aisance aquatique pour le kayak et le paddle", 'Les dates du séjour et une journée de repli'] },
     cse: { t: 'Journée CSE', prep: ['Le nombre de salariés et leurs familles', 'Le choix entre journée commune et bons à distribuer', 'La date de votre prochaine réunion'] },
     seminaire: { t: 'Séminaire sur l\'eau', prep: ["L'effectif et les horaires d'arrivée", "Les besoins pour la réunion (écran, tables, son)", 'Le type de repas souhaité'] },
     club: { t: 'Sortie du club', prep: ["Le nombre d'adhérents et d'accompagnateurs", 'Les âges', 'Une date de repli'] },

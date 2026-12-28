@@ -1,0 +1,10 @@
+---
+interface Props { faq: { question: string; answer: string; source?: string }[]; }
+const { faq } = Astro.props;
+---
+<section class="blanc questions">
+  <div class="large">
+    <h2>Questions fréquentes</h2>
+    <div>{faq.map((f) => <details><summary><h3>{f.question}</h3></summary><p>{f.answer}{f.source && <Fragment> <a href={f.source} target="_blank" rel="noopener">Texte officiel</a></Fragment>}</p></details>)}</div>
+  </div>
+</section>

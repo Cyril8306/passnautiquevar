@@ -3,10 +3,10 @@ import Mer from '../layouts/Mer.astro';
 import Vid from '../components/Vid.astro';
 import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
-import { villes } from '../data/villes';
+import Cote from '../components/Cote.astro';
 import { groupes } from '../data/groupes';
 
-const title = "Activités nautiques et parc aquatique dans le Var | Pass Nautique";
+const title = "Activités nautiques et parc aquatique | Var, Côte d'Azur";
 const description =
   "De 2 à 99 ans, de 1 à 1 500 personnes : parc aquatique géant, parachute, bouées, bateau sans permis. Tout l'Est-Var au comptoir de La Gaillarde.";
 
@@ -75,7 +75,6 @@ schema.push({
   name: "Activités nautiques dans l'Est-Var",
   itemListElement: mer.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.carte, url: `${site.domain}/${m.slug}/` })),
 } as any);
-const cote = ['agay', 'saint-raphael', 'frejus', 'saint-aygulf', 'roquebrune-sur-argens', 'les-issambres', 'sainte-maxime', 'ramatuelle-pampelonne'].map((s) => villes.find((v) => v.slug === s)!);
 const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 ---
 <Mer title={title} description={description} path="/" schema={schema} image="/media/v/parc.webp">
@@ -197,14 +196,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     </div>
   </section>
 
-  <section class="cote">
-    <div class="large">
-      <h2>Le long de la côte, d'Agay à Pampelonne</h2>
-      <ol class="ligne">
-        {cote.map((v) => <li><a href={`/activites-nautiques/${v.slug}/`}>{v.name}</a></li>)}
-      </ol>
-    </div>
-  </section>
+  <Cote />
 
   <section class="blanc">
     <div class="large">

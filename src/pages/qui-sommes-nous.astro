@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = 'Qui sommes-nous — Pass Nautique Var';
+const title = "Qui sommes-nous : le comptoir de La Gaillarde | Var";
 const description =
-  "Pass Nautique Var, c'est un comptoir unique sur la plage de La Gaillarde, aux Issambres, adossé à un réseau qui pratique les activités nautiques sur la Côte d'Azur depuis plus de 30 ans.";
+  "Pass Nautique Var est un comptoir sur la plage de La Gaillarde, aux Issambres, adossé à un réseau de bases nautiques présent depuis plus de 30 ans.";
 
 const schema = [
   {
@@ -39,16 +40,9 @@ const content = `
 <p>Une question avant de venir ? Le comptoir de La Gaillarde répond au <strong>${site.phone}</strong>, ou passez directement sur la plage aux Issambres.</p>
 `;
 ---
-<Base title={title} description={description} path="/qui-sommes-nous/" schema={schema}>
-  <section class="content">
-    <div class="wrap">
-      <p class="eyebrow">Qui sommes-nous</p>
-      <h1>Le comptoir, et qui s'en occupe</h1>
-      <div class="prose" set:html={content}></div>
-      <div class="content-cta">
-        <a class="btn btn-y" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>
-        <a class="btn btn-o" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
-      </div>
-    </div>
-  </section>
-</Base>
+<Mer title={title} description={description} path="/qui-sommes-nous/" schema={schema} image="/media/v/plage.webp">
+  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Pass Nautique Var, le comptoir de La Gaillarde"
+    bref="Pass Nautique Var est un comptoir installé sur la plage de La Gaillarde, aux Issambres. Il s'appuie sur un réseau de 10 bases nautiques, d'Agay à Pampelonne, présent sur la Côte d'Azur depuis plus de 30 ans." />
+  <section class="blanc"><div class="large texte" set:html={content}></div></section>
+  <section class="groupes court fin"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
+</Mer>

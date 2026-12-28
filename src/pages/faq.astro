@@ -1,11 +1,12 @@
 ---
-import Base from '../layouts/Base.astro';
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 import faqData from '../data/faq.json';
 
-const title = 'FAQ — Activités nautiques de La Gaillarde, Les Issambres';
+const title = 'Questions fréquentes : activités nautiques et parc | Var';
 const description =
-  "Réserver au comptoir, bon offrable, parc aquatique, parachute, bateau sans permis : les réponses sur les activités nautiques de l'Est-Var, au comptoir de La Gaillarde.";
+  "Réservation, bon à offrir, parc aquatique, parachute, bateau sans permis : les réponses aux questions sur les activités nautiques entre Agay et Pampelonne.";
 
 // FAQPage JSON-LD : UNIQUEMENT les réponses réellement rédigées (les autres renvoient au comptoir).
 const answered = faqData.sections.flatMap((s) => s.items).filter((it) => it.status === 'answered');
@@ -27,43 +28,29 @@ const breadcrumb = {
   ],
 };
 const schema = [faqSchema, breadcrumb];
+const ancre = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 ---
-<Base title={title} description={description} path="/faq/" schema={schema}>
-  <section class="content faqpage">
-    <div class="wrap">
-      <p class="eyebrow">Questions fréquentes</p>
-      <h1>Ce qu'on nous demande</h1>
-      <p class="faq-intro">
-        Réservation, bon, conditions d'accès : nos réponses claires, au comptoir de la
-        Base nautique de La Gaillarde, aux Issambres. Une question qui n'est pas ici ? Appelez le
-        <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>.
-      </p>
-
-      {faqData.sections.map((s) => (
-        <div class="faq-section">
-          <span class="faq-label">FAQ</span>
-          <p class="faq-name">{s.title}</p>
-          {s.items.map((it) => (
-            <details>
-              <summary><h2>{it.question}</h2></summary>
-              <div class="answer">
-                {it.status === 'answered' ? (
-                  <Fragment>
-                    <p class="lead">{it.lead}</p>
-                    <p>{it.dev}</p>
-                  </Fragment>
-                ) : (
-                  <p>
-                    Cette réponse ({it.validerLabel}) se confirme directement au comptoir de La
-                    Gaillarde, aux Issambres. Appelez le <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>
-                    {' '}avant de réserver : on vous renseigne précisément.
-                  </p>
-                )}
+<Mer title={title} description={description} path="/faq/" schema={schema}>
+  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Questions fréquentes sur les activités nautiques de l'Est-Var"
+    bref="Réservation, bon, âges, parc aquatique, bateau : les réponses de la base de La Gaillarde, aux Issambres. Votre question n'est pas ici ? Appelez, on vous répond." />
+  <section class="blanc">
+    <div class="large">
+      <nav class="liens sommaire" aria-label="Sujets">{faqData.sections.map((s) => <a href={`#${ancre(s.title)}`}>{s.title}</a>)}</nav>
+      {faqData.sections.map((s) => {
+        const oui = s.items.filter((i) => i.status === 'answered');
+        const non = s.items.filter((i) => i.status !== 'answered');
+        return (
+          <div class="questions sujet" id={ancre(s.title)}>
+            <div class="sujet-g">
+              <h2>{s.title}</h2>
+              <div>
+                {oui.map((i) => <details><summary><h3>{i.question}</h3></summary><p>{i.lead}</p><p>{i.dev}</p></details>)}
+                {non.length > 0 && <div class="tel-q"><p>À nous demander au <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>, selon la base et la saison&nbsp;:</p><ul>{non.map((i) => <li>{i.question}</li>)}</ul></div>}
               </div>
-            </details>
-          ))}
-        </div>
-      ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   </section>
-</Base>
+</Mer>

@@ -99,8 +99,9 @@
         {
           "question": "Proposez-vous des formules séminaire ou team building ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "existence de formules séminaire / team building"
+          "status": "answered",
+          "lead": "Oui. Le réseau organise séminaires et team buildings entre Agay et Pampelonne : olympiades, relais en pédalo ou en kayak, course chronométrée sur le parc aquatique.",
+          "dev": "Le lac de l'Aréna se privatise et accueille jusqu'à 1 500 personnes. Le devis se demande au 07 69 95 38 31."
         }
       ]
     },
@@ -300,8 +301,9 @@
         {
           "question": "Peut-on demander une allure douce avec des enfants ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "possibilité de demander une allure douce avec des enfants en bouée tractée"
+          "status": "answered",
+          "lead": "Oui. La bouée tractée existe en version douce, au rythme calme, adaptée aux enfants.",
+          "dev": "Dites l'âge des enfants au comptoir de La Gaillarde : l'âge minimum se confirme au 07 69 95 38 31."
         },
         {
           "question": "Combien de personnes par bouée ?",

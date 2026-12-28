@@ -1,0 +1,22 @@
+---
+// En-tête vidéo commun à toutes les pages intérieures : fil, H1, réponse directe, deux boutons.
+import Vid from './Vid.astro';
+import { site } from '../data/site';
+interface Props { clip: string; alt: string; h1: string; bref: string; slogan?: string; fil?: [string, string][]; large?: boolean; action?: [string, string]; }
+const { clip, alt, h1, bref, slogan, fil = [], large = false, action } = Astro.props;
+---
+<section class="fiche">
+  <Vid n={clip} alt={alt} large={large} eager />
+  <div class="fiche-t">
+    <p class="fil"><a href="/">Accueil</a>{fil.map(([t, h]) => <Fragment> / <a href={h}>{t}</a></Fragment>)}</p>
+    <h1>{h1}</h1>
+    {slogan && <p class="slogan">{slogan}</p>}
+    <p class="bref">{bref}</p>
+    <p class="act">
+      {action && <a class="bt soleil" href={action[1]}>{action[0]}</a>}
+      <a class={`bt ${action ? 'verre' : 'soleil'}`} href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
+      {!action && <a class="bt verre" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>}
+    </p>
+    <p class="preuve"><button type="button" data-fige>Figer les vidéos</button></p>
+  </div>
+</section>

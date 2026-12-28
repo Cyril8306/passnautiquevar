@@ -23,6 +23,16 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
         <a href="/nous-trouver/">Nous trouver</a>
       </nav>
       <a class="tel" href={`tel:${site.phoneIntl}`} aria-label={`Appeler le ${site.phone}`}>{site.phone}</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span></summary>
+        <nav aria-label="Menu téléphone">
+          <a href="/#activites">Activités</a>
+          <a href="/groupes/">Groupes</a>
+          <a href="/nous-trouver/">Nous trouver</a>
+          <a href="/comment-ca-marche/">Comment ça marche</a>
+          <a href="/faq/">Questions</a>
+        </nav>
+      </details>
     </header>
     <main id="contenu"><slot /></main>
     <footer class="pied">
@@ -57,6 +67,9 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
       const dit = () => { if (b) { b.textContent = fige ? 'Lancer les vidéos' : 'Figer les vidéos'; b.setAttribute('aria-pressed', String(fige)); } document.documentElement.toggleAttribute('data-calme', fige); };
       dit();
       b?.addEventListener('click', () => { fige = !fige; dit(); vus.forEach((v) => (fige ? v.pause() : lance(v))); });
+      const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+      menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
       const barre = document.querySelector('.barre')!;
       const suit = () => barre.classList.toggle('pleine', scrollY > 60);
       suit(); addEventListener('scroll', suit, { passive: true });

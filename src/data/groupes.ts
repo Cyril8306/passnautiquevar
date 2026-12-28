@@ -5,13 +5,15 @@
 export interface GroupeFaq { question: string; answer: string; source?: string; }
 export interface Groupe {
   slug: string;
-  cle: 'camping' | 'mairie' | 'cse' | 'seminaire' | 'club';
+  cle: 'camping' | 'colonie' | 'mairie' | 'cse' | 'seminaire' | 'club';
   menu: string;
   accroche: string;
   title: string;
   description: string;
   h1: string;
-  h1hl: string;
+  slogan: string;
+  clip: string;
+  clipAlt: string;
   reponse: string;
   image: string;
   imageAlt: string;
@@ -30,8 +32,10 @@ export const groupes: Groupe[] = [
     accroche: 'La sortie de la semaine, sans rien organiser.',
     title: 'Sortie nautique pour campings et villages vacances | Var',
     description: "Campings et villages vacances de l'Est-Var : proposez le parc aquatique géant et la mer à vos vacanciers. Un seul interlocuteur, d'Agay à Pampelonne.",
-    h1: 'Vos vacanciers à l\'eau,',
-    h1hl: 'votre équipe tranquille',
+    h1: 'Sorties nautiques pour campings et villages vacances du Var',
+    slogan: 'Vos vacanciers à l\'eau, votre équipe tranquille.',
+    clip: 'parc',
+    clipAlt: 'Parc aquatique géant du lac de l\'Aréna vu du ciel, à Roquebrune-sur-Argens',
     reponse: "Un camping ou un village vacances de l'Est-Var peut proposer toutes les activités nautiques du réseau, d'Agay à Pampelonne, avec un seul interlocuteur. Deux formules : une sortie de groupe à date fixe, avec vos animateurs, ou des bons que vos vacanciers utilisent quand ils veulent.",
     image: '/media/g-arena-1.webp',
     imageAlt: "Parc aquatique gonflable du lac de l'Aréna, à Roquebrune-sur-Argens",
@@ -58,10 +62,12 @@ export const groupes: Groupe[] = [
     menu: 'Mairies & centres de loisirs',
     accroche: 'Un devis clair, un dossier prêt à signer.',
     title: 'Sortie centre de loisirs et mairie : parc aquatique | Var',
-    description: "Mairies, centres de loisirs et colonies : une journée au parc aquatique géant de Roquebrune-sur-Argens. Devis, programme et points de sécurité réunis.",
-    h1: 'La sortie d\'été',
-    h1hl: 'que les enfants racontent',
-    reponse: "Une mairie, un centre de loisirs ou une colonie peut réserver une journée au parc aquatique du lac de l'Aréna, à Roquebrune-sur-Argens, avec un espace pour les 2 à 8 ans et des parcours pour les plus grands. Le devis réunit le programme, l'effectif et les points de sécurité à vérifier.",
+    description: "Mairies et centres de loisirs : organisez une journée au parc aquatique géant de Roquebrune-sur-Argens. Devis, programme et points de sécurité réunis.",
+    h1: 'Sorties de centre de loisirs et de mairie au parc aquatique',
+    slogan: 'La sortie d\'été que les enfants racontent.',
+    clip: 'ilot',
+    clipAlt: 'Tour à toboggans et structures gonflables du lac de l\'Aréna, vues depuis l\'îlot',
+    reponse: "Une mairie ou un centre de loisirs peut réserver une journée au parc aquatique du lac de l'Aréna, à Roquebrune-sur-Argens, avec un espace pour les 2 à 8 ans et des parcours pour les plus grands. Le devis réunit le programme, l'effectif et les points de sécurité à vérifier.",
     image: '/media/feat-arena.webp',
     imageAlt: "Vue du parc aquatique de l'Aréna et du rocher de Roquebrune",
     offres: [
@@ -83,14 +89,48 @@ export const groupes: Groupe[] = [
     ],
   },
   {
+    slug: 'colonie-de-vacances',
+    cle: 'colonie',
+    menu: 'Colonies & séjours jeunes',
+    accroche: 'Un programme par âge, du lac à la mer.',
+    title: 'Colonie de vacances : activités nautiques | Var, Estérel',
+    description: "Colonies et séjours jeunes : parc aquatique, kayak, paddle, bouées et ski nautique entre Agay et Pampelonne. Un programme par âge, sur un ou plusieurs jours.",
+    h1: 'Activités nautiques pour colonies de vacances dans le Var',
+    slogan: 'Le jour dont ils parlent encore dans le train du retour.',
+    clip: 'jeux',
+    clipAlt: "Parcours gonflables du parc aquatique du lac de l'Aréna vus du ciel",
+    reponse: "Une colonie de vacances peut réserver ses activités nautiques sur un ou plusieurs jours : parc aquatique du lac de l'Aréna dès 2 ans, kayak, paddle, bouées tractées ou ski nautique en mer. Le programme se construit par tranche d'âge, avec un seul interlocuteur. L'hébergement n'est pas compris.",
+    image: '/media/g-arena-1.webp',
+    imageAlt: "Parc aquatique gonflable du lac de l'Aréna, à Roquebrune-sur-Argens",
+    offres: [
+      { titre: 'Le grand jour au lac', texte: "Les petits dans l'espace 2-8 ans, les grands sur la tour de 12 m dès 8 ans, le pique-nique aux tables du parc. Un seul site à surveiller." },
+      { titre: 'La mer sur plusieurs jours', texte: 'Un jour kayak et paddle, un jour bouées tractées, un jour ski nautique ou wakeboard : chaque sortie change du jour précédent.' },
+      { titre: 'Les olympiades de la colo', texte: 'Relais en pédalo ou en kayak, course chronométrée sur le parc gonflable : des équipes, un classement et une vraie finale.' },
+    ],
+    prouver: {
+      titre: 'Ce que la direction du séjour doit préparer',
+      points: ["Les attestations d'aisance aquatique pour le kayak et le paddle. À défaut, un test se fait avant l'activité.", 'La liste des enfants par tranche d\'âge et le nombre d\'animateurs.', "L'assurance et les qualifications des encadrants, à demander avec le devis.", 'Une journée de repli, à fixer avec nous avant de signer.'],
+      source: { texte: 'Arrêté du 25 avril 2012 sur les activités physiques en accueil collectif de mineurs', url: 'https://www.loir-et-cher.gouv.fr/index.php/contenu/telechargement/3725/24889/file/Arr%C3%AAt%C3%A9%20du%2025%20avril%202012%20.pdf' },
+    },
+    etapes: ['Vous donnez les dates du séjour, les âges et l\'effectif.', 'On place les activités jour par jour.', 'Vous recevez le devis et le programme à joindre au projet du séjour.', 'Le jour J, un seul numéro à appeler.'],
+    faq: [
+      { question: 'Peut-on réserver plusieurs jours pour une même colonie ?', answer: 'Oui. On répartit les activités sur la durée du séjour, au lac et en mer, selon les âges et les disponibilités. Le devis regroupe toutes les journées.' },
+      { question: 'Quelles activités pour une colonie avec des âges mélangés ?', answer: "Le parc aquatique du lac de l'Aréna est le plus simple : un espace pour les 2 à 8 ans, des parcours de plusieurs niveaux et une tour de saut de 12 m dès 8 ans. Pour chaque activité en mer, l'âge minimum se confirme au 07 69 95 38 31." },
+      { question: "L'hébergement est-il compris ?", answer: "Non. L'offre porte sur les activités nautiques et le parc aquatique. Vous gardez votre centre ou votre camping, et on choisit les bases en fonction de l'endroit où vous dormez, entre Agay et Pampelonne." },
+      { question: 'Le site peut-il recevoir nos bus ?', answer: "Oui. Le lac de l'Aréna a un très grand parking gratuit et peut recevoir jusqu'à 40 bus. Des tables de pique-nique et des vestiaires sont sur place." },
+    ],
+  },
+  {
     slug: 'cse-comite-entreprise',
     cle: 'cse',
     menu: 'CSE & comités d\'entreprise',
     accroche: 'Une facture. Des bons pour tous. Zéro casse-tête.',
     title: 'CSE : activités nautiques et parc aquatique | Est-Var',
     description: "CSE du Var et des Alpes-Maritimes : journée des familles ou bons nautiques non datés à distribuer aux salariés. Une seule facture, 10 bases en bord de mer.",
-    h1: 'Le cadeau d\'été',
-    h1hl: 'qui ne finit pas au tiroir',
+    h1: 'CSE : sorties et bons nautiques pour vos salariés',
+    slogan: 'Le cadeau d\'été qui ne finit pas au tiroir.',
+    clip: 'pedalo',
+    clipAlt: 'Pédalo à toboggan vu du ciel sur une eau turquoise',
     reponse: "Un CSE peut offrir à ses salariés soit une journée des familles au parc aquatique, soit des bons nautiques à utiliser librement pendant l'été. Les bons ne sont pas datés à l'heure près, ils sont valables sur la base qui opère l'activité, et le CSE reçoit une seule facture.",
     image: '/media/act-pedalo.webp',
     imageAlt: 'Pédalo avec toboggan devant la plage de La Gaillarde, aux Issambres',
@@ -119,8 +159,10 @@ export const groupes: Groupe[] = [
     accroche: 'Sortez de la salle de réunion. Vraiment.',
     title: 'Séminaire et team building nautique | Var, Côte d\'Azur',
     description: "Séminaire ou team building sur l'eau entre Agay et Pampelonne : olympiades, relais, parc aquatique privatisable. Groupes jusqu'à 1 500 personnes.",
-    h1: 'Le team building',
-    h1hl: 'où le patron tombe à l\'eau',
+    h1: 'Séminaire et team building nautique dans le Var',
+    slogan: 'Celui où le patron tombe à l\'eau.',
+    clip: 'bouee',
+    clipAlt: 'Équipe sur une bouée tractée, face au littoral varois',
     reponse: "Le réseau organise séminaires et team buildings sur l'eau, entre Agay et Pampelonne : olympiades, relais en pédalo ou kayak, courses chronométrées sur le parc aquatique. Le site du lac de l'Aréna se privatise et accueille jusqu'à 1 500 personnes, avec des espaces adaptés pour la réunion.",
     image: '/media/act-bouees.webp',
     imageAlt: "Équipe sur une bouée tractée face au massif de l'Estérel",
@@ -148,8 +190,10 @@ export const groupes: Groupe[] = [
     accroche: 'La sortie de fin d\'année qui soude l\'équipe.',
     title: 'Sortie club et association : activités nautiques | Var',
     description: "Clubs sportifs, associations et amicales : sortie de fin d'année au parc aquatique ou en mer, entre Agay et Pampelonne. Un seul règlement pour le groupe.",
-    h1: 'La fin de saison',
-    h1hl: 'se fête dans l\'eau',
+    h1: 'Sortie de club et d\'association sur l\'eau, dans le Var',
+    slogan: 'La fin de saison se fête dans l\'eau.',
+    clip: 'paddle',
+    clipAlt: 'Paddle électrique au large de la plage',
     reponse: "Un club ou une association peut organiser sa sortie de fin d'année au parc aquatique du lac de l'Aréna ou sur les bases en mer, entre Agay et Pampelonne. Le groupe règle en une fois, repart avec une seule facture, et chacun choisit entre sensations et détente.",
     image: '/media/act-paddle.webp',
     imageAlt: 'Groupe en paddle au coucher du soleil sur la plage de La Gaillarde',

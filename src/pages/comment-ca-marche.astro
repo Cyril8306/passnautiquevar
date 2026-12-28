@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = 'Comment ça marche : le bon Pass Nautique Var aux Issambres';
+const title = "Comment ça marche : le bon Pass Nautique Var";
 const description =
-  "Passez au comptoir de La Gaillarde, payez sur place, repartez avec un bon valable sur les 10 bases nautiques de l'Est-Var. Mode d'emploi.";
+  "Vous choisissez au comptoir de La Gaillarde, aux Issambres, vous payez une fois, vous repartez avec un bon valable sur les 10 bases nautiques du réseau.";
 
 const schema = [
   {
@@ -18,19 +19,6 @@ const schema = [
 ];
 
 const content = `
-<p>Le principe tient en une phrase. Vous passez au comptoir, vous payez sur place, vous repartez avec un <strong>bon</strong> valable sur toutes les activités des 10 bases du réseau, dans l'Est-Var, d'Agay à Pampelonne. Pas de compte à créer. Pas de réservation en ligne. Voici le détail.</p>
-
-<h2>Les 3 étapes</h2>
-
-<h3>1. Vous passez au comptoir</h3>
-<p>Un seul comptoir : la <strong>Base nautique de La Gaillarde</strong>, sur la plage, aux Issambres. Vous venez, vous choisissez vos activités. Vous n'avez rien à réserver avant. Pas de site à remplir, pas de mot de passe, pas d'e-mail de confirmation à attendre.</p>
-
-<h3>2. Vous payez sur place</h3>
-<p>Le paiement se fait au comptoir. Un seul règlement couvre <strong>tout le catalogue</strong> des 10 bases, pour une ou plusieurs personnes. Vous n'avez pas à faire le tour des guichets de chaque base.</p>
-
-<h3>3. Vous repartez avec votre bon</h3>
-<p>On vous remet un <strong>bon</strong> et une <strong>facture</strong>. Le bon n'est pas figé sur une heure précise : vous l'utilisez plus tard, le jour qui vous arrange, sur la base qui opère l'activité choisie.</p>
-
 <h2>Le bon, c'est quoi exactement</h2>
 <p>Le bon, c'est votre droit d'accès à l'activité, déjà payé. Vous le présentez le jour J sur la bonne base, et c'est réglé.</p>
 <ul>
@@ -45,24 +33,27 @@ const content = `
 <h2>Ce que vous pouvez régler en un seul passage</h2>
 <p>Tout, en une fois. Plusieurs activités et plusieurs personnes sur le même passage au comptoir. Vous organisez la semaine de toute la famille ou du groupe d'un coup.</p>
 <ul>
-<li><strong>Parc aquatique géant</strong> sur le lac de l'Aréna (Roquebrune-sur-Argens) : toboggans, structures gonflables, tyrolienne, espace enfants 2-8 ans. Pass demi-journée ou journée.</li>
+<li><strong>Parc aquatique géant</strong> sur le lac de l'Aréna (Roquebrune-sur-Argens) : toboggans, structures gonflables, tyrolienne, accrobranche, espace enfants 2-8 ans. Pass demi-journée ou journée.</li>
 <li><strong>Glisse tractée</strong> : parachute ascensionnel, ski nautique, wakeboard, baby-ski, bouées tractées.</li>
 <li><strong>Bateaux</strong> : bateau sans permis (vous pilotez vous-même, aucun permis requis pour cette catégorie) ou balade avec capitaine (vous êtes passager).</li>
-<li><strong>Au départ de la plage de La Gaillarde</strong> : kayak, paddle, pédalo, scooter sous-marin. Et accrobranche.</li>
+<li><strong>Au départ de la plage de La Gaillarde</strong> : kayak, paddle, pédalo, scooter sous-marin.</li>
 </ul>
 <p>Vous mélangez ce que vous voulez, pour qui vous voulez, sur un seul bon récapitulatif.</p>
 `;
 ---
-<Base title={title} description={description} path="/comment-ca-marche/" schema={schema}>
-  <section class="content">
-    <div class="wrap">
-      <p class="eyebrow">Comment ça marche</p>
-      <h1>Le système du bon Pass Nautique Var</h1>
-      <div class="prose" set:html={content}></div>
-      <div class="content-cta">
-        <a class="btn btn-y" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>
-        <a class="btn btn-o" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
-      </div>
+<Mer title={title} description={description} path="/comment-ca-marche/" schema={schema} image="/media/v/pedalo.webp">
+  <Entete clip="pedalo" alt="Pédalo à toboggan vu du ciel sur une eau turquoise" h1="Comment réserver une activité nautique au comptoir"
+    bref="Vous passez au comptoir de La Gaillarde, aux Issambres. Vous choisissez, vous payez sur place, et vous repartez avec un bon et une facture. Le bon est valable sur la base qui opère l'activité, parmi les 10 bases du réseau, d'Agay à Pampelonne." />
+  <section class="blanc">
+    <div class="large">
+      <div class="chapeau"><h2>Les 3 étapes</h2></div>
+      <ol class="pas">
+        <li><h3>Vous passez au comptoir</h3><p>Un seul comptoir : la base nautique de La Gaillarde, sur la plage, aux Issambres. Rien à réserver avant, aucun compte à créer.</p></li>
+        <li><h3>Vous payez une fois</h3><p>Un seul règlement couvre tout le catalogue des 10 bases, pour une ou plusieurs personnes.</p></li>
+        <li><h3>Vous repartez avec votre bon</h3><p>On vous remet un bon et une facture. Vous venez le jour qui vous arrange, sur la base de l'activité.</p></li>
+      </ol>
     </div>
   </section>
-</Base>
+  <section class="blanc"><div class="large texte" set:html={content}></div></section>
+  <section class="groupes court fin"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
+</Mer>

@@ -1,6 +1,8 @@
 ---
 import Mer from '../layouts/Mer.astro';
-import Vid from '../components/Vid.astro';
+import Entete from '../components/Entete.astro';
+import Questions from '../components/Questions.astro';
+import Tuiles from '../components/Tuiles.astro';
 import { mer } from '../data/mer';
 import { site } from '../data/site';
 import { activites } from '../data/activites';
@@ -55,28 +57,10 @@ const schema = [
 ];
 ---
 <Mer title={a.title} description={a.description} path={`/${a.slug}/`} schema={schema} image={`/media/v/${m.clip}.webp`}>
-  <section class="fiche">
-    <Vid n={m.clip} alt={m.alt} eager />
-    <div class="fiche-t">
-      <p class="fil"><a href="/">Accueil</a> / <a href="/#activites">Activités</a></p>
-      <h1>{m.h1}</h1>
-      <p class="bref">{m.bref}</p>
-      <p class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt verre" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a></p>
-      <p class="preuve"><button type="button" data-fige>Figer les vidéos</button></p>
-    </div>
-  </section>
+  <Entete clip={m.clip} alt={m.alt} h1={m.h1} bref={m.bref} fil={[['Activités', '/#activites']]} />
   <section class="reperes" aria-label="Repères"><dl class="large">{m.reperes.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
   <section class="blanc"><div class="large texte" set:html={a.contentHtml}></div></section>
-  <section class="blanc questions">
-    <div class="large">
-      <h2>Questions fréquentes</h2>
-      <div>{a.faq.map((f) => <details><summary><h3>{f.question}</h3></summary><p>{f.answer}</p></details>)}</div>
-    </div>
-  </section>
+  <Questions faq={a.faq} />
   <section class="groupes court"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
-  <section class="blanc">
-    <div class="large"><div class="chapeau"><h2>À faire aussi</h2></div>
-      <div class="tuiles trois">{autres.map((x) => <a class="tuile" href={`/${x.slug}/`}><Vid n={x.clip} alt={x.alt} /><span class="tuile-t"><h3>{x.carte}</h3></span></a>)}</div>
-    </div>
-  </section>
+  <Tuiles titre="À faire aussi" slugs={autres.map((x) => x.slug)} />
 </Mer>
