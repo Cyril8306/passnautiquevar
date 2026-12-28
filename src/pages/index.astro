@@ -235,14 +235,15 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
   </section>
 
   <script>
-    // Ouverture sur téléphone : les volets défilent seuls jusqu'au premier geste.
+    // Ouverture sur petit écran : les vidéos défilent seules jusqu'au premier geste.
     const mur = document.querySelector<HTMLElement>('[data-mur]')!;
     let main = false;
     ['pointerdown', 'wheel', 'focusin'].forEach((e) => mur.addEventListener(e, () => (main = true), { passive: true }));
     setInterval(() => {
       if (main || scrollY > innerHeight * .6 || document.hidden || document.documentElement.hasAttribute('data-calme') || mur.scrollWidth <= mur.clientWidth + 4) return;
-      const n = Math.round(mur.scrollLeft / mur.clientWidth) + 1;
-      mur.scrollTo({ left: n >= mur.children.length ? 0 : n * mur.clientWidth, behavior: 'smooth' });
+      const pas = (mur.children[1] as HTMLElement).offsetLeft - (mur.children[0] as HTMLElement).offsetLeft;
+      const fin = mur.scrollLeft + mur.clientWidth >= mur.scrollWidth - 4;
+      mur.scrollTo({ left: fin ? 0 : mur.scrollLeft + pas, behavior: 'smooth' });
     }, 5000);
 
     // Qui vient ? (âge du plus jeune + nombre)
