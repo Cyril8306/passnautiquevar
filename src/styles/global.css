@@ -122,7 +122,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outli
   inset: 0;
   background: linear-gradient(to top, rgba(8, 8, 8, .96) 6%, rgba(8, 8, 8, .55) 42%, rgba(8, 8, 8, .35) 100%);
 }
-.hero-in { position: relative; z-index: 3; padding: 2.4rem 0 3.4rem; width: 100%; }
+.hero-in { position: relative; z-index: 3; padding: 6rem 0 3.4rem; width: 100%; }
 .hero-in h1 { font-size: clamp(2rem, 5.4vw, 3.7rem); margin-bottom: 1.3rem; }
 .hero-in h1 span { display: block; }
 .lede {
@@ -146,7 +146,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outli
 .tape-in i { font-style: normal; padding: 0 1.1rem; opacity: .42; }
 @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* Bandeau promo -10 % — noir, chiffre jaune géant qui pulse */
+/* Bandeau principe — noir, chiffre jaune géant qui pulse */
 .promo { background: var(--black); text-align: center; padding: clamp(2.6rem, 6.5vw, 4.4rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .promo-label { font-family: var(--mono); font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; color: var(--grey); display: block; margin-bottom: 1rem; }
 .promo-line { font-family: var(--display); text-transform: uppercase; line-height: .88; font-size: clamp(2.1rem, 8.5vw, 5.4rem); margin: 0; letter-spacing: .01em; }
@@ -308,16 +308,6 @@ footer a { color: var(--yellow); }
 .review blockquote { margin: 0 0 1.1rem; font-size: .98rem; color: rgba(255, 255, 255, .9); line-height: 1.55; }
 .review figcaption { font-family: var(--mono); font-size: .61rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 
-/* ---- Pop-up bonus (-15%) ---- */
-.popup-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8, 8, 8, .82); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 1.4rem; }
-.popup-card { position: relative; max-width: 460px; width: 100%; background: var(--coal); border: 1px solid rgba(255, 227, 0, .4); padding: 2.4rem 2rem 2rem; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7); }
-.popup-close { position: absolute; top: .8rem; right: .9rem; background: none; border: none; color: var(--grey); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: .3rem .5rem; }
-.popup-close:hover { color: var(--yellow); }
-.popup-eyebrow { font-family: var(--mono); font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--yellow); margin: 0 0 .8rem; }
-.popup-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1; margin: 0 0 1.1rem; }
-.popup-text { font-size: 1rem; color: rgba(255, 255, 255, .9); margin: 0 0 1.4rem; }
-.popup-cta { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.popup-note { font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; color: var(--grey); margin: 0; }
 
 /* ---- Planificateur ---- */
 .planner-box {

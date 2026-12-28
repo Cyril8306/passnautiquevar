@@ -5,9 +5,9 @@ import Planner from '../components/Planner.astro';
 import { site, areaServed } from '../data/site';
 import { villes } from '../data/villes';
 
-const title = "Pass Nautique Var — Toutes les activités de l'Est-Var, −10 % au comptoir";
+const title = "Pass Nautique Var — Toutes les activités nautiques de l'Est-Var";
 const description =
-  "Parc aquatique géant, parachute ascensionnel, ski nautique, bateau sans permis : toutes les activités nautiques de l'Est-Var, d'Agay à Pampelonne, réunies au comptoir de La Gaillarde (Les Issambres) avec 10 % de remise immédiate.";
+  "Parc aquatique géant, parachute ascensionnel, ski nautique, bateau sans permis : toutes les activités nautiques de l'Est-Var, d'Agay à Pampelonne, réunies au comptoir de La Gaillarde (Les Issambres). Bon offrable, non daté.";
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -32,7 +32,7 @@ const schema = [
     '@type': 'SportsActivityLocation',
     name: site.place,
     description:
-      "Point de vente unique pour toutes les activités nautiques et de loisirs de l'Est-Var, d'Agay à Pampelonne. Réservation et paiement au comptoir de La Gaillarde, 10 % de remise immédiate, bon valable sur les 10 bases du réseau.",
+      "Point de vente unique pour toutes les activités nautiques et de loisirs de l'Est-Var, d'Agay à Pampelonne. Réservation et paiement au comptoir de La Gaillarde, bon valable sur les 10 bases du réseau.",
     url: site.domain,
     telephone: site.phoneIntl,
     address: {
@@ -87,12 +87,12 @@ const schema = [
     </div>
     <div class="hero-in">
       <div class="wrap">
-        <span class="badge badge--promo">−10 % immédiat · sur tout le catalogue</span>
-        <h1><span>Offre exceptionnelle :</span> <span class="hl">toutes nos activités à prix préférentiel !</span></h1>
+        <span class="badge badge--promo">Bon offrable · sans date</span>
+        <h1><span>Toute la mer, tout le lac :</span> <span class="hl">un seul comptoir !</span></h1>
         <p class="lede">
           D'Agay à Pampelonne : le parc aquatique géant et toutes les activités de
           nos 10 bases nautiques, achetées en une fois au comptoir de La Gaillarde.
-          10 % de remise immédiate, qui n'existe qu'ici.
+          Un bon offrable, sans date imposée, et une seule facture.
         </p>
         <div class="hero-cta">
           <a class="btn btn-y" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>
@@ -126,8 +126,8 @@ const schema = [
 
   <section class="promo">
     <div class="wrap">
-      <span class="promo-label">L'offre du comptoir · La Gaillarde</span>
-      <p class="promo-line"><span class="promo-num">−10 %</span> sur <span class="hl">toutes nos activités</span></p>
+      <span class="promo-label">Le principe · La Gaillarde</span>
+      <p class="promo-line"><span class="promo-num">1 comptoir</span> pour <span class="hl">10 bases nautiques</span></p>
     </div>
   </section>
 
@@ -148,8 +148,8 @@ const schema = [
           <p>Sur la plage, au comptoir de La Gaillarde. Sans réservation en ligne, sans compte à créer.</p>
         </div>
         <div class="step rv">
-          <b>−10 % immédiat</b>
-          <p>Dix pour cent de remise sur toutes les activités des 10 bases, pour toute la famille, en un seul passage.</p>
+          <b>Vous réglez en une fois</b>
+          <p>Toutes les activités des 10 bases, pour toute la famille, en un seul passage.</p>
         </div>
         <div class="step rv">
           <b>Vous repartez avec un bon</b>
@@ -164,7 +164,7 @@ const schema = [
     <div class="wrap">
       <div class="head rv">
         <p class="eyebrow">Le catalogue</p>
-        <h2>Toutes <span class="hl">remisées</span> ici</h2>
+        <h2>Tout se prend <span class="hl">ici</span></h2>
       </div>
     </div>
     <div class="feature rv">
@@ -301,8 +301,8 @@ const schema = [
       <h2>Pourquoi réserver ici</h2>
       <div class="args">
         <div class="arg rv">
-          <b>Le meilleur prix, ici</b>
-          <p>Les 10 % de remise ne s'obtiennent qu'au comptoir de La Gaillarde, en réglant sur place — pas base par base.</p>
+          <b>Un vrai conseil</b>
+          <p>Au comptoir de La Gaillarde, on vous oriente selon l'âge, l'envie et la météo — pas besoin d'appeler base par base.</p>
         </div>
         <div class="arg rv">
           <b>Un bon, ça s'offre</b>
@@ -354,11 +354,11 @@ const schema = [
       <div class="faq rv">
         <details>
           <summary>Comment réserver les activités à La Gaillarde ?</summary>
-          <p>Vous passez au comptoir de la base de La Gaillarde, aux Issambres. Vous choisissez vos activités, vous réglez sur place au tarif préférentiel, et vous repartez avec un bon et une facture. Le tarif remisé n'existe qu'au comptoir : il n'y a pas de réservation en ligne.</p>
+          <p>Vous passez au comptoir de la base de La Gaillarde, aux Issambres. Vous choisissez vos activités, vous réglez sur place, et vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.</p>
         </details>
         <details>
           <summary>Peut-on réserver en ligne ou faut-il venir sur place ?</summary>
-          <p>Tout se passe au comptoir, sur la plage de La Gaillarde. C'est justement ce passage sur place qui débloque le tarif préférentiel sur l'ensemble du catalogue. Le site sert à préparer votre visite : vous savez déjà ce que vous voulez en arrivant.</p>
+          <p>Tout se passe au comptoir, sur la plage de La Gaillarde. Ce passage sur place couvre l'ensemble du catalogue. Le site sert à préparer votre visite : vous savez déjà ce que vous voulez en arrivant.</p>
         </details>
         <details>
           <summary>Peut-on offrir un bon à quelqu'un d'autre ?</summary>

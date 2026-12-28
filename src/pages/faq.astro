@@ -5,7 +5,7 @@ import faqData from '../data/faq.json';
 
 const title = 'FAQ — Activités nautiques de La Gaillarde, Les Issambres';
 const description =
-  "Réserver, tarif au comptoir, bon offrable, parc aquatique, parachute, bateau sans permis : les réponses sur les activités nautiques de l'Est-Var, au comptoir de La Gaillarde.";
+  "Réserver au comptoir, bon offrable, parc aquatique, parachute, bateau sans permis : les réponses sur les activités nautiques de l'Est-Var, au comptoir de La Gaillarde.";
 
 // FAQPage JSON-LD : UNIQUEMENT les réponses réellement rédigées (les autres renvoient au comptoir).
 const answered = faqData.sections.flatMap((s) => s.items).filter((it) => it.status === 'answered');
@@ -34,7 +34,7 @@ const schema = [faqSchema, breadcrumb];
       <p class="eyebrow">Questions fréquentes</p>
       <h1>Ce qu'on nous demande</h1>
       <p class="faq-intro">
-        Réservation, tarif, bon, conditions d'accès : nos réponses claires, au comptoir de la
+        Réservation, bon, conditions d'accès : nos réponses claires, au comptoir de la
         Base nautique de La Gaillarde, aux Issambres. Une question qui n'est pas ici ? Appelez le
         <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>.
       </p>

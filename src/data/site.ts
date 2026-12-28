@@ -7,7 +7,7 @@
 export const site = {
   name: 'Pass Nautique Var',
   domain: 'https://www.passnautiquevar.fr',
-  tagline: "Toutes les activités de l'Est-Var, −10 % au comptoir de La Gaillarde.",
+  tagline: "Toutes les activités de l'Est-Var, un seul comptoir : La Gaillarde.",
 
   // Contact
   phone: '07 69 95 38 31',
