@@ -1,14 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import Tape from '../components/Tape.astro';
-import Planner from '../components/Planner.astro';
+import Mer from '../layouts/Mer.astro';
+import Vid from '../components/Vid.astro';
+import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
 import { villes } from '../data/villes';
 import { groupes } from '../data/groupes';
 
-const title = "Pass Nautique Var — Toutes les activités nautiques de l'Est-Var";
+const title = "Activités nautiques et parc aquatique dans le Var | Pass Nautique";
 const description =
-  "Parc aquatique géant, parachute ascensionnel, ski nautique, bateau sans permis : toutes les activités nautiques de l'Est-Var, d'Agay à Pampelonne, réunies au comptoir de La Gaillarde (Les Issambres). Bon offrable, non daté.";
+  "De 2 à 99 ans, de 1 à 1 500 personnes : parc aquatique géant, parachute, bouées, bateau sans permis. Tout l'Est-Var au comptoir de La Gaillarde.";
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -69,360 +69,213 @@ const schema = [
     ],
   },
 ];
+schema.push({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: "Activités nautiques dans l'Est-Var",
+  itemListElement: mer.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.carte, url: `${site.domain}/${m.slug}/` })),
+} as any);
+const cote = ['agay', 'saint-raphael', 'frejus', 'saint-aygulf', 'roquebrune-sur-argens', 'les-issambres', 'sainte-maxime', 'ramatuelle-pampelonne'].map((s) => villes.find((v) => v.slug === s)!);
+const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 ---
-<Base title={title} description={description} path="/" schema={schema}>
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="ph scrim">
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="/media/hero-arena.webp"
-        width="720"
-        height="1000"
-      >
-        <source src="/media/hero-arena.mp4" type="video/mp4" />
-      </video>
+<Mer title={title} description={description} path="/" schema={schema} image="/media/v/parc.webp">
+  <section class="ouverture">
+    <div class="mur" data-mur>
+      {mur.map((m, i) => (
+        <a class="volet" href={`/${m.slug}/`}>
+          <Vid n={m.clip} alt={m.alt} eager={i === 0} />
+          <span>{m.carte}</span>
+        </a>
+      ))}
     </div>
-    <div class="hero-in">
-      <div class="wrap">
-        <span class="badge badge--promo">Bon offrable · sans date</span>
-        <h1><span>Toute la mer, tout le lac :</span> <span class="hl">un seul comptoir !</span></h1>
-        <p class="lede">
-          D'Agay à Pampelonne : le parc aquatique géant et toutes les activités de
-          nos 10 bases nautiques, achetées en une fois au comptoir de La Gaillarde.
-          Un bon offrable, sans date imposée, et une seule facture.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-y" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>
-          <a class="btn btn-o" href="#activites">Voir les activités</a>
-        </div>
-        <div class="hero-badges">
-          <p class="hero-badge-exp">★ + de 30 ans d'expérience et de présence</p>
-          <p class="hero-badge-exp">🅿️ Grand parking gratuit</p>
-        </div>
-        <p class="hero-trust"><strong>★ 4,4 / 5</strong> · 121 avis Google · base de La Gaillarde</p>
-        <p class="hero-tel">Une question ? Appelez le <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
-        <p class="weather" id="pnv-weather" hidden></p>
+    <div class="titre">
+      <h1>
+        <span class="cle">Activités nautiques et parc aquatique dans le Var</span>{" "}
+        <span class="geant">De <b>2</b> à <b>99</b> ans.</span>{" "}
+        <span class="geant">De <b>1</b> à <b>1&nbsp;500</b> personnes.</span>
+      </h1>
+      <p class="act">
+        <a class="bt soleil" href="#activites">Choisir mon activité</a>
+        <a class="bt verre" href="/groupes/">On vient en groupe</a>
+      </p>
+      <p class="preuve"><strong>4,4 sur 5</strong>, 121 avis Google <button type="button" data-fige>Figer les vidéos</button></p>
+    </div>
+  </section>
+
+  <section class="choix" aria-labelledby="choix-t">
+    <div class="large choix-g">
+      <div>
+        <h2 id="choix-t">Dites-nous qui vient</h2>
+        <form data-choix>
+          <label for="c-age">Le plus jeune a <output data-age>8 ans</output></label>
+          <input id="c-age" name="age" type="range" min="2" max="99" value="8" />
+          <label for="c-nb">Vous êtes <output data-nb>4</output></label>
+          <input id="c-nb" name="nb" type="range" min="0" max="16" value="3" />
+        </form>
+      </div>
+      <div class="reponse" aria-live="polite" data-rep>
+        <p class="rep-t">Tout le monde grimpe à la tour de 12 m.</p>
+        <p>Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l'âge minimum se confirme au comptoir.</p>
+        <p class="rep-l"><a href="/parc-aquatique-arena/">Parc aquatique géant</a><a href="/bouees-tractees/">Bouées tractées</a><a href="/kayak-paddle-pedalo/">Pédalo à toboggan</a></p>
       </div>
     </div>
-  </header>
+  </section>
+
+  <section id="activites" class="blanc">
+    <div class="large">
+      <div class="chapeau">
+        <h2>Que faire sur l'eau dans l'Est-Var&nbsp;?</h2>
+        <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. Vous choisissez et vous réglez en une fois au comptoir de La Gaillarde, aux Issambres. Vous repartez avec un bon sans date imposée, que vous pouvez offrir.</p>
+      </div>
+      <div class="tuiles">
+        {[
+          { m: mer[0], p: 'Des parcours gonflables, une tour de 12 m et un espace pour les 2 à 8 ans.', c: 'jeux', a: 'Structures gonflables et toboggans du parc aquatique géant vus du ciel' },
+          { m: mer[1], p: 'Le bateau tire, la voile monte, vous regardez le golfe.' },
+          { m: mer[4], p: 'Douce avec les enfants, sportive entre amis.' },
+          { m: mer[2], p: 'Une planche ou deux skis, un pilote, et du baby-ski pour les petits.' },
+          { m: mer[3], p: 'Vous tenez la barre, aucun permis demandé.' },
+          { m: mer[5], p: 'Départ direct du sable, à votre rythme.', c: 'paddle', a: 'Paddle électrique sur une eau claire, en gilet de sauvetage', t: 'Paddle, kayak, trottinette' },
+          { m: mer[5], p: 'Deux poignées, une hélice, et vous volez sous la surface.', c: 'scooter', a: 'Plongeuse tractée par un scooter sous-marin dans une eau bleue', t: 'Scooter sous-marin' },
+        ].map((x) => (
+          <a class="tuile" href={`/${x.m.slug}/`}>
+            <Vid n={x.c ?? x.m.clip} alt={x.a ?? x.m.alt} />
+            <span class="tuile-t"><h3>{x.t ?? x.m.carte}</h3><span>{x.p}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="place">
+    <div class="large place-g">
+      <Vid n="ilot" alt="L'îlot bar au toit de paille posé sur le lac de l'Aréna, devant les toboggans" />
+      <div>
+        <h2>Au lac, tout est sur place</h2>
+        <p>Vous arrivez le matin, vous repartez le soir. Entre les deux, plus besoin de la voiture.</p>
+        <ul>
+          <li><h3>Très grand parking gratuit</h3><p>Pour les voitures et jusqu'à 40 bus.</p></li>
+          <li><h3>Îlot bar</h3><p>Un verre au bord de l'eau, face aux toboggans.</p></li>
+          <li><h3>Restaurant et snack</h3><p>Ouverts 7 jours sur 7 en saison.</p></li>
+          <li><h3>Tables de pique-nique</h3><p>À disposition au bord du lac.</p></li>
+          <li><h3>Vestiaires et casiers</h3><p>Pour se changer et ranger ses affaires.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ruban">
+    <Vid n="esterel" alt="Bateau sans permis longeant les roches rouges de l'Estérel, près d'Agay" large />
+    <div class="large">
+      <h2>L'Estérel, vu de la mer</h2>
+      <p>Pas de permis, un briefing au départ, et les roches rouges d'Agay pour vous.</p>
+      <a class="bt soleil" href="/bateau-sans-permis/">Louer un bateau sans permis</a>
+    </div>
+  </section>
+
+  <section class="groupes">
+    <div class="large groupes-g">
+      <div>
+        <h2>Vous venez à 10 ou à 1&nbsp;500&nbsp;?</h2>
+        <p>Camping, colonie, mairie, CSE, séminaire ou club : une seule personne à appeler, un programme à montrer, un devis sur mesure. Le lac de l'Aréna se privatise et reçoit jusqu'à 40 bus.</p>
+        <ul>
+          {groupes.map((g) => <li><a href={`/groupes/${g.slug}/`}>{g.menu}</a></li>)}
+        </ul>
+        <a class="bt soleil" href="/groupes/#programme">Créer mon programme de groupe</a>
+      </div>
+      <Vid n="parc" alt="Le parc aquatique du lac de l'Aréna et sa plage, réservables pour un groupe" />
+    </div>
+  </section>
+
+  <section class="blanc">
+    <div class="large">
+      <div class="chapeau"><h2>Un passage au comptoir, et c'est réglé</h2></div>
+      <ol class="pas">
+        <li><h3>Vous choisissez</h3><p>Sur la plage de La Gaillarde, avec quelqu'un qui connaît chaque base. Aucun compte à créer.</p></li>
+        <li><h3>Vous payez une fois</h3><p>Toutes les activités, pour toute la famille, sur une seule facture.</p></li>
+        <li><h3>Vous partez quand vous voulez</h3><p>Le bon n'a pas de date imposée. Vous l'utilisez sur la base de l'activité, ou vous l'offrez.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cote">
+    <div class="large">
+      <h2>Le long de la côte, d'Agay à Pampelonne</h2>
+      <ol class="ligne">
+        {cote.map((v) => <li><a href={`/activites-nautiques/${v.slug}/`}>{v.name}</a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="blanc">
+    <div class="large">
+      <div class="chapeau"><h2>4,4 sur 5, d'après 121 avis Google</h2><p>Les clients de la base de La Gaillarde racontent.</p></div>
+      <div class="avis">
+        <figure><blockquote>On a adoré cette expérience avec notre pédalo. Une promenade en mer juste incroyable. L'équipe sur place trop agréable, prix raisonnables… et à la fin, les boissons rafraîchissantes. À refaire, merci beaucoup !</blockquote><figcaption>Maria · Local Guide · Avis Google août 2024</figcaption></figure>
+        <figure><blockquote>J'ai fait du pédalo et du paddle électrique à la base nautique. Un super accueil de Cyril, très à l'écoute, très sympa et très professionnel. Une très belle expérience, je recommande fortement. Je reviendrai sans faute l'année prochaine. Un grand merci !</blockquote><figcaption>Sandrine R. · Avis Google août 2024</figcaption></figure>
+        <figure><blockquote>What a great experience! We rented an electric board and it was nice for my 6-year-old daughter, she really enjoyed it! The sea is beautiful with lots of fishes. The man there was very friendly and explained everything clearly. I really recommend!</blockquote><figcaption>Maxer D. · Local Guide · Avis Google septembre 2024</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="blanc questions">
+    <div class="large">
+      <h2>Questions fréquentes</h2>
+      <div>
+        <details open><summary><h3>Comment réserver une activité nautique à La Gaillarde&nbsp;?</h3></summary><p>Vous passez au comptoir de la base de La Gaillarde, aux Issambres. Vous choisissez vos activités, vous réglez sur place, et vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.</p></details>
+        <details><summary><h3>À partir de quel âge peut-on venir&nbsp;?</h3></summary><p>Dès 2 ans au parc aquatique du lac de l'Aréna, dans un espace réservé aux 2 à 8 ans. La tour de saut de 12 m est accessible dès 8 ans. Pour les autres activités, l'âge minimum se confirme au {site.phone}.</p></details>
+        <details><summary><h3>Peut-on venir en groupe&nbsp;?</h3></summary><p>Oui. Le lac de l'Aréna accueille jusqu'à 1&nbsp;500 personnes et peut être privatisé. Campings, colonies, mairies, CSE et clubs reçoivent un devis sur mesure.</p></details>
+        <details><summary><h3>Peut-on offrir un bon à quelqu'un&nbsp;?</h3></summary><p>Oui. Le bon n'a pas de date imposée. La personne qui le reçoit se présente à la base concernée, le jour qui l'arrange.</p></details>
+        <p><a href="/faq/">Voir toutes les questions</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="venir" class="venir">
+    <div class="large venir-g">
+      <Vid n="plage" alt="La plage de La Gaillarde aux Issambres et la base nautique vues du ciel" />
+      <div>
+        <h2>On vous attend sur la plage</h2>
+        <p>{site.place}<br />{site.town} ({site.postal}), {site.region}</p>
+        <p>{site.hoursHuman}</p>
+        <p class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt ligne-b" href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p>
+      </div>
+    </div>
+  </section>
 
   <script>
-    (async () => {
-      const el = document.getElementById('pnv-weather');
-      if (!el) return;
-      try {
-        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.3486&longitude=6.7148&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FParis');
-        const c = (await res.json()).current;
-        const W = { 0: '☀️ ciel dégagé', 1: '🌤️ peu nuageux', 2: '⛅ nuageux', 3: '☁️ couvert', 45: '🌫️ brouillard', 48: '🌫️ brouillard', 51: '🌦️ bruine', 53: '🌦️ bruine', 55: '🌦️ bruine', 61: '🌧️ pluie', 63: '🌧️ pluie', 65: '🌧️ forte pluie', 80: '🌦️ averses', 81: '🌦️ averses', 82: '🌦️ fortes averses', 95: '⛈️ orage' };
-        const label = W[c.weather_code] || '';
-        el.textContent = "Aujourd'hui à La Gaillarde : " + label + ' ' + Math.round(c.temperature_2m) + '° · vent ' + Math.round(c.wind_speed_10m) + ' km/h';
-        el.hidden = false;
-      } catch (e) { /* silencieux */ }
-    })();
+    // Ouverture sur téléphone : les volets défilent seuls jusqu'au premier geste.
+    const mur = document.querySelector<HTMLElement>('[data-mur]')!;
+    let main = false;
+    ['pointerdown', 'wheel', 'focusin'].forEach((e) => mur.addEventListener(e, () => (main = true), { passive: true }));
+    setInterval(() => {
+      if (main || scrollY > innerHeight * .6 || document.hidden || document.documentElement.hasAttribute('data-calme') || mur.scrollWidth <= mur.clientWidth + 4) return;
+      const n = Math.round(mur.scrollLeft / mur.clientWidth) + 1;
+      mur.scrollTo({ left: n >= mur.children.length ? 0 : n * mur.clientWidth, behavior: 'smooth' });
+    }, 5000);
+
+    // Qui vient ? (âge du plus jeune + nombre)
+    const NB = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100, 200, 500, 1000, 1500];
+    const f = document.querySelector<HTMLFormElement>('[data-choix]')!;
+    const q = (s: string) => document.querySelector<HTMLElement>(s)!;
+    const L: Record<string, [string, string]> = {
+      parc: ['Parc aquatique géant', '/parc-aquatique-arena/'], bouee: ['Bouées tractées', '/bouees-tractees/'], pedalo: ['Pédalo à toboggan', '/kayak-paddle-pedalo/'],
+      ski: ['Ski nautique, baby-ski', '/ski-nautique-wakeboard/'], para: ['Parachute ascensionnel', '/parachute-ascensionnel/'], bateau: ['Bateau et balade', '/bateau-sans-permis/'], grp: ['Mon programme de groupe', '/groupes/#programme'],
+    };
+    const maj = () => {
+      const age = +(f.elements.namedItem('age') as HTMLInputElement).value;
+      const nb = NB[+(f.elements.namedItem('nb') as HTMLInputElement).value];
+      q('[data-age]').textContent = age + ' ans';
+      q('[data-nb]').textContent = nb === 1 ? 'seul' : nb.toLocaleString('fr-FR');
+      let t: string, p: string, l: string[];
+      if (age < 8) { t = 'Direction l\'espace des 2 à 8 ans.'; p = 'Il est réservé aux petits, au parc aquatique. En mer, la bouée a une version douce et le pédalo a son toboggan.'; l = ['parc', 'pedalo', 'bouee']; }
+      else if (age < 18) { t = 'Tout le monde grimpe à la tour de 12 m.'; p = 'Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l\'âge minimum se confirme au comptoir.'; l = ['parc', 'bouee', 'pedalo']; }
+      else if (age < 60) { t = 'À vous le ciel et le large.'; p = 'Parachute au-dessus du golfe, wakeboard dans le sillage, ou la barre d\'un bateau sans permis.'; l = ['para', 'ski', 'bateau']; }
+      else { t = 'La mer, à votre allure.'; p = 'La balade se fait avec un skipper à la barre, le pédalo part du sable, et le parachute ne demande rien à piloter.'; l = ['bateau', 'pedalo', 'para']; }
+      if (nb >= 10) { p += ' À ' + nb.toLocaleString('fr-FR') + ', on vous prépare un programme et un devis.'; l = ['grp', ...l.slice(0, 2)]; }
+      q('.rep-t').textContent = t;
+      q('.rep-t + p').textContent = p;
+      q('.rep-l').innerHTML = l.map((k) => `<a href="${L[k][1]}">${L[k][0]}</a>`).join('');
+    };
+    f.addEventListener('input', maj); f.addEventListener('submit', (e) => e.preventDefault()); maj();
   </script>
-
-  <section class="promo">
-    <div class="wrap">
-      <span class="promo-label">Le principe · La Gaillarde</span>
-      <p class="promo-line"><span class="promo-num">1 comptoir</span> pour <span class="hl">10 bases nautiques</span></p>
-    </div>
-  </section>
-
-  <Tape />
-
-  <Planner />
-
-  <!-- ============ COMMENT ÇA MARCHE ============ -->
-  <section class="steps">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2>Trois pas, un bon</h2>
-      </div>
-      <div class="steps-g">
-        <div class="step rv">
-          <b>Vous choisissez ici</b>
-          <p>Sur la plage, au comptoir de La Gaillarde. Sans réservation en ligne, sans compte à créer.</p>
-        </div>
-        <div class="step rv">
-          <b>Vous réglez en une fois</b>
-          <p>Toutes les activités des 10 bases, pour toute la famille, en un seul passage.</p>
-        </div>
-        <div class="step rv">
-          <b>Vous repartez avec un bon</b>
-          <p>À utiliser le jour qui vous arrange, sur la base concernée. Un bon + une facture.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PILIER : PARC AQUATIQUE ARENA ============ -->
-  <section id="activites" style="padding-top:0">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Le catalogue</p>
-        <h2>Tout se prend <span class="hl">ici</span></h2>
-      </div>
-    </div>
-    <div class="feature rv">
-      <div class="ph scrim">
-        <img src="/media/feat-arena.webp" alt="Parc aquatique gonflable géant sur le lac de l'Aréna à Roquebrune-sur-Argens, avec le rocher en fond" width="1200" height="800" loading="lazy" />
-      </div>
-      <div class="feature-in">
-        <div class="wrap">
-          <span class="badge">Le plus demandé</span>
-          <h3>Parc aquatique géant</h3>
-          <ul>
-            <li>Toboggans géants</li>
-            <li>Structures gonflables</li>
-            <li>Tyrolienne</li>
-            <li>Espace 2–8 ans</li>
-          </ul>
-          <p>Le plus grand terrain de jeu aquatique du secteur, sur le lac de l'Arena. Pass demi-journée ou journée, à réserver au comptoir.</p>
-          <a class="btn btn-y" href="/parc-aquatique-arena/">Découvrir le parc géant</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============ GRILLE ACTIVITÉS ============ -->
-    <div class="wrap">
-      <div class="grid">
-        <a class="card rv" href="/parachute-ascensionnel/">
-          <div class="ph scrim">
-            <img src="/media/card-parachute.webp" alt="Parachute ascensionnel jaune en forme de smiley au-dessus de la mer du golfe" width="720" height="900" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Sensations</span>
-            <h3>Parachute ascensionnel</h3>
-            <p>Le smiley jaune du golfe. Vol à deux ou à trois, vue plein ciel.</p>
-          </div>
-        </a>
-
-        <a class="card rv" href="/ski-nautique-wakeboard/">
-          <div class="ph scrim">
-            <img src="/media/act-ski.webp" alt="Ski nautique et wakeboard tractés derrière un bateau dans l'Est-Var" width="1080" height="1080" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Glisse</span>
-            <h3>Ski nautique &amp; wakeboard</h3>
-            <p>Leçon ou session libre. Baby-ski pour les plus jeunes.</p>
-          </div>
-        </a>
-
-        <a class="card rv" href="/bateau-sans-permis/">
-          <div class="ph scrim">
-            <img src="/media/act-bateau.webp" alt="Sortie en bateau sans permis au départ des Issambres, mer du golfe" width="1080" height="1350" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Bateau</span>
-            <h3>Bateau sans permis</h3>
-            <p>Vous pilotez. Aucun permis requis, briefing au départ.</p>
-          </div>
-        </a>
-
-        <a class="card rv" href="/bateau-sans-permis/">
-          <div class="ph scrim">
-            <img src="/media/act-balade.webp" alt="Balade en bateau avec skipper au large du golfe de Saint-Tropez" width="1100" height="1100" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Bateau</span>
-            <h3>Balade avec capitaine</h3>
-            <p>Les calanques du golfe, tranquille, sans rien piloter.</p>
-          </div>
-        </a>
-
-        <a class="card rv" href="/bouees-tractees/">
-          <div class="ph scrim">
-            <img src="/media/act-bouees.webp" alt="Bouée tractée derrière un bateau dans l'Est-Var, face au massif de l'Estérel" width="1080" height="720" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Sensations</span>
-            <h3>Bouées tractées</h3>
-            <p>Douce avec les enfants ou musclée. Vous choisissez le rythme.</p>
-          </div>
-        </a>
-
-        <a class="card rv" href="/kayak-paddle-pedalo/">
-          <div class="ph scrim">
-            <img src="/media/act-pedalo.webp" alt="Pédalo sur l'eau devant la plage de La Gaillarde, aux Issambres" width="1080" height="720" loading="lazy" />
-          </div>
-          <div class="card-in">
-            <span class="k">Sur place</span>
-            <h3>Kayak · Paddle · Pédalo</h3>
-            <p>Directement sur la plage de La Gaillarde. Et scooter sous-marin.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GALERIE ============ -->
-  <section>
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">En images</p>
-        <h2>La base, en <span class="hl">vrai</span></h2>
-      </div>
-      <div class="gallery rv">
-        <figure class="gallery-item gallery-item--wide">
-          <video autoplay muted loop playsinline poster="/media/g-cove.webp" width="500" height="500">
-            <source src="/media/gallery-moritto.mp4" type="video/mp4" />
-          </video>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-arena-1.webp" alt="Parc aquatique géant sur le lac de l'Aréna" width="720" height="1000" loading="lazy" />
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-cove.webp" alt="Eau turquoise de La Gaillarde vue du ciel" width="720" height="1280" loading="lazy" />
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-kayak-2.webp" alt="Sortie kayak au départ de la plage de La Gaillarde" width="720" height="1280" loading="lazy" />
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-arena-2.webp" alt="Structures gonflables du parc aquatique de l'Aréna" width="720" height="1000" loading="lazy" />
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-para-2.webp" alt="Parachute ascensionnel jaune au-dessus de la mer" width="720" height="1280" loading="lazy" />
-        </figure>
-        <figure class="gallery-item">
-          <img src="/media/g-balade.webp" alt="Balade en bateau et paddle au large du golfe de Saint-Tropez" width="1100" height="733" loading="lazy" />
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ POURQUOI ICI (FLIP JAUNE) ============ -->
-  <section class="flip">
-    <div class="wrap">
-      <p class="eyebrow">L'avantage plage</p>
-      <h2>Pourquoi réserver ici</h2>
-      <div class="args">
-        <div class="arg rv">
-          <b>Un vrai conseil</b>
-          <p>Au comptoir de La Gaillarde, on vous oriente selon l'âge, l'envie et la météo — pas besoin d'appeler base par base.</p>
-        </div>
-        <div class="arg rv">
-          <b>Un bon, ça s'offre</b>
-          <p>Cadeau, anniversaire, fin de séjour. Le bon change de mains sans problème.</p>
-        </div>
-        <div class="arg rv">
-          <b>Un passage, tout le séjour</b>
-          <p>Une seule visite au comptoir couvre toute la famille et toutes les envies de la semaine.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GROUPES ============ -->
-  <section class="gr-accueil">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Campings, mairies, CSE, clubs</p>
-        <h2>Vous venez <span class="hl">à 10 ou à 1 500</span> ?</h2>
-        <p>Une seule personne à appeler, un programme prêt en 60 secondes, un devis sur mesure.</p>
-      </div>
-      <nav class="villes-grid rv" aria-label="Offres groupes">
-        {groupes.map((g) => <a class="ville-link" href={`/groupes/${g.slug}/`}>{g.menu}</a>)}
-      </nav>
-      <p style="margin-top:2.4rem"><a class="btn btn-y" href="/groupes/#programme">Créer mon programme groupe</a></p>
-    </div>
-  </section>
-
-  <!-- ============ AVIS ============ -->
-  <section class="reviews">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Ils y étaient</p>
-        <h2>★ 4,4 · <span class="hl">121 avis Google</span></h2>
-        <p>Ce que disent les clients de la base de La Gaillarde.</p>
-      </div>
-      <div class="reviews-grid rv">
-        <figure class="review">
-          <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>On a adoré cette expérience avec notre pédalo. Une promenade en mer juste incroyable. L'équipe sur place trop agréable, prix raisonnables… et à la fin, les boissons rafraîchissantes. À refaire, merci beaucoup !</blockquote>
-          <figcaption>Maria · Local Guide · Avis Google — août 2024</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>J'ai fait du pédalo et du paddle électrique à la base nautique. Un super accueil de Cyril, très à l'écoute, très sympa et très professionnel. Une très belle expérience, je recommande fortement. Je reviendrai sans faute l'année prochaine. Un grand merci !</blockquote>
-          <figcaption>Sandrine R. · Avis Google — août 2024</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>What a great experience! We rented an electric board and it was nice for my 6-year-old daughter, she really enjoyed it! The sea is beautiful with lots of fishes. The man there was very friendly and explained everything clearly. I really recommend!</blockquote>
-          <figcaption>Maxer D. · Local Guide · Avis Google — septembre 2024</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ TEASER ============ -->
-  <section>
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Ce qu'on nous demande</h2>
-      </div>
-      <div class="faq rv">
-        <details>
-          <summary>Comment réserver les activités à La Gaillarde ?</summary>
-          <p>Vous passez au comptoir de la base de La Gaillarde, aux Issambres. Vous choisissez vos activités, vous réglez sur place, et vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.</p>
-        </details>
-        <details>
-          <summary>Peut-on réserver en ligne ou faut-il venir sur place ?</summary>
-          <p>Tout se passe au comptoir, sur la plage de La Gaillarde. Ce passage sur place couvre l'ensemble du catalogue. Le site sert à préparer votre visite : vous savez déjà ce que vous voulez en arrivant.</p>
-        </details>
-        <details>
-          <summary>Peut-on offrir un bon à quelqu'un d'autre ?</summary>
-          <p>Oui. Le bon peut être offert : cadeau, anniversaire, souvenir de vacances. La personne qui le reçoit se présente à la base concernée pour vivre l'activité.</p>
-        </details>
-      </div>
-      <p style="margin-top:2.4rem"><a class="btn btn-o" href="/faq/">Voir toutes les questions →</a></p>
-    </div>
-  </section>
-
-  <!-- ============ VILLES ============ -->
-  <section>
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Où que vous soyez</p>
-        <h2>Vos activités <span class="hl">près de chez vous</span></h2>
-        <p>De La Gaillarde à tout l'Est-Var, d'Agay à Pampelonne : les activités du réseau depuis votre lieu de vacances.</p>
-      </div>
-      <nav class="villes-grid rv" aria-label="Activités nautiques par ville">
-        {villes.map((v) => (
-          <a class="ville-link" href={`/activites-nautiques/${v.slug}/`}>{v.name}</a>
-        ))}
-      </nav>
-    </div>
-  </section>
-
-  <!-- ============ NOUS TROUVER ============ -->
-  <section id="venir" class="steps">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Nous trouver</p>
-        <h2>Base de <span class="hl">La Gaillarde</span></h2>
-      </div>
-      <div class="visit">
-        <div class="map rv">
-          <img src="/media/card-base.webp" alt="Plage de La Gaillarde aux Issambres vue du ciel" width="720" height="540" loading="lazy" />
-        </div>
-        <dl class="rv">
-          <dt>Adresse</dt>
-          <dd>{site.place}<br />{site.town} ({site.postal}), {site.region}</dd>
-          <dt>Téléphone</dt>
-          <dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd>
-          <dt>Horaires</dt>
-          <dd>{site.hoursHuman}</dd>
-          <dt>Y aller</dt>
-          <dd><a href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire →</a></dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-</Base>
+</Mer>

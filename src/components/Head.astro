@@ -6,8 +6,9 @@ interface Props {
   description: string;
   path?: string;
   image?: string;
+  mer?: boolean;
 }
-const { title, description, path = '', image = '/media/hero-arena.webp' } = Astro.props;
+const { title, description, path = '', image = '/media/hero-arena.webp', mer = false } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 ---
@@ -16,7 +17,7 @@ const ogImage = new URL(image, Astro.site).href;
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" content="#080808" />
+<meta name="theme-color" content={mer ? "#06283D" : "#080808"} />
 <meta name="google-site-verification" content="AXxYyIhRpNGAZIRJf0kyiBYinQyLRP8nfKEbKPSEtXs" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -34,6 +35,8 @@ const ogImage = new URL(image, Astro.site).href;
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+  href={mer
+    ? "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:wght@400;500;700&display=swap"
+    : "https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"}
   rel="stylesheet"
 />
