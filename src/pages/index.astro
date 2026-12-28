@@ -4,6 +4,7 @@ import Tape from '../components/Tape.astro';
 import Planner from '../components/Planner.astro';
 import { site, areaServed } from '../data/site';
 import { villes } from '../data/villes';
+import { groupes } from '../data/groupes';
 
 const title = "Pass Nautique Var — Toutes les activités nautiques de l'Est-Var";
 const description =
@@ -313,6 +314,21 @@ const schema = [
           <p>Une seule visite au comptoir couvre toute la famille et toutes les envies de la semaine.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ GROUPES ============ -->
+  <section class="gr-accueil">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Campings, mairies, CSE, clubs</p>
+        <h2>Vous venez <span class="hl">à 10 ou à 1 500</span> ?</h2>
+        <p>Une seule personne à appeler, un programme prêt en 60 secondes, un devis sur mesure.</p>
+      </div>
+      <nav class="villes-grid rv" aria-label="Offres groupes">
+        {groupes.map((g) => <a class="ville-link" href={`/groupes/${g.slug}/`}>{g.menu}</a>)}
+      </nav>
+      <p style="margin-top:2.4rem"><a class="btn btn-y" href="/groupes/#programme">Créer mon programme groupe</a></p>
     </div>
   </section>
 

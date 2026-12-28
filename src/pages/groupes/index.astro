@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProgrammeGroupe from '../../components/ProgrammeGroupe.astro';
+import { site } from '../../data/site';
+import { groupes } from '../../data/groupes';
+
+const title = "Groupes : activités nautiques et parc aquatique, Est-Var";
+const description =
+  "Campings, mairies, CSE, séminaires, clubs : organisez votre sortie de groupe sur l'eau entre Agay et Pampelonne. Jusqu'à 1 500 personnes, devis sur mesure.";
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Offres groupes Pass Nautique Var',
+    itemListElement: groupes.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.menu, url: `${site.domain}/groupes/${g.slug}/` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: site.domain },
+      { '@type': 'ListItem', position: 2, name: 'Groupes', item: `${site.domain}/groupes/` },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path="/groupes/" schema={schema} image="/media/g-arena-1.webp">
+  <header class="hero hero--groupe">
+    <div class="ph scrim">
+      <img src="/media/g-arena-1.webp" alt="Parc aquatique géant du lac de l'Aréna, à Roquebrune-sur-Argens" fetchpriority="high" />
+    </div>
+    <div class="hero-in">
+      <div class="wrap">
+        <p class="eyebrow">Groupes</p>
+        <h1><span>De 10 à 1 500,</span> <span class="hl">tout le monde à l'eau</span></h1>
+        <p class="lede">Campings, mairies, CSE, séminaires, clubs : une seule personne à appeler pour le lac et la mer.</p>
+        <div class="hero-cta">
+          <a class="btn btn-y" href="#programme">Créer mon programme</a>
+          <a class="btn btn-o" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="chiffres" aria-label="Capacité groupes">
+    <div class="wrap">
+      <p><b>1 500</b>personnes au lac de l'Aréna</p>
+      <p><b>40</b>bus sur le parking</p>
+      <p><b>10</b>bases, d'Agay à Pampelonne</p>
+      <p><b>2 ans</b>l'âge des plus petits au parc</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">Vous êtes</p><h2>Choisissez <span class="hl">votre équipe</span></h2></div>
+      <div class="gr-cards">
+        {groupes.map((g) => (
+          <a class="card rv" href={`/groupes/${g.slug}/`}>
+            <div class="ph scrim"><img src={g.image} alt="" loading="lazy" style={g.cadrage && `object-position:${g.cadrage}`} /></div>
+            <div class="card-in"><h3>{g.menu}</h3><p>{g.accroche}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProgrammeGroupe />
+</Base>

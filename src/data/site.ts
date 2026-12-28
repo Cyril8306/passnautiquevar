@@ -12,6 +12,7 @@ export const site = {
   // Contact
   phone: '07 69 95 38 31',
   phoneIntl: '+33769953831',
+  email: '', // TODO Cyril : adresse qui recevra les demandes de devis groupe (le bouton apparaît quand elle est remplie)
 
   // Lieu
   place: 'Base nautique de La Gaillarde (El Moritto Plage)',

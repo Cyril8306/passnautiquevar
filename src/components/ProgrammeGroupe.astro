@@ -1,0 +1,153 @@
+---
+// Programme groupe : 4 réponses -> un bon-programme à imprimer, copier ou envoyer. Aucun serveur, aucune donnée stockée.
+import { site } from '../data/site';
+interface Props { cle?: string; }
+const { cle = 'camping' } = Astro.props;
+const publics = [
+  ['camping', 'Camping, village vacances'],
+  ['mairie', 'Mairie, centre de loisirs'],
+  ['cse', 'CSE, entreprise'],
+  ['seminaire', 'Séminaire, team building'],
+  ['club', 'Club, association'],
+];
+---
+<section class="pg" id="programme">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Votre programme en 60 secondes</p>
+      <h2>Composez, <span class="hl">montrez, validez</span></h2>
+      <p class="pg-intro">Le programme se remplit pendant que vous répondez. Vous l'imprimez en PDF ou vous l'envoyez pour recevoir un devis.</p>
+    </div>
+    <div class="pg-g">
+      <form class="pg-form" data-pg-form>
+        <label class="pg-l" for="pg-public">Vous êtes</label>
+        <select id="pg-public" name="public">
+          {publics.map(([v, t]) => <option value={v} selected={v === cle}>{t}</option>)}
+        </select>
+
+        <label class="pg-l" for="pg-nb">Combien de personnes ? <output data-pg-nb>50</output></label>
+        <input id="pg-nb" name="nb" type="range" min="0" max="12" value="4" />
+
+        <fieldset>
+          <legend class="pg-l">Quels âges ?</legend>
+          <div class="pg-opts">
+            <label><input type="radio" name="age" value="petits" /><span>Moins de 8 ans</span></label>
+            <label><input type="radio" name="age" value="jeunes" /><span>8 à 17 ans</span></label>
+            <label><input type="radio" name="age" value="adultes" /><span>Adultes</span></label>
+            <label><input type="radio" name="age" value="mixte" checked /><span>Tous les âges</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="pg-l">Quelle ambiance ?</legend>
+          <div class="pg-opts">
+            <label><input type="radio" name="envie" value="sensations" checked /><span>Sensations</span></label>
+            <label><input type="radio" name="envie" value="detente" /><span>Détente</span></label>
+            <label><input type="radio" name="envie" value="defis" /><span>Défis par équipes</span></label>
+          </div>
+        </fieldset>
+
+        <label class="pg-l" for="pg-date">Quelle date ? <small>(facultatif)</small></label>
+        <input id="pg-date" name="date" type="date" />
+      </form>
+
+      <div class="pg-bon" data-pg-bon aria-live="polite">
+        <div class="pg-tete">
+          <span>Pass <b>Nautique</b> Var</span>
+          <span>Programme groupe</span>
+        </div>
+        <p class="pg-titre" data-pg-titre></p>
+        <p class="pg-meta" data-pg-meta></p>
+        <ol class="pg-prog" data-pg-prog></ol>
+        <div class="pg-prep">
+          <p>À préparer</p>
+          <ul data-pg-prep></ul>
+        </div>
+        <p class="pg-pied">Proposition indicative, à confirmer par devis selon la date et les places. {site.phone}</p>
+      </div>
+    </div>
+    <div class="pg-cta">
+      <a class="btn btn-y" data-pg-sms href={`sms:${site.phoneIntl}`}>Demander le devis par SMS</a>
+      {site.email && <a class="btn btn-o" data-pg-mail data-mail={site.email} href={`mailto:${site.email}`}>Demander par email</a>}
+      <button type="button" class="btn btn-o" data-pg-print>Imprimer / PDF</button>
+      <button type="button" class="btn btn-o" data-pg-copy>Copier le programme</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const NB = [10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1000, 1500];
+  const PUBLIC: Record<string, { t: string; prep: string[] }> = {
+    camping: { t: 'Sortie vacanciers', prep: ['Le nombre de places à prévoir', "Le nombre d'animateurs présents", 'Le jour qui revient chaque semaine'] },
+    mairie: { t: 'Sortie jeunesse', prep: ["L'effectif, les âges et le nombre d'animateurs", "Les attestations d'aisance aquatique pour le kayak et le paddle", 'Le nom du service pour le devis'] },
+    cse: { t: 'Journée CSE', prep: ['Le nombre de salariés et leurs familles', 'Le choix entre journée commune et bons à distribuer', 'La date de votre prochaine réunion'] },
+    seminaire: { t: 'Séminaire sur l\'eau', prep: ["L'effectif et les horaires d'arrivée", "Les besoins pour la réunion (écran, tables, son)", 'Le type de repas souhaité'] },
+    club: { t: 'Sortie du club', prep: ["Le nombre d'adhérents et d'accompagnateurs", 'Les âges', 'Une date de repli'] },
+  };
+  type Etape = [string, string];
+
+  // Règles : les petits ou un groupe de plus de 60 vont au lac ; la tour de 12 m n'est citée qu'à partir de 8 ans.
+  function programme(age: string, envie: string, nb: number): { lieu: string; etapes: Etape[] } {
+    const lac = age === 'petits' || age === 'mixte' || nb > 60;
+    if (lac) {
+      const parc: Record<string, string> = {
+        petits: "Parc aquatique géant, dans l'espace réservé aux 2-8 ans",
+        jeunes: 'Parc aquatique géant et tour de saut de 12 m',
+        adultes: 'Parc aquatique géant et tour de saut de 12 m',
+        mixte: "Parc aquatique géant : espace 2-8 ans pour les petits, tour de 12 m dès 8 ans",
+      };
+      const matin = envie === 'detente' && age === 'adultes' ? 'Pédalo, kayak et paddle sur le lac' : envie === 'defis' && age !== 'petits' ? (age === 'mixte' ? 'Course chronométrée par équipes dès 8 ans, espace 2-8 ans pour les petits' : 'Course chronométrée par équipes sur le parc aquatique') : parc[age];
+      const aprem: Record<string, string> = {
+        sensations: age === 'petits' ? 'Trampolines et parcours accessible dès 2 ans' : 'Accrobranche, tyrolienne géante et trampolines',
+        detente: age === 'adultes' ? 'Temps libre au parc aquatique' : 'Pédalo en famille ou avec les encadrants',
+        defis: age === 'petits' ? 'Petits défis par équipes au parc' : 'Relais en pédalo ou en kayak, puis classement des équipes',
+      };
+      return { lieu: "Lac de l'Aréna, Roquebrune-sur-Argens", etapes: [['Matin', matin], ['Midi', 'Pique-nique aux tables du parc, ou restaurant et snack sur place'], ['Après-midi', aprem[envie]]] };
+    }
+    const mer: Record<string, [string, string]> = {
+      sensations: ['Bouées tractées, puis ski nautique ou wakeboard', 'Parachute ascensionnel au-dessus de la mer, selon les conditions'],
+      detente: ['Kayak, paddle et pédalo au départ de la plage', 'Balade en bateau avec capitaine, par petits groupes'],
+      defis: ['Relais en kayak et en pédalo, par équipes', 'Bouées tractées : on compte qui tombe le premier'],
+    };
+    return { lieu: 'Plage de La Gaillarde, Les Issambres', etapes: [['Matin', mer[envie][0]], ['Midi', 'Pause déjeuner, solution repas à demander avec le devis'], ['Après-midi', mer[envie][1]]] };
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-pg-form]');
+  const bon = document.querySelector<HTMLElement>('[data-pg-bon]');
+  if (form && bon) {
+    const q = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
+    let texte = '';
+    const liste = (el: HTMLElement, items: string[]) => el.replaceChildren(...items.map((i) => Object.assign(document.createElement('li'), { textContent: i })));
+    function maj() {
+      const d = new FormData(form!);
+      const nb = NB[Number(d.get('nb'))];
+      const pub = PUBLIC[String(d.get('public'))];
+      const p = programme(String(d.get('age')), String(d.get('envie')), nb);
+      const j = String(d.get('date') || '');
+      const quand = j ? new Date(j + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date à fixer';
+      q('[data-pg-nb]').textContent = String(nb);
+      q('[data-pg-titre]').textContent = pub.t;
+      q('[data-pg-meta]').textContent = `${nb} personnes${nb > 60 ? ', par petits groupes en roulement' : ''} · ${quand} · ${p.lieu}`;
+      q('[data-pg-prog]').replaceChildren(...p.etapes.map(([m, t]) => {
+        const li = document.createElement('li');
+        li.append(Object.assign(document.createElement('b'), { textContent: m }), Object.assign(document.createElement('span'), { textContent: t }));
+        return li;
+      }));
+      liste(q('[data-pg-prep]'), pub.prep);
+      texte = [`Bonjour, je souhaite un devis groupe.`, `${pub.t} : ${nb} personnes, ${quand}.`, p.lieu, ...p.etapes.map(([m, t]) => `${m} : ${t}`)].join('\n');
+      const corps = encodeURIComponent(texte);
+      (q('[data-pg-sms]') as HTMLAnchorElement).href = (q('[data-pg-sms]') as HTMLAnchorElement).href.split('?')[0] + '?body=' + corps;
+      const m = document.querySelector<HTMLAnchorElement>('[data-pg-mail]');
+      if (m) m.href = `mailto:${m.dataset.mail}?subject=${encodeURIComponent('Devis groupe : ' + pub.t)}&body=${corps}`;
+    }
+    form.addEventListener('input', maj);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    q('[data-pg-print]').addEventListener('click', () => window.print());
+    q('[data-pg-copy]').addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(texte); b.textContent = 'Programme copié'; } catch { b.textContent = 'Copie impossible, imprimez-le'; }
+      setTimeout(() => (b.textContent = 'Copier le programme'), 2500);
+    });
+    maj();
+  }
+</script>
