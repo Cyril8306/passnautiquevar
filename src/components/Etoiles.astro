@@ -1,0 +1,7 @@
+---
+// Note Google réelle : les étoiles sont remplies au prorata (4,4 sur 5 = 88 %). Jamais de cinquième étoile pleine si la note est plus basse.
+import { avisGoogle } from '../data/site';
+const { note, nombre } = avisGoogle;
+const n = note.toLocaleString('fr-FR');
+---
+<span class="etoiles"><span class="et" role="img" aria-label={`${n} étoiles sur 5`} style={`--n:${(note / 5) * 100}%`}><span aria-hidden="true">★★★★★</span><b aria-hidden="true">★★★★★</b></span> <strong>{n} sur 5</strong>, {nombre} avis Google</span>

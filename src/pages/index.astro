@@ -3,7 +3,8 @@ import Mer from '../layouts/Mer.astro';
 import Vid from '../components/Vid.astro';
 import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
-import Cote from '../components/Cote.astro';
+import Etoiles from '../components/Etoiles.astro';
+import Carte from '../components/Carte.astro';
 import { groupes } from '../data/groupes';
 
 const title = "Activités nautiques et parc aquatique | Var, Côte d'Azur";
@@ -97,7 +98,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
         <a class="bt soleil" href="#activites">Choisir mon activité</a>
         <a class="bt verre" href="/groupes/">On vient en groupe</a>
       </p>
-      <p class="preuve"><strong>4,4 sur 5</strong>, 121 avis Google <button type="button" data-fige>Figer les vidéos</button></p>
+      <p class="preuve"><Etoiles /> <button type="button" data-fige>Figer les vidéos</button></p>
     </div>
   </section>
 
@@ -196,11 +197,11 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     </div>
   </section>
 
-  <Cote />
+  <Carte />
 
   <section class="blanc">
     <div class="large">
-      <div class="chapeau"><h2>4,4 sur 5, d'après 121 avis Google</h2><p>Les clients de la base de La Gaillarde racontent.</p></div>
+      <div class="chapeau"><h2>Ce qu'en disent les clients</h2><p class="note"><Etoiles /></p><p>Avis laissés sur la fiche Google de la base de La Gaillarde.</p></div>
       <div class="avis">
         <figure><blockquote>On a adoré cette expérience avec notre pédalo. Une promenade en mer juste incroyable. L'équipe sur place trop agréable, prix raisonnables… et à la fin, les boissons rafraîchissantes. À refaire, merci beaucoup !</blockquote><figcaption>Maria · Local Guide · Avis Google août 2024</figcaption></figure>
         <figure><blockquote>J'ai fait du pédalo et du paddle électrique à la base nautique. Un super accueil de Cyril, très à l'écoute, très sympa et très professionnel. Une très belle expérience, je recommande fortement. Je reviendrai sans faute l'année prochaine. Un grand merci !</blockquote><figcaption>Sandrine R. · Avis Google août 2024</figcaption></figure>

@@ -1,0 +1,62 @@
+---
+// Assistant : répond avec les textes de la FAQ, dans le navigateur. Rien n'est envoyé ni conservé.
+import { site } from '../data/site';
+---
+<button type="button" class="bulle" aria-expanded="false" aria-controls="causer" data-bulle>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5Z" /></svg>
+  <span>Une question ?</span>
+</button>
+<div class="causer" id="causer" role="dialog" aria-labelledby="causer-t" hidden data-causer>
+  <header>
+    <p><strong id="causer-t">Votre question</strong>Assistant automatique, réponses du comptoir</p>
+    <button type="button" aria-label="Fermer l'assistant" data-ferme>×</button>
+  </header>
+  <div class="fil-c" role="log" aria-live="polite" data-fil></div>
+  <form data-demande>
+    <input type="text" name="q" autocomplete="off" maxlength="200" enterkeyhint="send" aria-label="Votre question" placeholder="Ex. : dès quel âge au parc ?" />
+    <button type="submit">Envoyer</button>
+  </form>
+</div>
+<script>
+  import { creer, type Reponse } from '../lib/assistant';
+  const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
+  const bulle = $('[data-bulle]'), boite = $('[data-causer]'), fil = $('[data-fil]'), form = $<HTMLFormElement>('[data-demande]');
+  const champ = form.elements.namedItem('q') as HTMLInputElement;
+  let repond: ((q: string) => Reponse) | undefined, pret: Promise<void> | undefined;
+  const el = (t: string, c = '', x = '') => Object.assign(document.createElement(t), { className: c, textContent: x });
+  const bas = (e: HTMLElement) => fil.scrollTo({ top: e.offsetTop - fil.offsetTop - 12 });
+  const dit = (t: string[], l: [string, string][] = []) => {
+    const d = el('div', 'lui');
+    t.forEach((x) => d.append(el('p', '', x)));
+    l.forEach(([n, u]) => { const a = el('a', 'va', n) as HTMLAnchorElement; a.href = u; if (u.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } d.append(a); });
+    fil.append(d); return d;
+  };
+  const idees = (q: string[]) => {
+    const d = el('div', 'idees-c');
+    q.forEach((x) => { const b = el('button', '', x) as HTMLButtonElement; b.type = 'button'; b.onclick = () => { d.remove(); demande(x); }; d.append(b); });
+    fil.append(d);
+  };
+  const charge = () => (pret ??= fetch('/assistant.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((b) => { repond = creer(b); }).catch(() => { pret = undefined; }));
+  const demande = async (q: string) => {
+    fil.querySelector('.idees-c')?.remove();
+    const moi = el('p', 'moi', q); fil.append(moi); bas(moi);
+    await charge();
+    const r = repond?.(q);
+    if (r) dit(r.t, r.l); else dit(["Je n'arrive pas à charger mes réponses. Le comptoir, lui, répond."], [[$('[data-tel-c]').textContent!, $<HTMLAnchorElement>('[data-tel-c]').href]]);
+    bas(moi);
+  };
+  const ouvre = () => {
+    boite.hidden = false; bulle.setAttribute('aria-expanded', 'true'); charge();
+    if (!fil.children.length) {
+      dit(['Bonjour ! Je réponds aux questions courantes. Si je ne suis pas sûr, je vous donne le téléphone.']);
+      idees(['Où êtes-vous ?', 'Quels sont les horaires ?', 'Dès quel âge au parc aquatique ?', 'Comment réserver ?', 'Nous sommes un groupe']);
+    }
+    if (matchMedia('(hover: hover)').matches) champ.focus(); else $('[data-ferme]').focus();
+  };
+  const ferme = () => { boite.hidden = true; bulle.setAttribute('aria-expanded', 'false'); bulle.focus(); };
+  bulle.addEventListener('click', ouvre);
+  $('[data-ferme]').addEventListener('click', ferme);
+  boite.addEventListener('keydown', (e) => { if (e.key === 'Escape') ferme(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const q = champ.value.trim(); if (!q) return; champ.value = ''; demande(q); });
+</script>
+<a hidden data-tel-c href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>

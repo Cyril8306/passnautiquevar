@@ -2,6 +2,7 @@
 import '../styles/mer.css';
 import Head from '../components/Head.astro';
 import Schema from '../components/Schema.astro';
+import Assistant from '../components/Assistant.astro';
 import { site } from '../data/site';
 interface Props { title: string; description: string; path?: string; image?: string; schema?: Record<string, unknown>[]; }
 const { title, description, path = '', image, schema = [] } = Astro.props;
@@ -48,6 +49,7 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
         <p>{site.place}, {site.town} ({site.postal}), {site.region}.<br />{site.hoursHuman}. <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
       </div>
     </footer>
+    <Assistant />
     <script>
       const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
       let fige = !!calme;
@@ -63,6 +65,7 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
         if (e.isIntersecting) { vus.add(v); lance(v); } else { vus.delete(v); v.pause(); }
       }), { threshold: 0.25 });
       document.querySelectorAll<HTMLVideoElement>('.vid video').forEach((v) => io.observe(v));
+      document.addEventListener('relance', (e) => { const v = (e as CustomEvent).detail as HTMLVideoElement; if (vus.has(v)) lance(v); });
       const b = document.querySelector<HTMLButtonElement>('[data-fige]');
       const dit = () => { if (b) { b.textContent = fige ? 'Lancer les vidéos' : 'Figer les vidéos'; b.setAttribute('aria-pressed', String(fige)); } document.documentElement.toggleAttribute('data-calme', fige); };
       dit();

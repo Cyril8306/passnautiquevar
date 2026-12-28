@@ -1,0 +1,90 @@
+---
+// Carte interactive de la côte, d'Agay à Pampelonne. Tracé réel (OpenStreetMap), aucun service extérieur chargé.
+// Sans JavaScript, chaque point reste un lien vers sa page. `ici` = ville de la page en cours.
+import carte from '../data/carte.json';
+import { villes } from '../data/villes';
+import { mer } from '../data/mer';
+import { site } from '../data/site';
+interface Props { ici?: string; }
+const { ici } = Astro.props;
+const ordre = ['agay', 'saint-raphael', 'frejus', 'saint-aygulf', 'roquebrune-sur-argens', 'les-issambres', 'sainte-maxime', 'ramatuelle-pampelonne'];
+// Côté de l'étiquette : d = à droite du point, h = au-dessus, b = en dessous.
+const cote: Record<string, string> = { agay: 'h', frejus: 'b', 'roquebrune-sur-argens': 'b' };
+const act = (s: string) => ({ t: mer.find((m) => m.slug === s)!.carte, h: `/${s}/` });
+const pts = carte.pts as Record<string, number[]>;
+const lieux = [
+  ...ordre.map((s) => {
+    const v = villes.find((x) => x.slug === s)!;
+    return { id: s, nom: v.name, court: s === 'ramatuelle-pampelonne' ? 'Pampelonne' : s === 'roquebrune-sur-argens' ? 'Roquebrune' : v.name, xy: pts[s === 'ramatuelle-pampelonne' ? 'pampelonne' : s], href: `/activites-nautiques/${s}/`, clip: v.clip, alt: v.clipAlt, texte: v.reperes.slice(0, 2).map(([a, b]) => `${a}\u00a0: ${b.charAt(0).toLowerCase()}${b.slice(1)}.`), actes: v.phares.map(act), lien: `Tout voir : ${v.name}`, fort: false };
+  }),
+  { id: 'comptoir', nom: 'Le comptoir de La Gaillarde', court: 'Le comptoir', xy: pts.comptoir, href: '/nous-trouver/', clip: 'plage', alt: 'Eau claire devant la plage de La Gaillarde, aux Issambres', texte: ['Vous réservez et vous réglez ici, pour les 10 bases du réseau.', `${site.hoursHuman}.`], actes: [act('kayak-paddle-pedalo')], lien: 'Venir au comptoir', fort: true },
+  { id: 'lac', nom: "Le lac de l'Aréna", court: "Lac de l'Aréna", xy: pts.lac, href: '/parc-aquatique-arena/', clip: 'parc', alt: "Parc aquatique géant du lac de l'Aréna vu du ciel", texte: ['Parc aquatique géant dès 2 ans, tour de saut de 12 m dès 8 ans.', 'Très grand parking gratuit, restaurant, snack et îlot bar.'], actes: [act('parc-aquatique-arena')], lien: 'Voir le parc aquatique', fort: true },
+];
+const depart = lieux.find((l) => l.id === (ici ?? 'comptoir'))!;
+const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, clip, alt, texte, actes, lien }) => [id, { nom, href, clip, alt, texte, actes, lien }]))).replace(/</g, '\\u003c');
+---
+<section class="cote" aria-labelledby="carte-t">
+  <div class="large">
+    <h2 id="carte-t">Où faire quoi, d'Agay à Pampelonne</h2>
+    <p class="carte-aide">Touchez un point de la carte pour voir ses activités.</p>
+    <div class="carte-g" data-carte>
+      <div class="carte">
+        <svg viewBox={`0 0 ${carte.w} ${carte.h}`} aria-hidden="true">
+          <path class="terre" d={carte.terre} />
+          {carte.iles.map((d) => <path class="terre" d={d} />)}
+          <path class="argens" d={carte.argens} />
+          <path class="lac" d={carte.lac} />
+          <text x="760" y="600">Mer Méditerranée</text>
+        </svg>
+        <ul>
+          {lieux.map((l) => (
+            <li style={`left:${((l.xy[0] / carte.w) * 100).toFixed(1)}%;top:${((l.xy[1] / carte.h) * 100).toFixed(1)}%`} class={`${cote[l.id] ?? 'd'}${l.fort ? ' fort' : ''}`}>
+              <a href={l.href} data-lieu={l.id} aria-current={l.id === ici ? 'page' : undefined}><i></i><span>{l.court}</span></a>
+            </li>
+          ))}
+        </ul>
+        <small>Fond de carte : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small>
+      </div>
+      <div class="lieu" aria-live="polite" data-lieu-fiche>
+        <div class="vid"><img src={`/media/v/${depart.clip}.webp`} alt={depart.alt} width="540" height="960" loading="lazy" /><video data-src={`/media/v/${depart.clip}.mp4`} muted loop playsinline preload="none" width="540" height="960" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="lieu-t">
+          <h3>{depart.nom}</h3>
+          <div data-l-texte>{depart.texte.map((t) => <p>{t}</p>)}</div>
+          <p class="rep-l" data-l-actes>{depart.actes.map((a) => <a href={a.h}>{a.t}</a>)}</p>
+          <p class="act"><a class="bt soleil" href={depart.href} data-l-lien>{depart.lien}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-lieux set:html={donnees} is:inline></script>
+</section>
+<script>
+  const c = document.querySelector<HTMLElement>('[data-carte]');
+  if (c) {
+    const L = JSON.parse(document.querySelector('[data-lieux]')!.textContent!);
+    const f = c.querySelector<HTMLElement>('[data-lieu-fiche]')!;
+    const s = <T extends HTMLElement>(q: string) => f.querySelector<T>(q)!;
+    const montre = (id: string) => {
+      const l = L[id];
+      c.querySelectorAll<HTMLElement>('[data-lieu]').forEach((a) => a.toggleAttribute('data-choisi', a.dataset.lieu === id));
+      const img = s<HTMLImageElement>('img'), v = s<HTMLVideoElement>('video');
+      if (!img.src.endsWith(`/${l.clip}.webp`)) {
+        img.src = `/media/v/${l.clip}.webp`;
+        v.pause(); v.classList.remove('on'); v.removeAttribute('src'); v.load();
+        v.dataset.src = `/media/v/${l.clip}.mp4`;
+        document.dispatchEvent(new CustomEvent('relance', { detail: v }));
+      }
+      img.alt = l.alt;
+      s('h3').textContent = l.nom;
+      s('[data-l-texte]').replaceChildren(...l.texte.map((t: string) => Object.assign(document.createElement('p'), { textContent: t })));
+      s('[data-l-actes]').replaceChildren(...l.actes.map((a: any) => Object.assign(document.createElement('a'), { href: a.h, textContent: a.t })));
+      const b = s<HTMLAnchorElement>('[data-l-lien]'); b.href = l.href; b.textContent = l.lien; b.hidden = b.pathname === location.pathname;
+    };
+    montre(c.querySelector<HTMLElement>('[aria-current]')?.dataset.lieu ?? 'comptoir');
+    c.querySelectorAll<HTMLAnchorElement>('[data-lieu]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); montre(a.dataset.lieu!);
+      if (innerWidth <= 860) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }));
+  }
+</script>

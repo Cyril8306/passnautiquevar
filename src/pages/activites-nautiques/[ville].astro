@@ -3,7 +3,7 @@ import Mer from '../../layouts/Mer.astro';
 import Entete from '../../components/Entete.astro';
 import Questions from '../../components/Questions.astro';
 import Tuiles from '../../components/Tuiles.astro';
-import Cote from '../../components/Cote.astro';
+import Carte from '../../components/Carte.astro';
 import { site } from '../../data/site';
 import { villes } from '../../data/villes';
 
@@ -42,5 +42,5 @@ const schema = [
   <section class="blanc"><div class="large texte" set:html={v.contentHtml}></div></section>
   <Questions faq={v.faq} />
   <section class="groupes court"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
-  <Cote ici={v.slug} />
+  <Carte ici={v.slug} />
 </Mer>

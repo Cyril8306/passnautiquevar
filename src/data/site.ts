@@ -23,9 +23,8 @@ export const site = {
   region: 'Var',
   country: 'FR',
 
-  // Coordonnées GPS — TODO Cyril : relever les coordonnées exactes du comptoir
-  // (valeur actuelle = approximation plage de La Gaillarde, à confirmer)
-  geo: { lat: 43.3486, lng: 6.7148 },
+  // Coordonnées GPS : plage de La Gaillarde d'après OpenStreetMap (l'ancienne valeur tombait 2 km plus au sud).
+  geo: { lat: 43.3668, lng: 6.7130 },
 
   // Horaires — confirmés pour juillet-août (document tarifs El Moritto Plage).
   // TODO Cyril : horaires de juin et septembre (basse saison) à confirmer.
@@ -36,6 +35,9 @@ export const site = {
   mapsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Plage+de+La+Gaillarde+Les+Issambres',
 };
+
+// Note de la fiche Google de la base de La Gaillarde. À mettre à jour ici quand elle change.
+export const avisGoogle = { note: 4.4, nombre: 121 };
 
 // Villes couvertes (rayon d'achat) — sert au schema areaServed
 // Doit correspondre exactement aux pages /activites-nautiques/[ville]/ publiées (site/src/data/villes.ts).
