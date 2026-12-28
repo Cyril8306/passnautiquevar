@@ -366,3 +366,7 @@ section { position: relative; }
 .carte li a span { pointer-events: auto; }
 .carte li a i { pointer-events: auto; width: 24px; height: 24px; margin: calc((var(--z) - 24px) / 2); }
 .carte li:has(a[data-choisi]) { z-index: 1; }
+@media (max-width: 480px) {
+  .carte li a[data-choisi] i::before { transform: scale(1.12); }
+  .lieu .vid :is([src*="bouee"], [data-src*="bouee"], [src*="bateau"], [data-src*="bateau"]) { object-position: 50% 82%; }
+}
