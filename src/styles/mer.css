@@ -174,14 +174,12 @@ section { position: relative; }
 .court + .blanc { padding-top: 0; }
 
 @media (max-width: 860px) {
-  .choix-g, .groupes-g, .venir-g, .pas, .avis, .questions .large { grid-template-columns: 1fr; }
+  .choix-g, .pas, .avis, .questions .large { grid-template-columns: 1fr; }
   .ligne { grid-template-columns: 1fr; margin-left: 9px; border-left: 3px solid var(--soleil); }
   .ligne li { border: 0; padding: .55rem 0 .55rem 1.6rem; }
   .ligne li::before { top: 50%; left: -10px; transform: translateY(-50%); }
-  .fiche { display: block; }
-  .fiche .vid { height: clamp(210px, 34svh, 300px); }
-  .place .vid, .groupes .vid, .venir .vid { aspect-ratio: auto; height: 230px; }
-  .fiche-t { padding: 1.4rem 1.25rem 1.8rem; max-width: none; }
+  .fiche { grid-template-columns: 1.6fr 1fr; min-height: 420px; }
+  .fiche-t { padding: 4.8rem 1.25rem 1.8rem; }
   .reperes dl { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
@@ -193,7 +191,6 @@ section { position: relative; }
 .place li:first-child { grid-column: 1 / -1; }
 .place li:first-child h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); color: var(--eau); }
 .place li p { margin: .3rem 0 0; color: var(--gris); }
-@media (max-width: 860px) { .place-g { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .place ul { grid-template-columns: 1fr; gap: 1.1rem; } }
 .barre:not(.pleine) { background: linear-gradient(to bottom, rgba(6, 40, 61, .72), rgba(6, 40, 61, 0)); }
 .volet > span { z-index: 2; }
@@ -284,3 +281,14 @@ section { position: relative; }
 .tel-q ul { margin: 0; padding-left: 1.2rem; color: var(--gris); }
 .tel-q li { margin-bottom: .3rem; }
 @media (max-width: 860px) { .sujet-g { grid-template-columns: 1fr; } }
+
+/* Téléphone seulement : la vidéo passe au-dessus du texte, cadrée sur le sujet */
+@media (max-width: 560px) {
+  .groupes-g, .venir-g, .place-g { grid-template-columns: 1fr; }
+  .fiche { display: block; min-height: 0; }
+  .fiche .vid { height: clamp(230px, 36svh, 320px); }
+  .fiche .vid :is([src*="bouee"], [data-src*="bouee"], [src*="bateau"], [data-src*="bateau"]) { object-position: 50% 82%; }
+  .fiche-t { padding: 1.4rem 1.25rem 1.8rem; }
+  .place .vid, .groupes .vid, .venir .vid { aspect-ratio: auto; height: 230px; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .place ul { grid-template-columns: 1fr; gap: 1rem; } }
