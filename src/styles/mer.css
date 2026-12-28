@@ -370,3 +370,5 @@ section { position: relative; }
   .carte li a[data-choisi] i::before { transform: scale(1.12); }
   .lieu .vid :is([src*="bouee"], [data-src*="bouee"], [src*="bateau"], [data-src*="bateau"]) { object-position: 50% 82%; }
 }
+.lieu .autour { margin: 14px 0 6px; font-size: .92rem; font-weight: 700; }
+@media (min-width: 861px) { .lieu .vid :is([src*="bouee"], [data-src*="bouee"], [src*="bateau"], [data-src*="bateau"]) { object-position: 50% 80%; } }

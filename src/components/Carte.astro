@@ -15,18 +15,18 @@ const pts = carte.pts as Record<string, number[]>;
 const lieux = [
   ...ordre.map((s) => {
     const v = villes.find((x) => x.slug === s)!;
-    return { id: s, nom: v.name, court: s === 'ramatuelle-pampelonne' ? 'Pampelonne' : s === 'roquebrune-sur-argens' ? 'Roquebrune' : v.name, xy: pts[s === 'ramatuelle-pampelonne' ? 'pampelonne' : s], href: `/activites-nautiques/${s}/`, clip: v.clip, alt: v.clipAlt, texte: v.reperes.slice(0, 2).map(([a, b]) => `${a}\u00a0: ${b.charAt(0).toLowerCase()}${b.slice(1)}.`), actes: v.phares.map(act), lien: `Tout voir : ${v.name}`, fort: false };
+    return { id: s, nom: v.name, court: s === 'ramatuelle-pampelonne' ? 'Pampelonne' : s === 'roquebrune-sur-argens' ? 'Roquebrune' : v.name, xy: pts[s === 'ramatuelle-pampelonne' ? 'pampelonne' : s], href: `/activites-nautiques/${s}/`, clip: v.clip, alt: v.clipAlt, texte: v.reperes.slice(0, 2).map(([a, b]) => `${a}\u00a0: ${b.charAt(0).toLowerCase()}${b.slice(1)}.`), autour: `Dans le réseau, depuis ${v.name} :`, actes: v.phares.map(act).map((a) => (a.h === '/parc-aquatique-arena/' && s !== 'roquebrune-sur-argens' ? { ...a, t: `${a.t} (à Roquebrune)` } : a)), lien: `Tout voir : ${v.name}`, fort: false };
   }),
-  { id: 'comptoir', nom: 'Le comptoir de La Gaillarde', court: 'Le comptoir', xy: pts.comptoir, href: '/nous-trouver/', clip: 'plage', alt: 'Eau claire devant la plage de La Gaillarde, aux Issambres', texte: ['Vous réservez et vous réglez ici, pour les 10 bases du réseau.', `${site.hoursHuman}.`], actes: [act('kayak-paddle-pedalo')], lien: 'Venir au comptoir', fort: true },
-  { id: 'lac', nom: "Le lac de l'Aréna", court: "Lac de l'Aréna", xy: pts.lac, href: '/parc-aquatique-arena/', clip: 'parc', alt: "Parc aquatique géant du lac de l'Aréna vu du ciel", texte: ['Parc aquatique géant dès 2 ans, tour de saut de 12 m dès 8 ans.', 'Très grand parking gratuit, restaurant, snack et îlot bar.'], actes: [act('parc-aquatique-arena')], lien: 'Voir le parc aquatique', fort: true },
+  { id: 'comptoir', nom: 'Le comptoir de La Gaillarde', court: 'Le comptoir', xy: pts.comptoir, href: '/nous-trouver/', clip: 'plage', alt: 'Eau claire devant la plage de La Gaillarde, aux Issambres', texte: ['Vous réservez et vous réglez ici, pour les 10 bases du réseau.', `${site.hoursHuman}.`], autour: 'Sur la plage :', actes: [act('kayak-paddle-pedalo')], lien: 'Venir au comptoir', fort: true },
+  { id: 'lac', nom: "Le lac de l'Aréna", court: "Lac de l'Aréna", xy: pts.lac, href: '/parc-aquatique-arena/', clip: 'parc', alt: "Parc aquatique géant du lac de l'Aréna vu du ciel", texte: ['Parc aquatique géant dès 2 ans, tour de saut de 12 m dès 8 ans.', 'Très grand parking gratuit, restaurant, snack et îlot bar.'], autour: 'Sur place :', actes: [act('parc-aquatique-arena')], lien: 'Voir le parc aquatique', fort: true },
 ];
 const depart = lieux.find((l) => l.id === (ici ?? 'comptoir'))!;
-const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, clip, alt, texte, actes, lien }) => [id, { nom, href, clip, alt, texte, actes, lien }]))).replace(/</g, '\\u003c');
+const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, clip, alt, texte, autour, actes, lien }) => [id, { nom, href, clip, alt, texte, autour, actes, lien }]))).replace(/</g, '\\u003c');
 ---
 <section class="cote" aria-labelledby="carte-t">
   <div class="large">
     <h2 id="carte-t">Où faire quoi, d'Agay à Pampelonne</h2>
-    <p class="carte-aide">Touchez un point de la carte pour voir ses activités.</p>
+    <p class="carte-aide">Touchez un point : ce qu'on y fait, et ce que le réseau propose autour.</p>
     <div class="carte-g" data-carte>
       <div class="carte">
         <svg viewBox={`0 0 ${carte.w} ${carte.h}`} aria-hidden="true">
@@ -50,6 +50,7 @@ const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, cl
         <div class="lieu-t">
           <h3>{depart.nom}</h3>
           <div data-l-texte>{depart.texte.map((t) => <p>{t}</p>)}</div>
+          <p class="autour" data-l-autour>{depart.autour}</p>
           <p class="rep-l" data-l-actes>{depart.actes.map((a) => <a href={a.h}>{a.t}</a>)}</p>
           <p class="act"><a class="bt soleil" href={depart.href} data-l-lien>{depart.lien}</a></p>
         </div>
@@ -77,6 +78,7 @@ const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, cl
       img.alt = l.alt;
       s('h3').textContent = l.nom;
       s('[data-l-texte]').replaceChildren(...l.texte.map((t: string) => Object.assign(document.createElement('p'), { textContent: t })));
+      s('[data-l-autour]').textContent = l.autour;
       s('[data-l-actes]').replaceChildren(...l.actes.map((a: any) => Object.assign(document.createElement('a'), { href: a.h, textContent: a.t })));
       const b = s<HTMLAnchorElement>('[data-l-lien]'); b.href = l.href; b.textContent = l.lien; b.hidden = b.pathname === location.pathname;
     };
