@@ -55,8 +55,9 @@
         {
           "question": "Peut-on payer en carte, espèces, chèques-vacances ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "moyens de paiement acceptés (CB, espèces, chèques-vacances)"
+          "status": "answered",
+          "lead": "Au lac de l'Aréna, vous pouvez payer par carte bancaire, en espèces, par chèque ou en Chèques-Vacances.",
+          "dev": "Pour les autres bases, demandez au 07 69 95 38 31 avant de venir."
         },
         {
           "question": "Le bon est-il remboursable ?",

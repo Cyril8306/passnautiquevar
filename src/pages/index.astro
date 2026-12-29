@@ -5,6 +5,7 @@ import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
 import Carte from '../components/Carte.astro';
 import Icone from '../components/Icone.astro';
+import Avis from '../components/Avis.astro';
 import Securite from '../components/Securite.astro';
 import ProgrammeGroupe from '../components/ProgrammeGroupe.astro';
 import { securite, services } from '../data/lac';
@@ -158,6 +159,8 @@ schema.push({
     </div>
   </section>
 
+  <Avis />
+
   <section class="ruban">
     <Vid n="esterel" alt="Bateau sans permis longeant les roches rouges de l'Estérel, près d'Agay" large />
     <div class="large">
@@ -172,17 +175,6 @@ schema.push({
   </ProgrammeGroupe>
 
   <Carte />
-
-  <section class="blanc">
-    <div class="large">
-      <div class="chapeau"><h2>Ce qu'en disent les clients</h2><p>Avis Google laissés à la base des Issambres, l'une des 10 bases du réseau.</p></div>
-      <div class="avis">
-        <figure><blockquote>On a adoré cette expérience avec notre pédalo. Une promenade en mer juste incroyable. L'équipe sur place trop agréable, prix raisonnables… et à la fin, les boissons rafraîchissantes. À refaire, merci beaucoup !</blockquote><figcaption>Maria · Local Guide · Avis Google août 2024</figcaption></figure>
-        <figure><blockquote>J'ai fait du pédalo et du paddle électrique à la base nautique. Un super accueil de Cyril, très à l'écoute, très sympa et très professionnel. Une très belle expérience, je recommande fortement. Je reviendrai sans faute l'année prochaine. Un grand merci !</blockquote><figcaption>Sandrine R. · Avis Google août 2024</figcaption></figure>
-        <figure><blockquote>What a great experience! We rented an electric board and it was nice for my 6-year-old daughter, she really enjoyed it! The sea is beautiful with lots of fishes. The man there was very friendly and explained everything clearly. I really recommend!</blockquote><figcaption>Maxer D. · Local Guide · Avis Google septembre 2024</figcaption></figure>
-      </div>
-    </div>
-  </section>
 
   <section class="blanc questions">
     <div class="large">
