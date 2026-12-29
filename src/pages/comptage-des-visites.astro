@@ -1,0 +1,12 @@
+---
+import Mer from '../layouts/Mer.astro';
+---
+<Mer title="Comptage des visites | Pass Nautique Var" description="Comment ce site compte ses visites sans cookie, et comment refuser d'être compté." path="/comptage-des-visites/">
+  <section class="blanc" style="padding-top:7rem"><div class="large texte">
+    <h1>Comptage des visites</h1>
+    <p>Pour savoir combien de personnes lisent chaque page, nous utilisons Umami, un outil de comptage installé sur notre propre serveur. Il ne dépose aucun cookie.</p>
+  <p>Pour chaque page vue, il enregistre la page, le nom du site d’où vous venez, votre navigateur, votre système, votre type d’appareil, votre langue et une localisation approximative (pays, région, ville). Votre adresse IP est raccourcie avant d’arriver dans l’outil et n’est pas conservée. Pour ne pas compter deux fois la même personne, l’outil calcule un code à partir de l’adresse raccourcie et du navigateur. Ce code change chaque jour et diffère d’un site à l’autre : il ne permet pas de vous suivre.</p>
+  <p>Ces chiffres servent uniquement à des statistiques globales, ne sont transmis à personne et sont effacés au bout de 25 mois. Base légale : notre intérêt légitime à savoir quelles pages sont utiles. Vous pouvez vous y opposer à tout moment avec le bouton ci-dessous. Rien n’est compté si votre navigateur demande à ne pas être suivi.</p>
+  <choix-comptage></choix-comptage>
+  </div></section>
+</Mer>
