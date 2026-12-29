@@ -1,5 +1,5 @@
 // Pages groupes. Règles du projet : aucun prix, aucune mention de la marque du réseau.
-// Faits repris de l'offre publique du réseau (groupes jusqu'à 1 500 personnes, 40 bus, privatisation,
+// Faits repris de l'offre publique du réseau (groupes jusqu'à 1 500 personnes, 15 bus, privatisation,
 // olympiades, relais, repas sur demande) ou déjà publiés sur ce site.
 
 export interface GroupeFaq { question: string; answer: string; source?: string; }
@@ -85,7 +85,7 @@ export const groupes: Groupe[] = [
       { question: 'Une mairie doit-elle lancer un appel d\'offres pour une sortie ?', answer: 'Pas pour un petit montant. Depuis le 1er avril 2026, un acheteur public peut acheter des services de moins de 60 000 € HT sans publicité ni mise en concurrence préalables. Il doit tout de même choisir une offre pertinente et bien utiliser l\'argent public.', source: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23371?lang=fr' },
       { question: 'À partir de quel âge peut-on venir avec un centre de loisirs ?', answer: 'Le parc aquatique a un espace pour les enfants de 2 à 8 ans. La tour de saut de 12 m est accessible dès 8 ans. Pour chaque autre activité, l\'âge minimum se confirme au 07 69 95 38 31.' },
       { question: 'Faut-il une attestation d\'aisance aquatique ?', answer: 'Pour le kayak et le paddle en accueil collectif de mineurs, oui : une attestation, ou un test réalisé avant l\'activité. Préparez la liste des enfants concernés avant la sortie.' },
-      { question: 'Peut-on venir en bus ?', answer: 'Oui. Le site du lac de l\'Aréna dispose d\'un grand parking gratuit et peut recevoir jusqu\'à 40 bus.' },
+      { question: 'Peut-on venir en bus ?', answer: 'Oui. Le site du lac de l\'Aréna dispose d\'un grand parking gratuit et peut recevoir jusqu\'à 15 bus.' },
     ],
   },
   {
@@ -117,7 +117,7 @@ export const groupes: Groupe[] = [
       { question: 'Peut-on réserver plusieurs jours pour une même colonie ?', answer: 'Oui. On répartit les activités sur la durée du séjour, au lac et en mer, selon les âges et les disponibilités. Le devis regroupe toutes les journées.' },
       { question: 'Quelles activités pour une colonie avec des âges mélangés ?', answer: "Le parc aquatique du lac de l'Aréna est le plus simple : un espace pour les 2 à 8 ans, des parcours de plusieurs niveaux et une tour de saut de 12 m dès 8 ans. Pour chaque activité en mer, l'âge minimum se confirme au 07 69 95 38 31." },
       { question: "L'hébergement est-il compris ?", answer: "Non. L'offre porte sur les activités nautiques et le parc aquatique. Vous gardez votre centre ou votre camping, et on choisit les bases en fonction de l'endroit où vous dormez, entre Agay et Pampelonne." },
-      { question: 'Le site peut-il recevoir nos bus ?', answer: "Oui. Le lac de l'Aréna a un très grand parking gratuit et peut recevoir jusqu'à 40 bus. Des tables de pique-nique et des vestiaires sont sur place." },
+      { question: 'Le site peut-il recevoir nos bus ?', answer: "Oui. Le lac de l'Aréna a un très grand parking gratuit et peut recevoir jusqu'à 15 bus. Des tables de pique-nique et des vestiaires sont sur place." },
     ],
   },
   {
@@ -173,11 +173,11 @@ export const groupes: Groupe[] = [
     ],
     prouver: {
       titre: 'Côté organisation',
-      points: ['Jusqu\'à 1 500 personnes au lac de l\'Aréna.', 'Un parking prévu pour 40 bus.', 'Équipements et gilets fournis.', 'Des activités douces pour ceux qui ne veulent pas de sensations.'],
+      points: ['Jusqu\'à 1 500 personnes au lac de l\'Aréna.', 'Un parking prévu pour 15 bus.', 'Équipements et gilets fournis.', 'Des activités douces pour ceux qui ne veulent pas de sensations.'],
     },
     etapes: ['Vous donnez l\'effectif, la date et l\'ambiance.', 'On propose un déroulé de la journée.', 'On ajuste la réunion, le repas et les défis.', 'Vous arrivez, tout est en place.'],
     faq: [
-      { question: 'Combien de participants pouvez-vous accueillir ?', answer: 'De la petite équipe au très grand groupe : le site du lac de l\'Aréna accueille jusqu\'à 1 500 personnes et 40 bus. Sur les bases en mer, les groupes tournent par petites équipes selon les bateaux.' },
+      { question: 'Combien de participants pouvez-vous accueillir ?', answer: 'De la petite équipe au très grand groupe : le site du lac de l\'Aréna accueille jusqu\'à 1 500 personnes et 15 bus. Sur les bases en mer, les groupes tournent par petites équipes selon les bateaux.' },
       { question: 'Et ceux qui n\'aiment pas l\'eau ?', answer: 'Ils ont leur place : accrobranche, tyrolienne, balade en bateau avec capitaine, arbitrage des défis ou transat. Un bon team building ne force personne.' },
       { question: 'Peut-on réunir travail et activités le même jour ?', answer: 'Oui. Des espaces peuvent être privatisés pour votre réunion, avant ou après les activités. Dites-nous ce qu\'il vous faut (écran, tables, son) pour que ce soit confirmé dans le devis.' },
       { question: 'Quelle période choisir ?', answer: 'Juin et septembre sont en général plus calmes que juillet et août. C\'est souvent plus simple pour réserver un espace et circuler sur la côte.' },

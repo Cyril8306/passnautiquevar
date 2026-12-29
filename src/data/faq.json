@@ -76,7 +76,7 @@
           "isAI": false,
           "status": "answered",
           "lead": "Oui. Campings, colonies, mairies, CSE, séminaires, clubs et associations ont leur programme et leur devis sur mesure.",
-          "dev": "Le lac de l'Aréna accueille jusqu'à 1 500 personnes et se privatise. Le parking est gratuit, avec de la place pour 40 bus. Le devis se demande au 07 69 95 38 31, en indiquant la date, le nombre de participants et leur âge."
+          "dev": "Le lac de l'Aréna accueille jusqu'à 1 500 personnes et se privatise. Le parking est gratuit, avec de la place pour 15 bus. Le devis se demande au 07 69 95 38 31, en indiquant la date, le nombre de participants et leur âge."
         },
         {
           "question": "Y a-t-il un tarif famille ou groupe ?",
@@ -446,7 +446,7 @@
           "question": "Où se garer au lac de l'Aréna ?",
           "isAI": true,
           "status": "answered",
-          "lead": "Sur place : le lac de l'Aréna a un très grand parking gratuit, pour les voitures et jusqu'à 40 bus.",
+          "lead": "Sur place : le lac de l'Aréna a un très grand parking gratuit, pour les voitures et jusqu'à 15 bus.",
           "dev": "L'adresse à entrer dans votre GPS : 131 chemin du Lac, 83520 Roquebrune-sur-Argens."
         },
         {
