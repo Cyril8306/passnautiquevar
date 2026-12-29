@@ -3,7 +3,7 @@
 export interface Base { mel: string; tel: string; telIntl: string; horaires: string; carte: string; resa: string; adresse: string; faq: { s: string; q: string; a: string }[]; act: { n: string; u: string; b: string }[]; villes: { n: string; u: string; b: string }[]; groupes: { n: string; u: string }[]; }
 export interface Reponse { t: string[]; l: [string, string][]; sur: boolean; }
 
-export const norm = (t: string) => ` ${t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+export const norm = (t: string) => ` ${t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim().replace(/camping cars?\b/g, 'campingcar')} `;
 
 // Activité dont on parle -> position dans `act` (-1 : pas de page dédiée)
 const ACT: Record<string, [RegExp, number]> = {
@@ -60,6 +60,7 @@ const SUJ: Record<string, RegExp> = {
   chien: / (chiens?|animaux|animal)(?= )/,
   difference: / (differences?)(?= )/,
   famille: / (famille)(?= )/,
+  roulotte: / (campingcar)(?= )/,
 };
 const VIDE = new Set('a au aux avec ce ces cet cette c d de des du elle en est et etre eux faire fait faut il ils je j jour l la le les leur lui m ma me mes moi mon n ne nos notre nous on ou par pas peut peux plus pour qu que quel quelle quelles quels qui quoi s sa se ses si son sont sur t ta te tu un une va vos votre vous y ai as avez avoir aller aime aimerait voudrais veux est'.split(' '));
 const racines = (n: string) => [...new Set(n.trim().split(' ').filter((m) => m.length > 2 && !VIDE.has(m)).map((m) => m.slice(0, 6)))];
@@ -80,6 +81,7 @@ export function creer(b: Base) {
 
   return (question: string): Reponse => {
     const n = norm(question); let s = sujets(n);
+    if (s.includes('permis') && s.length > 1 && n.includes(' sans permis ')) s = s.filter((x) => x !== 'permis');
     if (s.includes('carbet')) s = [s.includes('prix') ? 'prix' : 'carbet'];
     if (s.some((x) => ['casier', 'ombre', 'parking'].includes(x))) s = s.filter((x) => x !== 'prix');
     if (s.includes('famille') && !s.includes('prix')) s = [...s.filter((x) => x !== 'famille'), 'petit', 'age'];
@@ -93,9 +95,10 @@ export function creer(b: Base) {
     if (/^ (merci|ok|super|parfait|top|d accord)( \w+){0,3} $/.test(n)) return { sur: true, t: ['Avec plaisir. À bientôt au lac de l\'Aréna !'], l: [] };
     if (/ (humain|conseiller|quelqu un|contact\w*|joindre|numero|appeler|mail|email)(?= )/.test(n) && !s.includes('cadeau')) return { sur: true, t: [`On vous répond au ${b.tel}, ou par email à ${b.mel}.`], l: [appel, ['Écrire un email', `mailto:${b.mel}`]] };
     if (s.includes('prix')) return { sur: true, t: ['Je ne donne pas de prix ici : les tarifs se demandent par téléphone.', `Le ${b.tel} vous répond tout de suite${s.includes('groupe') ? ', et un groupe reçoit un devis sur mesure' : ''}.`], l: [appel, ...(s.includes('groupe') ? [['Programme de groupe', '/groupes/#programme'] as [string, string]] : lienA(a[0]))] };
-    if (s.includes('chien') || / jet /.test(n)) return ignore();
+    if (/ scooters? /.test(n) && !s.some((x) => ['age', 'duree', 'nager'].includes(x))) return { sur: true, t: ['Le scooter sous-marin se pratique à Sainte-Maxime, aux Sardinaux, et sur la plage de Pampelonne, à Ramatuelle.', `Pour les créneaux, appelez le ${b.tel}.`], l: [appel, [b.act[5].n, b.act[5].u]] };
+    if (/ jet /.test(n)) return ignore();
     if (/ (do|you|the|what|how|where|when|open|price|english|hello|please)(?= ).* (do|you|the|is|are|much|open|speak|english|can|your|to)(?= )/.test(n)) return { sur: true, t: ['Sorry, I only answer in French.', `Please call us: +33 ${b.tel.slice(1)}.`], l: [['Call us', `tel:${b.telIntl}`]] };
-    if (a.includes('accro') && !s.some((x) => x !== 'lieu' && x !== 'famille')) return { sur: true, t: ["L'accrobranche et la tyrolienne géante sont au lac de l'Aréna, à Roquebrune-sur-Argens.", `L'âge, la taille et la durée se confirment au ${b.tel}.`], l: [[b.act[0].n, b.act[0].u], appel] };
+    if (a.includes('accro') && !s.some((x) => x !== 'lieu' && x !== 'famille')) return { sur: true, t: ["L'accrobranche et la tyrolienne géante sont au lac de l'Aréna, à Roquebrune-sur-Argens.", `Il faut mesurer au moins 1,10 m. Le baudrier et le casque sont fournis.`], l: [[b.act[0].n, b.act[0].u], appel] };
 
     const nb = +(n.match(/ (?:a|sommes|pour|etes) (\d{2,4})(?= )(?! ans)/)?.[1] ?? 0);
     if ((s.includes('groupe') || nb >= 10) && !s.includes('fete') && !s.includes('anniv')) {

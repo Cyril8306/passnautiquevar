@@ -1,0 +1,78 @@
+---
+// Comparatif des parcs aquatiques du Var. Faits lus sur les pages officielles de chaque parc le 29/12/2026.
+// Aucun prix (règle du site). À relire chaque printemps : dates, tailles et âges changent.
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
+import Questions from '../components/Questions.astro';
+import { site } from '../data/site';
+
+const title = 'Parcs aquatiques du Var : comparatif par âge et taille';
+const description = "Aqualand, Waterworld, Playpark, Aquavillage, lac de l'Aréna : quel parc aquatique du Var choisir selon l'âge et la taille des enfants ? Comparatif vérifié.";
+const url = `${site.domain}/parcs-aquatiques-var/`;
+const h1 = "Parcs aquatiques du Var : lequel choisir selon l'âge et la taille des enfants ?";
+
+const parcs = [
+  { n: "Lac de l'Aréna", h: '/parc-aquatique-arena/', v: 'Roquebrune-sur-Argens', t: 'Structures gonflables sur un lac, accrobranche, tyrolienne', p: 'De 2 à 8 ans : espace réservé. Grand parc dès 5 ans avec un adulte, dès 8 ans seul' },
+  { n: 'Aqualand Fréjus', h: 'https://www.aqualand.fr/frejus/', v: 'Fréjus', t: 'Grands toboggans, 19 attractions sur plus de 7 hectares', p: '1,10 m pour la plupart des grands toboggans, 1,20 m pour les plus forts. Deux espaces pour les petits' },
+  { n: 'Aqualand Sainte-Maxime', h: 'https://www.aqualand.fr/sainte-maxime/', v: 'Sainte-Maxime', t: 'Toboggans, piscine à vagues, rivière', p: 'Espace enfants. Taille minimum selon le toboggan' },
+  { n: 'Waterworld', h: 'https://www.waterworld83.fr/parc-aquatique-gonflable', v: 'Puget-sur-Argens', t: 'Parcours gonflable de 4 000 m² sur un lac, tour à trois toboggans', p: 'À demander au parc' },
+  { n: 'Playpark', h: 'https://puget.playpark.fr/playcity/', v: 'Puget-sur-Argens', t: "Jets d'eau, toboggans et petits bassins, parcours aquatique Go Ninja", p: 'Petits et grands à Playcity. Pour Go Ninja, la page du parc cite 6 ans et 8 ans : à vérifier' },
+  { n: 'Drop-In Dracénie', h: 'https://dropinwaterjump.fr/', v: 'Vidauban', t: "Tremplins avec arrivée dans l'eau, jeux gonflables", p: 'Tous niveaux, selon la piste' },
+  { n: 'Aquavillage', h: 'https://www.aquavillageparc.com/questions-frequentes', v: 'Hyères', t: "Parcours gonflable sur un plan d'eau", p: 'À partir de 6 ans' },
+];
+const faq = [
+  { question: 'Quel est le meilleur parc aquatique du Var ?', answer: "Cela dépend de l'âge. Avec des enfants de 2 à 8 ans, cherchez un espace réservé, comme au lac de l'Aréna, à Aqualand ou à Playcity. Pour les grands toboggans, Aqualand. Pour un parcours gonflable sur un lac, le lac de l'Aréna ou Waterworld." },
+  { question: 'Quel parc aquatique est près de Fréjus ?', answer: "Aqualand est à Fréjus même. Waterworld et Playpark sont à Puget-sur-Argens. Le lac de l'Aréna est à Roquebrune-sur-Argens, à environ 13 km du centre de Fréjus par la route." },
+  { question: "Quelle taille faut-il pour les grands toboggans ?", answer: "À Aqualand Fréjus, la plupart des grands toboggans demandent 1,10 m, et les plus forts 1,20 m. Mesurez votre enfant avant de partir : c'est la déception la plus facile à éviter." },
+  { question: 'Quand ouvrent les parcs aquatiques du Var ?', answer: "Le lac de l'Aréna ouvre d'avril à octobre. Les parcs Aqualand annoncent leur réouverture en juin 2027. Aquavillage était ouvert du 20 juin au 30 août en 2026. Vérifiez toujours le calendrier du parc avant de prendre la route." },
+  { question: 'Peut-on pique-niquer dans un parc aquatique du Var ?', answer: "Oui au lac de l'Aréna, qui a des tables, à Aqualand Fréjus, sur une aire dédiée, et à Playpark, dans les zones prévues. À Aquavillage, le pique-nique n'est pas autorisé sur place, sauf pour les centres aérés et les associations." },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, image: `${site.domain}/media/v/toboggan.webp`, datePublished: '2026-12-29', dateModified: '2026-12-29', inLanguage: 'fr-FR', mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name, url: `${site.domain}/qui-sommes-nous/` }, publisher: { '@type': 'Organization', name: site.name, url: site.domain } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: site.domain }, { '@type': 'ListItem', position: 2, name: 'Parcs aquatiques du Var', item: url }] },
+];
+---
+<Mer title={title} description={description} path="/parcs-aquatiques-var/" schema={schema} image="/media/v/toboggan.webp">
+  <Entete clip="toboggan" alt="Toboggan géant du parc aquatique du lac de l'Aréna" h1={h1}
+    bref="Avec des enfants de 2 à 8 ans, choisissez un parc qui a un espace réservé. Au-dessus de 1,10 m, les grands toboggans s'ouvrent. Voici sept parcs du Var comparés sur ce qui compte vraiment : le type de jeux, l'âge et la taille." />
+  <section class="blanc"><div class="large texte">
+    <p class="aveu"><strong>Pour être clairs :</strong> nous prenons les réservations du premier parc de cette liste, le lac de l'Aréna. Pour les autres, nous reprenons ce qu'ils écrivent sur leur propre site, relu le <time datetime="2026-12-29">29 décembre 2026</time>.</p>
+
+    <h2>Le tableau en un coup d'œil</h2>
+    <div class="tab"><table>
+      <thead><tr><th>Parc</th><th>Ce qu'on y trouve</th><th>Âge ou taille</th></tr></thead>
+      <tbody>{parcs.map((p) => <tr><td><b>{p.h.startsWith('/') ? <a href={p.h}>{p.n}</a> : <a href={p.h} target="_blank" rel="noopener">{p.n}</a>}</b><br />{p.v}</td><td>{p.t}</td><td>{p.p}</td></tr>)}</tbody>
+    </table></div>
+    <p>Il existe d'autres parcs dans le Var, comme Aqualand Saint-Cyr-sur-Mer. Les tarifs changent souvent : ils sont sur le site de chaque parc.</p>
+
+    <h2>Gonflable ou toboggans en dur ?</h2>
+    <p>Ce sont deux journées différentes.</p>
+    <p><strong>Le parc à toboggans</strong>, comme Aqualand, se vit en montant des escaliers et en dévalant des pistes. La taille décide de tout : un enfant de 1,05 m regardera les grands depuis le bas.</p>
+    <p><strong>Le parc gonflable sur l'eau</strong>, comme le lac de l'Aréna, Waterworld ou Aquavillage, est un parcours : on grimpe, on rampe, on tombe, on recommence. On se fatigue plus vite, et on rit beaucoup des autres.</p>
+    <p><strong>Le water-jump</strong>, à Vidauban, consiste à prendre de l'élan sur une piste et à décoller vers l'eau. C'est le choix des ados qui font du ski ou du vélo.</p>
+
+    <h2>Avec un enfant de 2 à 5 ans</h2>
+    <p>Regardez d'abord s'il a son propre espace. Le <a href="/parc-aquatique-arena/">lac de l'Aréna</a> réserve une zone aux 2 à 8 ans, sur terre et dans l'eau. Aqualand Fréjus a deux espaces pour les petits, limités à 1,40 m. Playcity mise sur les jets d'eau et les petits bassins. Aquavillage, lui, n'ouvre son parcours qu'à partir de 6 ans.</p>
+
+    <h2>Entre 6 et 12 ans</h2>
+    <p>C'est l'âge où presque tout s'ouvre. Mesurez avant de partir. À partir de 1,10 m, votre enfant accède à la plupart des grands toboggans d'Aqualand Fréjus, et à l'accrobranche du lac de l'Aréna. Sur le grand parc gonflable du lac, il peut aller avec un adulte dès 5 ans, et seul dès 8 ans.</p>
+
+    <h2>Avec des ados</h2>
+    <p>Trois pistes. La hauteur : la tour de saut de 12 m du lac de l'Aréna, dès 8 ans, ou la tour de Waterworld, dont le plus haut toboggan culmine à 9 m. La vitesse : les toboggans les plus raides d'Aqualand. La figure ratée devant les copains : Drop-In.</p>
+
+    <h2>Quatre vérifications avant de prendre la route</h2>
+    <ol>
+      <li><strong>Le calendrier.</strong> Plusieurs parcs n'ouvrent qu'en juin. Le lac de l'Aréna ouvre dès avril, avec des horaires variables hors été.</li>
+      <li><strong>La taille des enfants</strong>, au centimètre près.</li>
+      <li><strong>Le gilet.</strong> Au lac de l'Aréna, il est fourni et obligatoire pour tous : savoir nager n'est pas nécessaire. Ailleurs, demandez.</li>
+      <li><strong>Le repas et le parking.</strong> À Aqualand Fréjus, le parking et les casiers sont payants. Au lac de l'Aréna, le parking est gratuit.</li>
+    </ol>
+
+    <h2>Notre avis, assumé</h2>
+    <p>Pour les plus grands toboggans, allez à Aqualand. Si vous avez plusieurs âges dans la même voiture, le lac de l'Aréna est plus simple : l'espace des petits, le parcours des grands et l'accrobranche sont au même endroit. Vous logez dans le coin ? Regardez aussi quoi faire à <a href="/activites-nautiques/frejus/">Fréjus</a>, à <a href="/activites-nautiques/saint-raphael/">Saint-Raphaël</a> et à <a href="/activites-nautiques/sainte-maxime/">Sainte-Maxime</a>.</p>
+    <p>Vous venez à plus de 10 ? Les <a href="/groupes/">groupes</a> ont leur programme et leur devis.</p>
+  </div></section>
+  <Questions faq={faq} />
+  <section class="groupes court fin"><div class="large"><h2>Une question sur le lac de l'Aréna&nbsp;?</h2><p>Dites-nous l'âge des enfants et le jour choisi : on vous dit franchement si c'est le bon parc pour vous.</p><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a></div></section>
+</Mer>

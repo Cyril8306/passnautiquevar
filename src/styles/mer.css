@@ -193,7 +193,8 @@ section { position: relative; }
   .groupes-g, .venir-g { grid-template-columns: 1fr; }
   .fiche { display: block; min-height: 0; }
   .fiche .vid { height: clamp(230px, 36svh, 320px); }
-  .fiche .vid :is([src*="bouee"], [data-src*="bouee"], [src*="bateau"], [data-src*="bateau"]) { object-position: 50% 82%; }
+  .fiche .vid :is([src*="bateau"], [data-src*="bateau"]) { object-position: 50% 82%; }
+  .fiche .vid :is([src*="bouee"], [data-src*="bouee"]) { object-position: 50% 57%; }
   .fiche-t { padding: 1.4rem 1.25rem 1.8rem; }
   .groupes .vid, .venir .vid { aspect-ratio: auto; height: 230px; }
 }
@@ -508,3 +509,18 @@ html:not(.js) .lire { display: none; }
 @media (max-width: 860px) { .film-t .act { gap: .4rem; } .film-t .bt { padding-inline: .62rem; font-size: .92rem; } }
 @media (min-width: 861px) { .dit h1 .cle { color: #fff; font-weight: 600; text-shadow: 0 1px 10px var(--nuit), 0 0 3px var(--nuit); } }
 @media (min-width: 861px) and (max-width: 1620px) { .dit-b { padding-bottom: 3.4rem; } }
+
+/* Tableaux de texte, journée type des groupes, robot discret sur téléphone */
+.tab { overflow-x: auto; margin: 1.2rem 0 1.4rem; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px rgba(6, 40, 61, .16); }
+.tab table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.4; }
+.tab th { background: var(--nuit); color: #fff; text-align: left; font: 700 .97rem/1.25 var(--t); }
+.tab :is(th, td) { padding: .75rem .9rem; vertical-align: top; }
+.tab tbody tr + tr td { border-top: 1px solid rgba(6, 40, 61, .16); }
+.aveu { background: #fff; border-left: 4px solid var(--bouee); border-radius: var(--r); padding: 1rem 1.2rem; }
+.jour { padding-top: 0; }
+.fild { list-style: none; margin: 0; padding: 0; max-width: 820px; }
+.fild li { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 1.6rem; padding: .9rem 0; border-top: 1px solid rgba(6, 40, 61, .2); }
+.fild h3 { font-size: 1.1rem; margin: 0; }
+.fild p { margin: 0; }
+@media (max-width: 560px) { .fild li { grid-template-columns: 1fr; } .tab :is(th, td) { padding: .6rem .65rem; } .tab table { font-size: .92rem; } }
+@media (max-width: 480px) { .bulle { transition: opacity .2s, visibility .2s; } .barre:not(.pleine) ~ .bulle { opacity: 0; visibility: hidden; } }

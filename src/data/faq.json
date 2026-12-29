@@ -122,15 +122,15 @@
           "question": "Quelle est la différence entre le pass demi-journée et le pass journée ?",
           "isAI": true,
           "status": "answered",
-          "lead": "La différence est la durée d'accès au parc aquatique de l'Aréna : le pass demi-journée vous ouvre le parc sur une partie de la journée, le pass journée sur la journée entière. Les deux donnent accès aux mêmes installations sur l'eau.",
-          "dev": "Dans les deux cas, vous profitez des toboggans, des structures gonflables, de la tyrolienne et de l'espace enfants 2 à 8 ans. La journée laisse plus de temps pour tout essayer et faire des pauses. La demi-journée convient si vous combinez le parc avec une autre activité du réseau. Les horaires de chaque formule se demandent au 07 69 95 38 31."
+          "lead": "La différence est la durée d'accès au parc aquatique de l'Aréna : une partie de la journée, ou la journée entière.",
+          "dev": "La journée laisse plus de temps pour tout essayer et faire des pauses. Elle comprend aussi un passage à l'accrobranche et à la tyrolienne. La demi-journée convient si vous combinez le parc avec une autre activité. Les horaires de chaque formule se demandent au 07 69 95 38 31."
         },
         {
           "question": "À partir de quel âge peut-on accéder au parc aquatique ?",
           "isAI": true,
           "status": "answered",
-          "lead": "Le parc aquatique de l'Aréna est ouvert dès 2 ans. Un tarif « Bambino » couvre les 2-5 ans, un tarif adulte s'applique dès 6 ans, et la tour de saut Xtrem Tower (12 m de haut) est accessible à partir de 8 ans, en option.",
-          "dev": "Les tout-petits (2-5 ans) profitent d'un espace et d'un tarif adaptés, pendant que les enfants dès 6 ans et les adultes accèdent à l'ensemble des structures gonflables et toboggans du parc. La tour de saut de 12 m est une option réservée aux 8 ans et plus. Pour les autres détails d'accès, appelez le 07 69 95 38 31."
+          "lead": "Dès 2 ans dans l'espace réservé aux 2 à 8 ans. Le grand parc gonflable est accessible dès 5 ans avec un adulte, et dès 8 ans en autonomie. La tour de saut de 12 m, l'Xtrem Tower, est une option ouverte dès 8 ans.",
+          "dev": "Pour l'accrobranche et la tyrolienne, il faut mesurer au moins 1,10 m."
         },
         {
           "question": "Le lac de l'Aréna est-il surveillé ?",
@@ -142,8 +142,10 @@
         {
           "question": "Faut-il savoir nager pour le parc aquatique ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "obligation de savoir nager au parc aquatique"
+          "status": "answered",
+          "validerLabel": "obligation de savoir nager au parc aquatique",
+          "lead": "Non, ce n'est pas nécessaire. Le gilet de sauvetage est fourni et obligatoire.",
+          "dev": "Les enfants restent sous la responsabilité de leurs accompagnants. Pour un groupe de mineurs, demandez les conditions au 07 69 95 38 31."
         },
         {
           "question": "Quelle taille minimum pour les toboggans ?",
@@ -208,7 +210,7 @@
           "isAI": true,
           "status": "answered",
           "lead": "Oui. Le parc aquatique du lac de l'Aréna, à Roquebrune-sur-Argens, dispose d'un grand parking gratuit. Vous vous garez sans frais avant de rejoindre le parc de jeux gonflables installé sur l'eau.",
-          "dev": "C'est un vrai plus pour une sortie à la journée en famille : aucun frais de stationnement à ajouter au budget. Il y a aussi de la place pour les bus, jusqu'à 40, pour les groupes."
+          "dev": "Aucun frais de stationnement à ajouter au budget. Pour les groupes, il y a de la place pour 15 bus au maximum."
         }
       ]
     },
@@ -218,20 +220,26 @@
         {
           "question": "À partir de quel âge peut-on faire l'accrobranche ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "âge minimum pour l'accrobranche"
+          "status": "answered",
+          "validerLabel": "âge minimum pour l'accrobranche",
+          "lead": "C'est la taille qui compte : il faut mesurer au moins 1,10 m.",
+          "dev": "Un parcours « Pitchoun » est prévu pour les plus petits. Pour savoir s'il convient à votre enfant, appelez le 07 69 95 38 31."
         },
         {
           "question": "Quelle taille minimum pour la tyrolienne ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "taille minimum pour la tyrolienne"
+          "status": "answered",
+          "validerLabel": "taille minimum pour la tyrolienne",
+          "lead": "1,10 m, comme pour l'accrobranche.",
+          "dev": "Le baudrier et le casque sont fournis."
         },
         {
           "question": "L'accrobranche est-elle comprise dans le pass du parc ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "accrobranche incluse ou non dans le pass du parc aquatique"
+          "status": "answered",
+          "validerLabel": "accrobranche incluse ou non dans le pass du parc aquatique",
+          "lead": "Le pass journée comprend un passage à l'accrobranche et à la tyrolienne, en plus du parc aquatique, du kayak, du paddle et du pédalo.",
+          "dev": "Pour la demi-journée, faites-vous confirmer le contenu au 07 69 95 38 31."
         },
         {
           "question": "Combien de temps dure un parcours ?",
@@ -242,8 +250,10 @@
         {
           "question": "Quelle tenue prévoir ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "tenue recommandée pour l'accrobranche"
+          "status": "answered",
+          "validerLabel": "tenue recommandée pour l'accrobranche",
+          "lead": "Une tenue libre et des chaussures fermées pour l'accrobranche.",
+          "dev": "Le baudrier et le casque sont fournis. Pour le parc aquatique, venez en maillot : les chaussures restent à l'entrée."
         }
       ]
     },
@@ -259,8 +269,10 @@
         {
           "question": "Faut-il savoir nager pour le parachute ascensionnel ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "obligation de savoir nager pour le parachute ascensionnel"
+          "status": "answered",
+          "validerLabel": "obligation de savoir nager pour le parachute ascensionnel",
+          "lead": "Non, ce n'est pas nécessaire. Le gilet de sauvetage est fourni et obligatoire.",
+          "dev": "Vous décollez du bateau et vous vous reposez dessus."
         },
         {
           "question": "Quel est le poids minimum et maximum ?",
@@ -271,8 +283,10 @@
         {
           "question": "Peut-on voler à deux ou à trois ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "possibilité de voler à deux ou trois en parachute ascensionnel"
+          "status": "answered",
+          "validerLabel": "possibilité de voler à deux ou trois en parachute ascensionnel",
+          "lead": "On vole seul, à deux ou en groupe, selon la météo et le poids de chacun.",
+          "dev": "L'équipe forme les groupes au départ, à Sainte-Maxime. Dites-nous au 07 69 95 38 31 si vous voulez voler avec un proche."
         },
         {
           "question": "Est-ce qu'on se mouille pendant le vol ?",
@@ -289,8 +303,10 @@
         {
           "question": "Est-ce que ça fait peur ? Est-ce accessible aux débutants ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "accessibilité débutants et niveau de sensation du parachute ascensionnel"
+          "status": "answered",
+          "validerLabel": "accessibilité débutants et niveau de sensation du parachute ascensionnel",
+          "lead": "Oui, c'est accessible aux débutants : vous n'avez rien à piloter. Le décollage est progressif et la descente contrôlée.",
+          "dev": "Vous montez jusqu'à 50 m. Si vous avez le vertige, parlez-en à l'équipe avant de partir."
         },
         {
           "question": "Peut-on emporter son téléphone pour filmer ?",
@@ -306,27 +322,33 @@
         {
           "question": "À partir de quel âge peut-on faire de la bouée tractée ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "âge minimum pour la bouée tractée"
+          "status": "answered",
+          "validerLabel": "âge minimum pour la bouée tractée",
+          "lead": "Dès 5 ans, sur toutes les bouées.",
+          "dev": "Le gilet est fourni et le pilote adapte l'allure aux enfants."
         },
         {
           "question": "Quelle est la différence entre les modèles de bouées ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "différences entre les modèles de bouées tractées"
+          "status": "answered",
+          "validerLabel": "différences entre les modèles de bouées tractées",
+          "lead": "Sur le canapé, vous êtes assis. Sur la banane, à califourchon. Sur l'Air Stream, allongé sur le ventre. Le Fly Fish décolle de l'eau : c'est la bouée la plus forte en sensations.",
+          "dev": "Toutes sont accessibles dès 5 ans. Dites au pilote l'allure que vous voulez."
         },
         {
           "question": "Peut-on demander une allure douce avec des enfants ?",
           "isAI": true,
           "status": "answered",
-          "lead": "Oui. La bouée tractée existe en version douce, au rythme calme, adaptée aux enfants.",
-          "dev": "Dites l'âge des enfants quand vous appelez : l'âge minimum se confirme au 07 69 95 38 31."
+          "lead": "Oui. La bouée tractée existe en version douce, au rythme calme, adaptée aux enfants dès 5 ans.",
+          "dev": "Dites l'âge des enfants quand vous appelez, puis redites-le au pilote."
         },
         {
           "question": "Combien de personnes par bouée ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "nombre de personnes par bouée tractée"
+          "status": "answered",
+          "validerLabel": "nombre de personnes par bouée tractée",
+          "lead": "De 6 à 10 selon la bouée : banane jusqu'à 10 enfants ou 6 adultes, canapé et Air Stream jusqu'à 8 enfants ou 6 adultes, Fly Fish jusqu'à 6 personnes.",
+          "dev": "Vous êtes plus nombreux ? Le groupe tourne en plusieurs départs."
         }
       ]
     },
@@ -344,15 +366,15 @@
           "question": "À partir de quel âge un enfant peut-il commencer ?",
           "isAI": true,
           "status": "answered",
-          "lead": "Le baby-ski est réservé aux enfants de moins de 10 ans : c'est la première approche avant de passer au ski nautique ou au wakeboard classique.",
-          "dev": "L'âge minimum exact au sein de cette tranche se confirme par téléphone, selon le niveau de l'enfant. Pour le ski nautique et le wakeboard classiques, au-delà de 10 ans, il n'y a pas d'âge maximum : tout dépend du niveau et de l'envie. Appelez le 07 69 95 38 31 pour caler la session la plus adaptée."
+          "lead": "Dès 3 ans avec le baby-ski, et dès 5 ans pour le ski nautique et le wakeboard, avec un moniteur.",
+          "dev": "Le baby-ski se réserve auprès de la base des Issambres. Pour caler la séance adaptée à votre enfant, appelez le 07 69 95 38 31."
         },
         {
           "question": "Qu'est-ce que le baby-ski ?",
           "isAI": true,
           "status": "answered",
           "lead": "Le baby-ski est une première approche du ski nautique pensée pour les plus jeunes enfants. L'idée : les initier en douceur au plaisir d'être tracté sur l'eau, dans un cadre rassurant, avant de passer plus tard au ski nautique ou au wakeboard classiques.",
-          "dev": "C'est donc la version d'entrée de gamme des activités tractées, idéale pour une toute première fois. Comme pour le ski nautique et le wakeboard, l'enfant est tracté par le bateau. Il est réservé aux moins de 10 ans ; l'âge de départ et les conditions précises se confirment au 07 69 95 38 31."
+          "dev": "Il s'adresse aux enfants dès 3 ans, avec un moniteur. À partir de 5 ans, l'enfant peut aussi commencer le ski nautique."
         },
         {
           "question": "Faut-il prendre une leçon ou peut-on y aller seul ?",
@@ -370,8 +392,10 @@
         {
           "question": "Le matériel est-il fourni ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "matériel ski nautique / wakeboard fourni ou non"
+          "status": "answered",
+          "validerLabel": "matériel ski nautique / wakeboard fourni ou non",
+          "lead": "Oui. Les skis ou la planche, le gilet et la combinaison sont fournis.",
+          "dev": "Venez avec un maillot et une serviette."
         },
         {
           "question": "Peut-on progresser en une semaine de vacances ?",
@@ -389,14 +413,14 @@
           "isAI": true,
           "status": "answered",
           "lead": "Deux choses différentes. En balade en bateau avec capitaine, vous êtes passager : quelqu'un pilote pour vous, vous profitez du paysage. En bateau sans permis, c'est vous qui pilotez vous-même, en autonomie, sans qu'aucun permis ne soit exigé pour cette catégorie de location.",
-          "dev": "La balade avec capitaine est parfaite si vous voulez vous détendre, admirer la côte et ne rien gérer. Le bateau sans permis s'adresse à ceux qui veulent la liberté de conduire et de choisir leur cap. L'âge minimum pour piloter, le nombre de personnes à bord et la zone autorisée se confirment au 07 69 95 38 31."
+          "dev": "Le bateau sans permis part d'Agay ou des Issambres, jusqu'à 5 personnes, pour 4 heures ou la journée. La balade avec capitaine part des Issambres. L'âge minimum pour piloter se confirme au 07 69 95 38 31."
         },
         {
           "question": "Faut-il un permis pour louer un bateau sans permis ?",
           "isAI": true,
           "status": "answered",
-          "lead": "Non. C'est la définition même de cette catégorie : le bateau sans permis se conduit sans aucun permis bateau. Vous pilotez vous-même, en autonomie. Aucune formalité de permis n'est requise pour cette location, ce qui la rend accessible pour une sortie improvisée.",
-          "dev": "C'est ce qui différencie le bateau sans permis de la balade avec capitaine, où vous restez passager. Même sans permis exigé, un âge minimum pour piloter, un nombre de personnes à bord et une zone de navigation peuvent s'appliquer : ces conditions se confirment au 07 69 95 38 31, avant de partir."
+          "lead": "Non. Le bateau sans permis se conduit sans aucun permis bateau, après une explication au départ.",
+          "dev": "L'âge minimum pour piloter et la zone de navigation se confirment au 07 69 95 38 31, avant de partir."
         },
         {
           "question": "Quel âge minimum pour piloter un bateau sans permis ?",
@@ -413,14 +437,18 @@
         {
           "question": "Combien de personnes à bord ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "nombre de personnes autorisées à bord du bateau sans permis"
+          "status": "answered",
+          "validerLabel": "nombre de personnes autorisées à bord du bateau sans permis",
+          "lead": "Jusqu'à 5 personnes sur le bateau sans permis.",
+          "dev": "Pour la balade avec skipper, le nombre de places se confirme au 07 69 95 38 31."
         },
         {
           "question": "Peut-on se baigner pendant la balade ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "possibilité de se baigner pendant la balade en bateau"
+          "status": "answered",
+          "validerLabel": "possibilité de se baigner pendant la balade en bateau",
+          "lead": "Oui. En bateau sans permis, vous pouvez vous arrêter pour vous baigner ou pique-niquer.",
+          "dev": "On vous explique les règles de navigation avant de partir."
         }
       ]
     },
@@ -431,26 +459,32 @@
           "question": "Où faire du kayak, du paddle ou du pédalo ?",
           "isAI": false,
           "status": "answered",
-          "lead": "Au lac de l'Aréna, à Roquebrune-sur-Argens, et en mer aux Issambres. Vous partez du bord, en autonomie, sans moniteur.",
-          "dev": "Aux Issambres s'ajoutent le paddle géant, les trottinettes des mers, les paddles électriques et le scooter sous-marin. À Pampelonne, une base du réseau propose aussi le paddle et le kayak. Pour la durée de location et les conditions, appelez le 07 69 95 38 31."
+          "lead": "Au lac de l'Aréna, à Roquebrune-sur-Argens, et en mer aux Issambres, à Sainte-Maxime et à Pampelonne. Vous partez du bord, en autonomie, sans moniteur.",
+          "dev": "Aux Issambres s'ajoutent le paddle géant, les trottinettes des mers et les paddles électriques. Le scooter sous-marin se pratique à Sainte-Maxime et à Pampelonne."
         },
         {
           "question": "Faut-il savoir nager pour le kayak, le paddle ou le pédalo ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "obligation de savoir nager pour kayak, paddle ou pédalo"
+          "status": "answered",
+          "validerLabel": "obligation de savoir nager pour kayak, paddle ou pédalo",
+          "lead": "Non, ce n'est pas nécessaire. Le gilet de sauvetage est fourni et obligatoire.",
+          "dev": "En colonie ou en centre de loisirs, le kayak et le paddle demandent une attestation ou un test d'aisance aquatique."
         },
         {
           "question": "À partir de quel âge peut-on faire du pédalo ou du kayak ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "âge minimum pour le pédalo ou le kayak"
+          "status": "answered",
+          "validerLabel": "âge minimum pour le pédalo ou le kayak",
+          "lead": "Le kayak est ouvert à tous les âges, avec un gilet fourni. Il existe à une, deux ou trois places.",
+          "dev": "Le pédalo accueille jusqu'à 5 personnes, enfants compris. Dites l'âge des plus petits au 07 69 95 38 31 avant de venir."
         },
         {
           "question": "Combien de temps peut-on garder le matériel ?",
           "isAI": false,
-          "status": "a_valider",
-          "validerLabel": "durée de location du matériel kayak / paddle / pédalo"
+          "status": "answered",
+          "validerLabel": "durée de location du matériel kayak / paddle / pédalo",
+          "lead": "Le pédalo se loue à l'heure ou à la demi-journée.",
+          "dev": "Pour le kayak et le paddle, la durée se choisit à la réservation, au 07 69 95 38 31."
         }
       ]
     },
@@ -482,21 +516,23 @@
           "question": "Quelles activités sont possibles avec de jeunes enfants ?",
           "isAI": false,
           "status": "answered",
-          "lead": "Le parc aquatique du lac de l'Aréna a un espace dédié aux enfants de 2 à 8 ans. Le pédalo et le kayak offrent des sorties tranquilles, au lac comme aux Issambres, tout comme la balade en bateau avec capitaine, où l'on est passager.",
-          "dev": "Le parc aquatique, à Roquebrune-sur-Argens, reste la valeur sûre grâce à sa zone pensée pour les plus petits. Les âges minimums et conditions propres à chaque activité se confirment au 07 69 95 38 31."
+          "lead": "Le parc aquatique du lac de l'Aréna a un espace dédié aux 2 à 8 ans. Le baby-ski commence à 3 ans, la bouée tractée à 5 ans. Le pédalo, le kayak et la balade en bateau avec capitaine conviennent aussi en famille.",
+          "dev": "Le gilet est fourni sur l'eau. Dites l'âge des enfants quand vous réservez, au 07 69 95 38 31."
         },
         {
           "question": "Les activités sont-elles accessibles aux personnes en situation de handicap ?",
           "isAI": true,
-          "status": "a_valider",
-          "validerLabel": "accessibilité des activités aux personnes en situation de handicap"
+          "status": "answered",
+          "validerLabel": "accessibilité des activités aux personnes en situation de handicap",
+          "lead": "La base du lac de l'Aréna est accessible aux personnes à mobilité réduite.",
+          "dev": "Pour savoir quelles activités conviennent, décrivez la situation au 07 69 95 38 31 : on vous répond activité par activité."
         },
         {
           "question": "Quelles activités choisir avec des ados ?",
           "isAI": false,
           "status": "answered",
           "lead": "Pour des ados en quête de sensations, le catalogue est bien fourni : parachute ascensionnel, bouées tractées, wakeboard, ski nautique, scooter sous-marin, sans oublier l'accrobranche et le parc aquatique de l'Aréna avec sa tyrolienne. De quoi remplir une journée entre montée d'adrénaline et fun.",
-          "dev": "Au lac de l'Aréna, la tour de saut de 12 m est accessible dès 8 ans. En mer, les activités tractées se combinent bien sur une même journée. Les âges minimums et conditions de chaque activité se confirment au 07 69 95 38 31."
+          "dev": "Au lac de l'Aréna, la tour de saut de 12 m est accessible dès 8 ans. À Sainte-Maxime, le parachute, la bouée tractée et le ski nautique partent du même secteur."
         },
         {
           "question": "Sur quelle base utilise-t-on un bon ?",
@@ -504,6 +540,18 @@
           "status": "answered",
           "lead": "Sur la base qui opère l'activité choisie, parmi les 10 bases du réseau, d'Agay à Pampelonne.",
           "dev": "Le parc aquatique et l'accrobranche sont au lac de l'Aréna, à Roquebrune-sur-Argens. Les activités tractées et les bateaux partent des bases en mer. Pour savoir quelle base opère une activité précise, appelez le 07 69 95 38 31."
+        },
+        {
+          "question": "Les chiens sont-ils admis au lac de l'Aréna ?",
+          "status": "answered",
+          "lead": "Oui, les animaux sont admis sur le site du lac.",
+          "dev": "Pour les conditions, comme la laisse ou l'accès à la plage, appelez le 07 69 95 38 31."
+        },
+        {
+          "question": "Peut-on venir au lac en camping-car ?",
+          "status": "answered",
+          "lead": "Oui. Le lac de l'Aréna a une aire de camping-car et une borne de vidange.",
+          "dev": "Pour les conditions et les places, appelez le 07 69 95 38 31 avant d'arriver."
         }
       ]
     }
