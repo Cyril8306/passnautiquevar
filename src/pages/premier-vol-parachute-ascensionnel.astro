@@ -1,0 +1,85 @@
+---
+// Guide du premier vol. Faits : page officielle de l'activité (La Nartelle), lue le 29/12/2026.
+// Durée, âge et poids non publiés : renvoi au téléphone. Aucun prix (règle du site).
+import Mer from '../layouts/Mer.astro';
+import Entete from '../components/Entete.astro';
+import Questions from '../components/Questions.astro';
+import { site } from '../data/site';
+
+const title = 'Parachute ascensionnel : premier vol, peur et conseils';
+const description = "Vertige, décollage, tenue, enfants : à quoi s'attendre pour un premier vol en parachute ascensionnel, étape par étape, au départ de Sainte-Maxime.";
+const url = `${site.domain}/premier-vol-parachute-ascensionnel/`;
+const h1 = "Premier vol en parachute ascensionnel : à quoi s'attendre ?";
+const faq = [
+  { question: 'Le parachute ascensionnel fait-il peur ?', answer: "Le moment le plus impressionnant est souvent l'attente. Il n'y a pas de saut : la voile vous soulève depuis le bateau, et la montée est progressive. Si vous êtes inquiet, dites-le à l'équipe avant de partir." },
+  { question: "Est-ce qu'on saute dans le vide ?", answer: "Non. Vous partez de la plateforme d'un bateau, relié à lui par un câble, et vous revenez vous poser dessus. Il n'y a ni avion ni chute libre." },
+  { question: 'Est-ce qu\'on se mouille ?', answer: "Le départ et le retour se font sur le bateau. Mais vous êtes en mer : prévoyez un maillot, une serviette, et l'idée de quelques éclaboussures." },
+  { question: 'Combien de temps dure un vol ?', answer: "La durée du vol et celle de la sortie complète vous sont données au 07 69 95 38 31. Demandez les deux : le trajet en bateau et les consignes s'ajoutent au temps passé en l'air." },
+  { question: 'Un enfant peut-il voler ?', answer: "Cela dépend de son âge, de son poids et du vent du jour. Donnez son âge et son poids au 07 69 95 38 31 avant de lui promettre le vol." },
+  { question: 'Que se passe-t-il s\'il y a trop de vent ?', answer: "L'équipe décide selon la mer et le vent. Demandez les conditions de report au moment de réserver." },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, image: `${site.domain}/media/v/parachute.webp`, datePublished: '2026-12-29', dateModified: '2026-12-29', inLanguage: 'fr-FR', mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name, url: `${site.domain}/qui-sommes-nous/` }, publisher: { '@type': 'Organization', name: site.name, url: site.domain } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: site.domain }, { '@type': 'ListItem', position: 2, name: 'Premier vol en parachute ascensionnel', item: url }] },
+];
+---
+<Mer title={title} description={description} path="/premier-vol-parachute-ascensionnel/" schema={schema} image="/media/v/parachute.webp">
+  <Entete clip="parachute" alt="Parachute ascensionnel jaune au-dessus de la mer, tiré par un bateau" h1={h1}
+    bref="Vous ne sautez pas, vous êtes soulevé. Assis dans un harnais, vous quittez la plateforme du bateau, vous montez jusqu'à 50 m, puis vous revenez vous poser au même endroit. Voici ce qui se passe, étape par étape, et quoi vérifier avant de réserver." />
+  <section class="blanc"><div class="large texte">
+    <p class="aveu"><strong>Pour être clairs :</strong> nous prenons les réservations du vol qui part de La Nartelle, à Sainte-Maxime. C'est ce vol que nous décrivons ici. Page relue le <time datetime="2026-12-29">29 décembre 2026</time>.</p>
+
+    <h2>Parachute ascensionnel, parapente, saut : ne confondez pas</h2>
+    <div class="tab"><table>
+      <thead><tr><th>Activité</th><th>D'où part-on ?</th><th>Chute libre ?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Parachute ascensionnel</b></td><td>D'un bateau, qui vous tire du début à la fin</td><td>Non</td></tr>
+        <tr><td><b>Parapente</b></td><td>D'une pente, puis on vole librement</td><td>Non</td></tr>
+        <tr><td><b>Saut en parachute</b></td><td>D'un avion</td><td>Oui, le plus souvent</td></tr>
+      </tbody>
+    </table></div>
+    <p>Dans le premier cas, vous n'avez rien à piloter et rien à apprendre. C'est ce qui en fait un bon premier vol.</p>
+
+    <h2>Le vol, étape par étape</h2>
+    <ol>
+      <li><strong>Les consignes.</strong> L'équipe explique le départ, le retour et les gestes à éviter. Posez vos questions là, pas en l'air.</li>
+      <li><strong>Le harnais.</strong> On vous équipe, puis vous vous installez sur la plateforme du bateau. Le gilet est fourni et obligatoire.</li>
+      <li><strong>Le décollage.</strong> Le bateau accélère, la voile tire, vos pieds quittent le pont. C'est progressif.</li>
+      <li><strong>La montée.</strong> Jusqu'à 50 m au-dessus de l'eau, face au golfe de Saint-Tropez.</li>
+      <li><strong>Le retour.</strong> La descente est contrôlée, et vous vous posez sur le bateau.</li>
+    </ol>
+
+    <h2>Et si j'ai le vertige ?</h2>
+    <p>Personne ne peut vous garantir ce que vous ressentirez. Trois choses aident : vous êtes assis, la montée est progressive, et il n'y a ni bord ni balcon d'où se pencher.</p>
+    <p>Si vous hésitez encore, volez à deux plutôt que seul. Et regardez l'horizon, pas vos pieds.</p>
+
+    <h2>Quand vaut-il mieux s'abstenir ?</h2>
+    <p>L'activité procure des sensations fortes. Si vous êtes enceinte, si vous avez un problème de cœur ou de dos, ou une opération récente, demandez l'avis de votre médecin et prévenez-nous avant de réserver. Pas pendant l'essayage du harnais.</p>
+
+    <h2>Quoi mettre, quoi laisser</h2>
+    <ul>
+      <li><strong>À mettre :</strong> un maillot, un tee-shirt léger, de la crème solaire.</li>
+      <li><strong>À attacher :</strong> les lunettes, avec un cordon.</li>
+      <li><strong>À laisser à terre :</strong> chapeau, bijoux, clés. La mer rend rarement ce qu'on lui prête.</li>
+      <li><strong>Le téléphone :</strong> demandez à l'équipe avant de l'emporter là-haut.</li>
+    </ul>
+
+    <h2>Cinq questions à poser avant de réserver</h2>
+    <p>Les règles changent d'une base à l'autre. Ne vous fiez pas à un âge ou à un poids lu sur un autre site.</p>
+    <ol>
+      <li>Quel âge et quel poids sont admis, seul et à deux ?</li>
+      <li>Combien de temps dure le vol, et combien dure la sortie complète ?</li>
+      <li>Un proche peut-il venir sur le bateau sans voler ?</li>
+      <li>Que se passe-t-il si le vent se lève ?</li>
+      <li>Où se trouve le rendez-vous exact, et à quelle heure arriver ?</li>
+    </ol>
+    <p>Un appel au <strong>07 69 95 38 31</strong> suffit pour les cinq.</p>
+
+    <h2>D'où part-on dans le Var ?</h2>
+    <p>Notre vol part du secteur de La Nartelle, à <a href="/activites-nautiques/sainte-maxime/">Sainte-Maxime</a>, à environ 19&nbsp;km du centre de <a href="/activites-nautiques/frejus/">Fréjus</a> et 25&nbsp;km de celui de <a href="/activites-nautiques/saint-raphael/">Saint-Raphaël</a>. Le détail est sur la page <a href="/parachute-ascensionnel/">parachute ascensionnel à Sainte-Maxime</a>.</p>
+    <p>Quelqu'un dans le groupe préfère garder les fesses sur l'eau ? La <a href="/bouees-tractees/">bouée tractée</a> part du même secteur.</p>
+  </div></section>
+  <Questions faq={faq} />
+  <section class="groupes court fin"><div class="large"><h2>Prêt à quitter le pont&nbsp;?</h2><p>Donnez-nous le nombre de personnes, les âges et le jour : on vous dit si le vol est possible.</p><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a></div></section>
+</Mer>

@@ -461,11 +461,11 @@ section { position: relative; }
 .volet b { position: absolute; left: 1.2rem; top: calc(var(--barre) + 1.1rem); font: 700 1.15rem/1.2 var(--t); background: #06283dd9; padding: .4rem .8rem; border-radius: 99px; }
 .volet:focus-visible { outline-offset: -6px; }
 .trio::after { content: ""; position: absolute; inset: 40% 0 0; pointer-events: none; background: linear-gradient(to top, rgba(6, 40, 61, .94), rgba(6, 40, 61, 0)); }
-.fin { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 1.25rem 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; color: #fff; text-align: center; pointer-events: none; opacity: 0; transform: translateY(24px); transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
-.la .fin { opacity: 1; transform: none; }
-.la .fin .act { pointer-events: auto; }
-.fin p { margin: 0; font: 800 clamp(2.5rem, 6.4vw, 5.6rem)/.98 var(--t); font-stretch: 82%; letter-spacing: -.025em; }
-.fin .act { justify-content: center; }
+.fin-lac { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 1.25rem 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; color: #fff; text-align: center; pointer-events: none; opacity: 0; transform: translateY(24px); transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.la .fin-lac { opacity: 1; transform: none; }
+.la .fin-lac .act { pointer-events: auto; }
+.fin-lac p { margin: 0; font: 800 clamp(2.5rem, 6.4vw, 5.6rem)/.98 var(--t); font-stretch: 82%; letter-spacing: -.025em; }
+.fin-lac .act { justify-content: center; }
 .onde { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .lire { position: absolute; z-index: 1; top: .7rem; right: .7rem; width: 38px; height: 38px; padding: 7px; border-radius: 50%; background: #06283dcc; fill: #fff; transition: background .2s, fill .2s; }
 .tuile:hover .lire, .tuile:focus-visible .lire { background: var(--soleil); fill: var(--nuit); }
@@ -500,7 +500,7 @@ html:not(.js) .lire { display: none; }
 @media (max-width: 860px) {
   .trio { grid-template-columns: 1fr; }
   .volet:nth-child(1), .volet:nth-child(3) { display: none; }
-  .fin { padding-bottom: 6.4rem; }
+  .fin-lac { padding-bottom: 6.4rem; }
   .trio::after { inset: 30% 0 0; background: linear-gradient(to top, rgba(6, 40, 61, .97) 18%, rgba(6, 40, 61, .72) 45%, rgba(6, 40, 61, 0)); }
   .visio-f { display: none; }
 }

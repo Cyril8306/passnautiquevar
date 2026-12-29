@@ -79,7 +79,7 @@ export const villes: Ville[] = [
 <h2>Quelles activités nautiques depuis Sainte-Maxime</h2>
 <h3>À La Nartelle : les sensations</h3>
 <ul>
-<li><a href="/parachute-ascensionnel/">Parachute ascensionnel</a>, jusqu'à 50 m au-dessus du golfe. C'est le seul départ du réseau.</li>
+<li><a href="/parachute-ascensionnel/">Parachute ascensionnel</a>, jusqu'à 50 m au-dessus du golfe. C'est le seul départ du réseau. Notre guide du <a href="/premier-vol-parachute-ascensionnel/">premier vol</a> répond à vos questions, vertige compris.</li>
 <li><a href="/bouees-tractees/">Bouées tractées</a>, dès 5 ans.</li>
 <li><a href="/ski-nautique-wakeboard/">Ski nautique et wakeboard</a>, dès 5 ans avec un moniteur.</li>
 </ul>

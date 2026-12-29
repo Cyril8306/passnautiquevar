@@ -86,7 +86,7 @@ export const activites: Activite[] = [
 <p>Le vol se fait seul, à deux ou en groupe. L'équipe forme les duos selon la météo et le poids de chacun. L'âge et le poids admis se vérifient avant de réserver, au <strong>07 69 95 38 31</strong>.</p>
 
 <h2>Et si vous avez le vertige ?</h2>
-<p>Dites-le au téléphone et à l'équipe avant de partir. Si l'un de vous préfère rester sur l'eau, la <a href="/bouees-tractees/">bouée tractée</a> part du même secteur, en version douce ou sportive.</p>
+<p>Dites-le au téléphone et à l'équipe avant de partir. Si l'un de vous préfère rester sur l'eau, la <a href="/bouees-tractees/">bouée tractée</a> part du même secteur, en version douce ou sportive. Pour savoir à quoi vous attendre, lisez notre guide du <a href="/premier-vol-parachute-ascensionnel/">premier vol en parachute ascensionnel</a>.</p>
 
 <h2>Offrir un vol</h2>
 <p>Le bon n'a pas de date imposée. La personne choisit son jour, puis vole au départ de Sainte-Maxime.</p>`,
