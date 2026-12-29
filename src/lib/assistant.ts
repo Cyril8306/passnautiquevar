@@ -1,6 +1,6 @@
 // Moteur de l'assistant : il choisit une réponse déjà publiée, il n'en écrit jamais.
 // Question sans réponse validée = il le dit et donne le téléphone.
-export interface Base { tel: string; telIntl: string; horaires: string; carte: string; resa: string; adresse: string; faq: { s: string; q: string; a: string }[]; act: { n: string; u: string; b: string }[]; villes: { n: string; u: string; b: string }[]; groupes: { n: string; u: string }[]; }
+export interface Base { mel: string; tel: string; telIntl: string; horaires: string; carte: string; resa: string; adresse: string; faq: { s: string; q: string; a: string }[]; act: { n: string; u: string; b: string }[]; villes: { n: string; u: string; b: string }[]; groupes: { n: string; u: string }[]; }
 export interface Reponse { t: string[]; l: [string, string][]; sur: boolean; }
 
 export const norm = (t: string) => ` ${t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()} `;
@@ -91,7 +91,7 @@ export function creer(b: Base) {
     if (/ (urgence|noyade|secours|accident|noie)(?= )/.test(n)) return { sur: true, t: ["Urgence en mer : appelez le 196, le sauvetage en mer, ou le 112."], l: [["Appeler le 196", 'tel:196'], ['Appeler le 112', 'tel:112']] };
     if (/^ (bonjour|salut|coucou|bonsoir|hello|hey|slt|bjr)( \w+)? $/.test(n)) return { sur: true, t: ['Bonjour ! Dites-moi ce que vous cherchez : une activité, une ville, un groupe, les horaires…'], l: [] };
     if (/^ (merci|ok|super|parfait|top|d accord)( \w+){0,3} $/.test(n)) return { sur: true, t: ['Avec plaisir. À bientôt au lac de l\'Aréna !'], l: [] };
-    if (/ (humain|conseiller|quelqu un|contact\w*|joindre|numero|appeler|mail|email)(?= )/.test(n) && !s.includes('cadeau')) return { sur: true, t: [`On vous répond au ${b.tel}.`], l: [appel] };
+    if (/ (humain|conseiller|quelqu un|contact\w*|joindre|numero|appeler|mail|email)(?= )/.test(n) && !s.includes('cadeau')) return { sur: true, t: [`On vous répond au ${b.tel}, ou par email à ${b.mel}.`], l: [appel, ['Écrire un email', `mailto:${b.mel}`]] };
     if (s.includes('prix')) return { sur: true, t: ['Je ne donne pas de prix ici : les tarifs se demandent par téléphone.', `Le ${b.tel} vous répond tout de suite${s.includes('groupe') ? ', et un groupe reçoit un devis sur mesure' : ''}.`], l: [appel, ...(s.includes('groupe') ? [['Programme de groupe', '/groupes/#programme'] as [string, string]] : lienA(a[0]))] };
     if (s.includes('chien') || / jet /.test(n)) return ignore();
     if (/ (do|you|the|what|how|where|when|open|price|english|hello|please)(?= ).* (do|you|the|is|are|much|open|speak|english|can|your|to)(?= )/.test(n)) return { sur: true, t: ['Sorry, I only answer in French.', `Please call us: +33 ${b.tel.slice(1)}.`], l: [['Call us', `tel:${b.telIntl}`]] };

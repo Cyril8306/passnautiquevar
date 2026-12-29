@@ -14,7 +14,7 @@ import { site } from '../data/site';
       <a href="/comptage-des-visites/">Comptage des visites</a>
     </nav>
     <p>{site.place}, {site.street}, {site.town} ({site.postal}), {site.region}.</p>
-    <p>Téléphone : <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
+    <p>Téléphone : <a href={`tel:${site.phoneIntl}`}>{site.phone}</a><br />Email : <a href={`mailto:${site.email}`}>{site.email}</a></p>
     <p>{site.hoursHuman}.</p>
     <p class="note">
       Réservation au {site.phone} pour les 10 bases du réseau

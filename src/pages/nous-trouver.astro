@@ -39,10 +39,11 @@ const content = `
 <Mer title={title} description={description} path="/nous-trouver/" schema={schema} image="/media/v/parc.webp">
   <Entete clip="parc" alt="Parc aquatique géant du lac de l'Aréna et sa plage, vus du ciel" lac h1="Nous trouver au lac de l'Aréna, à Roquebrune-sur-Argens"
     bref="Notre base principale est au lac de l'Aréna, 131 chemin du Lac, à Roquebrune-sur-Argens, dans le Var. Le parking est gratuit. Pour les activités en mer, on vous donne le lieu de départ au téléphone." />
-  <section class="reperes" aria-label="Coordonnées"><dl class="large">
+  <section class="reperes coord" aria-label="Coordonnées"><dl class="large">
     <div><dt>Adresse</dt><dd>{site.place}, {site.street}, {site.postal} {site.town}</dd></div>
     <div><dt>Horaires</dt><dd>{site.hoursHuman}</dd></div>
     <div><dt>Téléphone</dt><dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd></div>
+    <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
     <div><dt>Y aller</dt><dd><a href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a></dd></div>
   </dl></section>
   <section class="blanc"><div class="large texte" set:html={content}></div></section>

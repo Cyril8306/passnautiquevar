@@ -56,7 +56,7 @@ const envies = [['sensations', 'Sensations'], ['detente', 'Détente'], ['defis',
             <button type="button" class="bt ligne-b" data-pg-copy>Copier la demande</button>
             <button type="button" class="bt ligne-b" data-pg-print>Imprimer / PDF</button>
           </div>
-          <p class="pg-note">Le SMS s'ouvre déjà rempli sur votre téléphone. Depuis un ordinateur, copiez la demande, ou appelez le <a href={`tel:${site.phoneIntl}`}>{site.phone}</a> avec ce programme sous les yeux.</p>
+          <p class="pg-note">L'email et le SMS s'ouvrent déjà remplis, il reste à appuyer sur envoyer. Si rien ne s'ouvre, copiez la demande et envoyez-la à <a href={`mailto:${site.email}`}>{site.email}</a>, ou appelez le <a href={`tel:${site.phoneIntl}`}>{site.phone}</a> avec ce programme sous les yeux.</p>
         </fieldset>
         <p class="pg-err" role="alert"></p>
         <div class="pg-nav"><button type="button" class="bt ligne-b" data-pg-pre hidden>Retour</button><button type="submit" class="bt nuit" data-pg-sui>Continuer</button></div>

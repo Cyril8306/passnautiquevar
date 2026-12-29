@@ -24,6 +24,7 @@ const schema = [
     name: site.name,
     url: site.domain,
     telephone: site.phoneIntl,
+    email: site.email,
     areaServed: areaServed.map((a) => ({ '@type': 'City', name: a })),
   },
   {
@@ -41,6 +42,7 @@ const schema = [
       "Parc aquatique géant, accrobranche, tyrolienne, pédalo, kayak et paddle au lac de l'Aréna, à Roquebrune-sur-Argens. Base principale d'un réseau de 10 bases nautiques, d'Agay à Pampelonne.",
     url: site.domain,
     telephone: site.phoneIntl,
+    email: site.email,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.street,
