@@ -1,0 +1,14 @@
+---
+// Sécurité au lac : faits donnés par Cyril (sauveteurs, postes en hauteur, consignes) et par le site officiel de la base (gilets, encadrement).
+import Icone from './Icone.astro';
+import { securite } from '../data/lac';
+---
+<section class="secu" id="securite">
+  <div class="large secu-g">
+    <figure><img src="/media/lac/poste.webp" width="640" height="434" loading="lazy" alt="Poste de surveillance en hauteur et transats jaunes sur la plage du lac de l'Aréna" /><figcaption>Un des postes de surveillance du lac</figcaption></figure>
+    <div>
+      <h2>Vous profitez, l'équipe veille</h2>
+      <ul class="sym">{securite.map((s) => <li><Icone n={s.i} /><div><h3>{s.t}</h3><p>{s.p}</p></div></li>)}</ul>
+    </div>
+  </div>
+</section>

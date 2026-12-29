@@ -1,6 +1,7 @@
 ---
 import Mer from '../layouts/Mer.astro';
 import Entete from '../components/Entete.astro';
+import Securite from '../components/Securite.astro';
 import Questions from '../components/Questions.astro';
 import Tuiles from '../components/Tuiles.astro';
 import { mer } from '../data/mer';
@@ -60,6 +61,7 @@ const schema = [
   <Entete clip={m.clip} alt={m.alt} h1={m.h1} bref={m.bref} lac={a.slug === 'parc-aquatique-arena'} fil={[['Activités', '/#activites']]} />
   <section class="reperes" aria-label="Repères"><dl class="large">{m.reperes.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
   <section class="blanc"><div class="large texte" set:html={a.contentHtml}></div></section>
+  {a.slug === 'parc-aquatique-arena' && <Securite />}
   <Questions faq={a.faq} />
   <section class="groupes court"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
   <Tuiles titre="À faire aussi" slugs={autres.map((x) => x.slug)} />

@@ -1,0 +1,19 @@
+---
+// Symboles au trait, une seule famille, dessinés pour ce site.
+interface Props { n: string; }
+const T: Record<string, string> = {
+  sauveteur: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7"/>',
+  poste: '<path d="M4 6.5 12 2l8 4.5M7 5v6m10-6v6M5.5 11h13M7.5 11 5 22M16.5 11 19 22M6.4 16h11.2"/>',
+  gilet: '<path d="M8.5 3 5 6v15h14V6l-3.5-3L12 9 8.5 3ZM12 9v12M5 13h14M5 17h14"/>',
+  consignes: '<rect x="4.5" y="4" width="15" height="18" rx="2.5"/><path d="M9 2.5h6v3.5H9zM8.5 14l2.5 2.5 4.5-5"/>',
+  restaurant: '<path d="M7 11v11M4 2.5V8a3 3 0 0 0 6 0V2.5M7 2.5V11M17.5 22V2.5C15 4 14 7.500 14 13h3.500"/>',
+  snack: '<path d="M4 10.500a8 6.500 0 0 1 16 0ZM3 14h18M4 17.500h16v.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-.5Z"/>',
+  bar: '<path d="M4 7h16l-8 8.500L4 7ZM12 15.500V21m-4 .5h8M13.500 7 16 2.500h3"/>',
+  transat: '<path d="M2.500 17.500h11L21 9M5 17.500V21m8-3.500L15.500 21M2.500 9a6 6 0 0 1 11.500 0ZM8.200 9v8.500"/>',
+  carbet: '<path d="M1.500 11 12 3l10.500 8ZM5 11v10.500M19 11v10.500M8.500 21.500V17h7v4.500"/>',
+  casier: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M7 7h2m6 0h2M9.200 12v2.500m5.600-2.500v2.500"/>',
+  table: '<path d="M5 7h14M9 7 5.500 20M15 7l3.500 13M2 13.500h5.200m9.600 0H22M7.200 13.500h9.600"/>',
+  parking: '<rect x="3" y="3" width="18" height="18" rx="4.500"/><path d="M9.500 17V7H13a3 3 0 0 1 0 6H9.500"/>',
+};
+---
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={T[Astro.props.n]} />

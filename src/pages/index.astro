@@ -4,6 +4,10 @@ import Vid from '../components/Vid.astro';
 import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
 import Carte from '../components/Carte.astro';
+import Icone from '../components/Icone.astro';
+import Securite from '../components/Securite.astro';
+import ProgrammeGroupe from '../components/ProgrammeGroupe.astro';
+import { securite, services } from '../data/lac';
 import { groupes } from '../data/groupes';
 
 const title = "Activités nautiques et parc aquatique | Var, Côte d'Azur";
@@ -59,6 +63,8 @@ const schema = [
         validThrough: '2027-08-31',
       },
     ],
+    maximumAttendeeCapacity: 1500,
+    amenityFeature: [...securite, ...services].map((s) => ({ '@type': 'LocationFeatureSpecification', name: s.t, value: true })),
     areaServed: areaServed.map((a) => ({ '@type': 'City', name: a })),
   },
   {
@@ -75,68 +81,63 @@ schema.push({
   name: "Activités nautiques dans l'Est-Var",
   itemListElement: mer.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.carte, url: `${site.domain}/${m.slug}/` })),
 } as any);
-const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 ---
-<Mer title={title} description={description} path="/" schema={schema} image="/media/v/parc.webp">
-  <section class="ouverture">
-    <div class="mur" data-mur>
-      {mur.map((m, i) => (
-        <a class="volet" href={`/${m.slug}/`}>
-          <Vid n={m.clip} alt={m.alt} eager={i === 0} />
-          <span>{m.carte}</span>
-        </a>
-      ))}
-    </div>
-    <div class="titre">
-      <h1>
-        <span class="cle">Activités nautiques et parc aquatique dans le Var</span>{" "}
-        <span class="geant">De <b>2</b> à <b>99</b> ans.</span>{" "}
-        <span class="geant">De <b>1</b> à <b>1&nbsp;500</b> personnes.</span>
-      </h1>
-      <p class="act">
-        <a class="bt soleil" href="#activites">Choisir mon activité</a>
-        <a class="bt verre" href="/groupes/">On vient en groupe</a>
-      </p>
-      <p class="preuve"><button type="button" data-fige>Figer les vidéos</button></p>
+<Mer title={title} description={description} path="/" schema={schema} image="/media/lac/lac-1200.webp">
+  <section class="ouv">
+    <div class="ouv-g">
+      <div class="dit">
+        <h1>
+          <span class="cle">Activités nautiques et parc aquatique dans le Var</span>{" "}
+          <span>De <b>2</b> à <b>99</b> ans.</span>{" "}
+          <span>De <b>1</b> à <b>1&nbsp;500</b> personnes.</span>
+        </h1>
+        <div class="jeu">
+          <label for="nb"><span>Vous serez combien&nbsp;?</span><output for="nb" data-nbo>300</output></label>
+          <input id="nb" type="range" min="0" max="18" value="14" autocomplete="off" />
+          <div class="rac">
+            <button type="button" data-i="3">Famille</button><button type="button" data-i="11">Un bus</button><button type="button" data-i="12">Une colonie</button><button type="button" data-i="18">Tout le lac</button>
+          </div>
+        </div>
+        <div class="rep" aria-live="polite"><b data-rt>Tout le monde à l'eau, à tour de rôle.</b><p data-rp>Les activités tournent par petits groupes, pour éviter l'attente.</p></div>
+        <div class="act"><a class="bt soleil" data-ca href="#programme">Préparer mon devis</a><a class="bt ligne-b" data-cb href={`tel:${site.phoneIntl}`}>Appeler</a></div>
+        <p class="pk"><i aria-hidden="true">P</i><span><b>Grand parking gratuit</b> pour voitures et bus</span></p>
+      </div>
+      <div class="vue" data-lac>
+        <img src="/media/lac/lac-1200.webp" srcset="/media/lac/lac-800.webp 800w, /media/lac/lac-1200.webp 1200w, /media/lac/lac-2048.webp 2048w" sizes="(max-width: 860px) 100vw, 58vw" width="2048" height="1535" fetchpriority="high" alt="Parc aquatique géant du lac de l'Aréna vu du ciel : la maxi tour à toboggans à gauche, les parcours gonflables au centre, la plage devant" />
+        <canvas aria-hidden="true"></canvas>
+        <span class="pt" style="left:18.5%;top:25%">X-Treme Tower</span>
+        <span class="pt" style="left:49%;top:max(4.5%,20px)">Pédalos</span>
+        <span class="pt pt-s">Surveillance</span>
+        <p class="leg">Capacité d'accueil : 1&nbsp;500 personnes</p>
+      </div>
     </div>
   </section>
 
-  <section class="choix" aria-labelledby="choix-t">
-    <div class="large choix-g">
-      <div>
-        <h2 id="choix-t">Dites-nous qui vient</h2>
-        <form data-choix>
-          <label for="c-age">Le plus jeune a <output data-age>8 ans</output></label>
-          <input id="c-age" name="age" type="range" min="2" max="99" value="8" />
-          <label for="c-nb">Vous êtes <output data-nb>4</output></label>
-          <input id="c-nb" name="nb" type="range" min="0" max="16" value="3" />
-        </form>
-      </div>
-      <div class="reponse" aria-live="polite" data-rep>
-        <p class="rep-t">Tout le monde grimpe à la tour de 12 m.</p>
-        <p>Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l'âge minimum se confirme par téléphone.</p>
-        <p class="rep-l"><a href="/parc-aquatique-arena/">Parc aquatique géant</a><a href="/bouees-tractees/">Bouées tractées</a><a href="/kayak-paddle-pedalo/">Pédalo à toboggan</a></p>
-      </div>
-    </div>
-  </section>
+  <section class="faits" aria-label="En bref"><div class="large">
+    <div><b>D'avril à octobre</b><span>10h à 19h en juillet et août</span></div>
+    <div><b>Sauveteurs sur place</b><span>Postes en hauteur, gilets fournis</span></div>
+    <div><b>Repas sur place</b><span>Restaurant, snack, pique-nique</span></div>
+    <div><b>Grand parking gratuit</b><span>Voitures et jusqu'à 15 bus</span></div>
+  </div></section>
 
   <section id="activites" class="blanc">
     <div class="large">
       <div class="chapeau">
         <h2>Que faire sur l'eau dans l'Est-Var&nbsp;?</h2>
-        <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. La base principale est le lac de l'Aréna, à Roquebrune-sur-Argens. Un seul numéro pour tout réserver, et des bons sans date imposée à offrir.</p>
+        <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. La base principale est le lac de l'Aréna, à Roquebrune-sur-Argens. Un seul numéro pour tout réserver, et des bons sans date imposée à offrir. <button type="button" class="fige" data-fige>Figer les vidéos</button></p>
       </div>
-      <div class="tuiles">
+      <div class="tuiles mos">
         {[
-          { m: mer[0], p: 'Des parcours gonflables, une tour de 12 m et un espace pour les 2 à 8 ans.', c: 'jeux', a: 'Structures gonflables et toboggans du parc aquatique géant vus du ciel' },
-          { m: mer[1], p: 'Le bateau tire, la voile monte, vous regardez le golfe.' },
-          { m: mer[4], p: 'Douce avec les enfants, sportive entre amis.' },
-          { m: mer[2], p: 'Une planche ou deux skis, un pilote, et du baby-ski pour les petits.' },
-          { m: mer[3], p: 'Vous tenez la barre, aucun permis demandé.' },
-          { m: mer[5], p: 'Départ direct du sable, à votre rythme.', c: 'paddle', a: 'Paddle électrique sur une eau claire, en gilet de sauvetage', t: 'Paddle, kayak, trottinette' },
-          { m: mer[5], p: 'Deux poignées, une hélice, et vous volez sous la surface.', c: 'scooter', a: 'Plongeuse tractée par un scooter sous-marin dans une eau bleue', t: 'Scooter sous-marin' },
+          { m: mer[0], p: 'Toboggans géants, parcours gonflables, tour de 12 m et espace pour les 2 à 8 ans.', c: 'toboggan', a: 'Descente du toboggan géant du lac de l\'Aréna, puis survol du parc aquatique', o: '50% 25%' },
+          { m: mer[1], p: 'Le golfe vu d\'en haut.', o: '50% 58%' },
+          { m: mer[4], p: 'Douce ou sportive.' },
+          { m: mer[2], p: 'Avec un baby-ski pour les petits.' },
+          { m: mer[3], p: 'Face à l\'Estérel, sans permis.', c: 'agay', a: 'Bateau sans permis devant les roches rouges de l\'Estérel, à Agay', o: '50% 50%' },
+          { m: mer[5], p: 'Le toboggan embarqué, au lac ou en mer.', t: 'Pédalo à toboggan', o: '50% 50%' },
+          { m: mer[5], p: 'Départ direct du sable.', c: 'paddle', a: 'Paddle électrique sur une eau claire, en gilet de sauvetage', t: 'Paddle, kayak, trottinette' },
+          { m: mer[5], p: 'Vous volez sous la surface.', c: 'scooter', a: 'Plongeuse tractée par un scooter sous-marin dans une eau bleue', t: 'Scooter sous-marin' },
         ].map((x) => (
-          <a class="tuile" href={`/${x.m.slug}/`}>
+          <a class="tuile" href={`/${x.m.slug}/`} style={x.o && `--o:${x.o}`}>
             <Vid n={x.c ?? x.m.clip} alt={x.a ?? x.m.alt} />
             <span class="tuile-t"><h3>{x.t ?? x.m.carte}</h3><span>{x.p}</span></span>
           </a>
@@ -145,20 +146,15 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     </div>
   </section>
 
-  <section class="place">
+  <Securite />
+
+  <section class="blanc place">
     <div class="large place-g">
-      <Vid n="ilot" alt="L'îlot bar au toit de paille posé sur le lac de l'Aréna, devant les toboggans" />
       <div>
         <h2>Au lac, tout est sur place</h2>
-        <p>Vous arrivez le matin, vous repartez le soir. Entre les deux, plus besoin de la voiture.</p>
-        <ul>
-          <li><h3>Très grand parking gratuit</h3><p>Pour les voitures et jusqu'à 15 bus.</p></li>
-          <li><h3>Îlot bar</h3><p>Un verre au bord de l'eau, face aux toboggans.</p></li>
-          <li><h3>Restaurant et snack</h3><p>Ouverts 7 jours sur 7 en saison.</p></li>
-          <li><h3>Tables de pique-nique</h3><p>À disposition au bord du lac.</p></li>
-          <li><h3>Vestiaires et casiers</h3><p>Pour se changer et ranger ses affaires.</p></li>
-        </ul>
+        <ul class="sym">{services.map((s) => <li><Icone n={s.i} /><div><h3>{s.t}</h3><p>{s.p}</p></div></li>)}</ul>
       </div>
+      <Vid n="ilot" alt="L'îlot bar au toit de paille posé sur le lac de l'Aréna, devant les toboggans" />
     </div>
   </section>
 
@@ -171,30 +167,9 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     </div>
   </section>
 
-  <section class="groupes">
-    <div class="large groupes-g">
-      <div>
-        <h2>Vous venez à 10 ou à 1&nbsp;500&nbsp;?</h2>
-        <p>Camping, colonie, mairie, CSE, séminaire ou club : une seule personne à appeler, un programme à montrer, un devis sur mesure. Le lac de l'Aréna se privatise et reçoit jusqu'à 15 bus.</p>
-        <ul>
-          {groupes.map((g) => <li><a href={`/groupes/${g.slug}/`}>{g.menu}</a></li>)}
-        </ul>
-        <a class="bt soleil" href="/groupes/#programme">Créer mon programme de groupe</a>
-      </div>
-      <Vid n="parc" alt="Le parc aquatique du lac de l'Aréna et sa plage, réservables pour un groupe" />
-    </div>
-  </section>
-
-  <section class="blanc">
-    <div class="large">
-      <div class="chapeau"><h2>Un appel, et c'est réservé</h2></div>
-      <ol class="pas">
-        <li><h3>Vous choisissez</h3><p>Au lac ou en mer. L'assistant du site répond à vos questions, à toute heure.</p></li>
-        <li><h3>Vous réservez</h3><p>Au <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>{site.regiondo && <Fragment>, ou <a href={site.regiondo} target="_blank" rel="sponsored noopener">en ligne</a></Fragment>}. Un seul numéro pour les 10 bases du réseau.</p></li>
-        <li><h3>Vous profitez, ou vous offrez</h3><p>Vous venez sur la base de l'activité. Pour un cadeau, le bon n'a pas de date imposée.</p></li>
-      </ol>
-    </div>
-  </section>
+  <ProgrammeGroupe>
+    <nav class="pg-liens" aria-label="Pages groupes"><span>Votre groupe a sa page&nbsp;:</span>{groupes.map((g) => <a href={`/groupes/${g.slug}/`}>{g.menu}</a>)}</nav>
+  </ProgrammeGroupe>
 
   <Carte />
 
@@ -215,6 +190,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
       <div>
         <details open><summary><h3>Comment réserver une activité nautique&nbsp;?</h3></summary><p>Appelez le {site.phone}. Vous dites combien vous êtes, l'âge des enfants et le jour souhaité, et on vous propose l'activité, la base et le créneau.</p></details>
         <details><summary><h3>À partir de quel âge peut-on venir&nbsp;?</h3></summary><p>Dès 2 ans au parc aquatique du lac de l'Aréna, dans un espace réservé aux 2 à 8 ans. La tour de saut de 12 m est accessible dès 8 ans. Pour les autres activités, l'âge minimum se confirme au {site.phone}.</p></details>
+        <details><summary><h3>Le lac est-il surveillé&nbsp;?</h3></summary><p>Oui. Des maîtres-nageurs sauveteurs sont présents autour du lac et au cœur des activités, avec des postes de surveillance en hauteur. Les gilets sont fournis et les consignes de sécurité sont expliquées avant d'aller sur l'eau. Les enfants restent sous la responsabilité de leurs accompagnants.</p></details>
         <details><summary><h3>Peut-on venir en groupe&nbsp;?</h3></summary><p>Oui. Le lac de l'Aréna accueille jusqu'à 1&nbsp;500 personnes et peut être privatisé. Campings, colonies, mairies, CSE et clubs reçoivent un devis sur mesure.</p></details>
         <details><summary><h3>Peut-on offrir un bon à quelqu'un&nbsp;?</h3></summary><p>Oui. Le bon n'a pas de date imposée. La personne qui le reçoit se présente à la base concernée, le jour qui l'arrange.</p></details>
         <p><a href="/faq/">Voir toutes les questions</a></p>
@@ -224,51 +200,68 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 
   <section id="venir" class="venir">
     <div class="large venir-g">
-      <Vid n="jeux" alt="Structures gonflables et toboggans du lac de l'Aréna vus du ciel" />
+      <figure class="fp"><img src="/media/lac/parking.webp" width="576" height="576" loading="lazy" alt="Vue du ciel : le parking gratuit, la plage, puis le parc aquatique du lac de l'Aréna" /><figcaption><b>Grand parking gratuit</b> derrière la plage</figcaption></figure>
       <div>
         <h2>On vous attend au lac</h2>
         <p>{site.place}<br />{site.street}, {site.postal} {site.town}</p>
         <p>{site.hoursHuman}</p>
         <p class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt ligne-b" href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a>{site.regiondo && <a class="bt ligne-b" href={site.regiondo} target="_blank" rel="sponsored noopener">Réserver en ligne</a>}</p>
+        <p class="note">Image d'accueil : vraie photo du parc, personnages ajoutés.</p>
       </div>
     </div>
   </section>
+  <nav class="bas" aria-label="Contact rapide"><a class="bt ligne-b" href={`tel:${site.phoneIntl}`}>Appeler</a><a class="bt soleil" href="#programme">Devis groupe</a></nav>
 
   <script>
-    // Ouverture sur petit écran : les vidéos défilent seules jusqu'au premier geste.
-    const mur = document.querySelector<HTMLElement>('[data-mur]')!;
-    let main = false;
-    ['pointerdown', 'wheel', 'focusin'].forEach((e) => mur.addEventListener(e, () => (main = true), { passive: true }));
-    setInterval(() => {
-      if (main || scrollY > innerHeight * .6 || document.hidden || document.documentElement.hasAttribute('data-calme') || mur.scrollWidth <= mur.clientWidth + 4) return;
-      const pas = (mur.children[1] as HTMLElement).offsetLeft - (mur.children[0] as HTMLElement).offsetLeft;
-      const fin = mur.scrollLeft + mur.clientWidth >= mur.scrollWidth - 4;
-      mur.scrollTo({ left: fin ? 0 : mur.scrollLeft + pas, behavior: 'smooth' });
-    }, 5000);
+    const NB = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100, 200, 300, 500, 700, 1000, 1500];
+    const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const fr = (n: number) => n.toLocaleString('fr-FR');
+    const vue = q('[data-lac]'), cv = vue.querySelector('canvas')!, cx = cv.getContext('2d')!, r = q<HTMLInputElement>('#nb'), rac = [...document.querySelectorAll<HTMLButtonElement>('.rac button')];
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tel = q<HTMLAnchorElement>('.barre .tel').href;
+    let pts: number[][] = [], ordre: number[] = [], but = 300, vu = 0, raf = 0;
+    const AT = new Image();
 
-    // Qui vient ? (âge du plus jeune + nombre)
-    const NB = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100, 200, 500, 1000, 1500];
-    const f = document.querySelector<HTMLFormElement>('[data-choix]')!;
-    const q = (s: string) => document.querySelector<HTMLElement>(s)!;
-    const L: Record<string, [string, string]> = {
-      parc: ['Parc aquatique géant', '/parc-aquatique-arena/'], bouee: ['Bouées tractées', '/bouees-tractees/'], pedalo: ['Pédalo à toboggan', '/kayak-paddle-pedalo/'],
-      ski: ['Ski nautique, baby-ski', '/ski-nautique-wakeboard/'], para: ['Parachute ascensionnel', '/parachute-ascensionnel/'], bateau: ['Bateau et balade', '/bateau-sans-permis/'], grp: ['Mon programme de groupe', '/groupes/#programme'],
+    // Personnages : cellule 104 x 128, pieds en (44,94), 16 par ligne. Du fond vers la plage.
+    const trace = () => {
+      cx.clearRect(0, 0, 2048, 1535);
+      const n = Math.round(vu);
+      for (const i of ordre) {
+        if (i >= n) continue;
+        const [x, y, s] = pts[i], e = Math.max(.33, .3 + (y - 150) * .00054);
+        cx.drawImage(AT, (s % 16) * 104, Math.floor(s / 16) * 128, 104, 128, x - 44 * e, y - 94 * e, 104 * e, 128 * e);
+      }
+    };
+    const cadre = () => {
+      const w = vue.clientWidth, d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = w * d; cv.height = (w * d * 1535) / 2048;
+      const k = (w * d) / 2048; cx.setTransform(k, 0, 0, k, 0, 0); trace();
+    };
+    const va = () => {
+      cancelAnimationFrame(raf);
+      if (calme) { vu = but; trace(); return; }
+      const p = () => { const e = but - vu; if (Math.abs(e) < .6) { vu = but; trace(); return; } vu += e * .14; trace(); raf = requestAnimationFrame(p); };
+      p();
     };
     const maj = () => {
-      const age = +(f.elements.namedItem('age') as HTMLInputElement).value;
-      const nb = NB[+(f.elements.namedItem('nb') as HTMLInputElement).value];
-      q('[data-age]').textContent = age + ' ans';
-      q('[data-nb]').textContent = nb === 1 ? 'seul' : nb.toLocaleString('fr-FR');
-      let t: string, p: string, l: string[];
-      if (age < 8) { t = 'Direction l\'espace des 2 à 8 ans.'; p = 'Il est réservé aux petits, au parc aquatique. En mer, la bouée a une version douce et le pédalo a son toboggan.'; l = ['parc', 'pedalo', 'bouee']; }
-      else if (age < 18) { t = 'Tout le monde grimpe à la tour de 12 m.'; p = 'Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l\'âge minimum se confirme par téléphone.'; l = ['parc', 'bouee', 'pedalo']; }
-      else if (age < 60) { t = 'À vous le ciel et le large.'; p = 'Parachute au-dessus du golfe, wakeboard dans le sillage, ou la barre d\'un bateau sans permis.'; l = ['para', 'ski', 'bateau']; }
-      else { t = 'La mer, à votre allure.'; p = 'La balade se fait avec un skipper à la barre, le pédalo part du sable, et le parachute ne demande rien à piloter.'; l = ['bateau', 'pedalo', 'para']; }
-      if (nb >= 10) { p += ' À ' + nb.toLocaleString('fr-FR') + ', on vous prépare un programme et un devis.'; l = ['grp', ...l.slice(0, 2)]; }
-      q('.rep-t').textContent = t;
-      q('.rep-t + p').textContent = p;
-      q('.rep-l').innerHTML = l.map((k) => `<a href="${L[k][1]}">${L[k][0]}</a>`).join('');
+      const i = +r.value, n = NB[i], g = n >= 10;
+      but = n; r.style.setProperty('--v', (i / 18) * 100 + '%'); r.setAttribute('aria-valuetext', fr(n) + ' personnes');
+      q('[data-nbo]').textContent = fr(n);
+      rac.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i! === i)));
+      q('[data-rt]').textContent = n === 1 ? 'Le lac rien que pour vous, ou presque.' : n < 10 ? 'Une journée entre vous.' : n < 60 ? 'Un groupe, un programme.' : n < 1000 ? "Tout le monde à l'eau, à tour de rôle." : 'Le lac se privatise.';
+      q('[data-rp]').textContent = n < 10 ? 'Parc aquatique, pédalo ou bouée tractée : on vous aide à choisir au téléphone.' : n < 60 ? 'On prépare votre journée et votre devis, avec un seul interlocuteur.' : n < 1000 ? "Les activités tournent par petits groupes, pour éviter l'attente." : "Il accueille jusqu'à 1 500 personnes, avec un grand parking gratuit pour les voitures et les bus.";
+      const a = q<HTMLAnchorElement>('[data-ca]'), b = q<HTMLAnchorElement>('[data-cb]');
+      a.textContent = g ? 'Préparer mon devis' : 'Appeler pour réserver'; a.href = g ? '#programme' : tel;
+      b.textContent = g ? 'Appeler' : 'Voir les activités'; b.href = g ? tel : '#activites';
+      if (g) document.dispatchEvent(new CustomEvent('nombre', { detail: n }));
+      va();
     };
-    f.addEventListener('input', maj); f.addEventListener('submit', (e) => e.preventDefault()); maj();
+    r.addEventListener('input', maj);
+    rac.forEach((b) => b.addEventListener('click', () => { r.value = b.dataset.i!; maj(); }));
+    maj();
+    // La photo d'abord, la foule ensuite.
+    const foule = () => Promise.all([fetch('/media/lac/places.json').then((x) => x.json()), new Promise((ok, ko) => { AT.onload = ok; AT.onerror = ko; AT.src = '/media/lac/perso.webp'; })])
+      .then(([p]) => { pts = p; ordre = pts.map((_, i) => i).sort((a, b) => pts[a][1] - pts[b][1]); vu = 0; new ResizeObserver(cadre).observe(vue); va(); }).catch(() => {});
+    if (document.readyState === 'complete') foule(); else addEventListener('load', foule);
   </script>
 </Mer>

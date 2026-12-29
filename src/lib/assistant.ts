@@ -55,6 +55,8 @@ const SUJ: Record<string, RegExp> = {
   bon: / (bons?)(?= )/,
   pass: / (pass|demi journee)(?= )/,
   niveau: / (debutants?|niveau|apprendre)(?= )/,
+  surv: / (surveill\w*|sauvet\w*|maitres? nageurs?|bnssa|securite|consignes)(?= )/,
+  carbet: / (carbets?|paillotes?|transats?)(?= )/,
   chien: / (chiens?|animaux|animal)(?= )/,
   difference: / (differences?)(?= )/,
   famille: / (famille)(?= )/,
@@ -78,9 +80,11 @@ export function creer(b: Base) {
 
   return (question: string): Reponse => {
     const n = norm(question); let s = sujets(n);
+    if (s.includes('carbet')) s = [s.includes('prix') ? 'prix' : 'carbet'];
     if (s.some((x) => ['casier', 'ombre', 'parking'].includes(x))) s = s.filter((x) => x !== 'prix');
     if (s.includes('famille') && !s.includes('prix')) s = [...s.filter((x) => x !== 'famille'), 'petit', 'age'];
-    const a = activites(n); const r = racines(n);
+    if (s.includes('surv')) s = ['surv'];
+    const a = activites(n); if (s[0] === 'surv' && !a.length) a.push('parc'); const r = racines(n);
     const lienA = (k?: string): [string, string][] => (k && ACT[k][1] >= 0 ? [[b.act[ACT[k][1]].n, b.act[ACT[k][1]].u]] : []);
     const ignore = (q?: string): Reponse => ({ sur: false, t: [q ? `«\u00a0${q}\u00a0?\u00a0» La réponse se confirme par téléphone.` : "Je n'ai pas de réponse sûre à cette question.", `Appelez le ${b.tel}, on vous répond directement.`], l: [appel, ...lienA(a[0])] });
     if (!n.trim()) return { sur: true, t: ['Posez-moi votre question en quelques mots.'], l: [] };

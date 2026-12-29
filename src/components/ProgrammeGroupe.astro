@@ -1,82 +1,85 @@
 ---
-// Programme groupe : 4 réponses -> un bon-programme à imprimer, copier ou envoyer. Aucun serveur, aucune donnée stockée.
+// Devis groupe en 3 étapes -> un programme à envoyer par SMS (ou email), copier ou imprimer. Aucun serveur, aucune donnée stockée.
 import { site } from '../data/site';
 interface Props { cle?: string; }
 const { cle = 'camping' } = Astro.props;
 const publics = [
-  ['camping', 'Camping, village vacances'],
-  ['mairie', 'Mairie, centre de loisirs'],
-  ['colonie', 'Colonie, séjour jeunes'],
-  ['cse', 'CSE, entreprise'],
-  ['seminaire', 'Séminaire, team building'],
-  ['club', 'Club, association'],
+  ['camping', 'Camping', 'Village vacances, résidence'],
+  ['colonie', 'Colonie', 'Séjour de jeunes'],
+  ['mairie', 'Mairie', 'Centre de loisirs, école'],
+  ['cse', 'CSE', 'Salariés et familles'],
+  ['seminaire', 'Séminaire', 'Team building'],
+  ['club', 'Club', 'Association'],
 ];
+const ages = [['petits', 'Moins de 8 ans'], ['jeunes', '8 à 17 ans'], ['adultes', 'Adultes'], ['mixte', 'Tous les âges']];
+const envies = [['sensations', 'Sensations'], ['detente', 'Détente'], ['defis', 'Défis par équipes']];
 ---
 <section class="pg" id="programme">
   <div class="large">
     <div class="chapeau">
-      <h2>Votre programme de groupe en 60 secondes</h2>
-      <p>Le programme se remplit pendant que vous répondez. Vous l'imprimez en PDF ou vous l'envoyez pour recevoir un devis.</p>
+      <h2>Votre devis de groupe, en 3 étapes</h2>
+      <p>Votre journée se dessine pendant que vous répondez. Vous pouvez la montrer à votre équipe avant de décider.</p>
     </div>
     <div class="pg-g">
-      <form class="pg-form" data-pg-form>
-        <label class="pg-l" for="pg-public">Vous êtes</label>
-        <select id="pg-public" name="public">
-          {publics.map(([v, t]) => <option value={v} selected={v === cle}>{t}</option>)}
-        </select>
-
-        <label class="pg-l" for="pg-nb">Combien de personnes ? <output data-pg-nb>50</output></label>
-        <input id="pg-nb" name="nb" type="range" min="0" max="12" value="4" />
-
+      <form class="pg-form" data-pg-form novalidate autocomplete="on">
+        <div class="pg-eta" role="img" aria-label="Étape 1 sur 3"><i class="ok"></i><i></i><i></i></div>
         <fieldset>
-          <legend class="pg-l">Quels âges ?</legend>
-          <div class="pg-opts">
-            <label><input type="radio" name="age" value="petits" /><span>Moins de 8 ans</span></label>
-            <label><input type="radio" name="age" value="jeunes" /><span>8 à 17 ans</span></label>
-            <label><input type="radio" name="age" value="adultes" /><span>Adultes</span></label>
-            <label><input type="radio" name="age" value="mixte" checked /><span>Tous les âges</span></label>
-          </div>
+          <legend tabindex="-1">Vous êtes&nbsp;?</legend>
+          <div class="pg-car">{publics.map(([v, t, s]) => <label><input type="radio" name="public" value={v} checked={v === cle} /><span><b>{t}</b><small>{s}</small></span></label>)}</div>
         </fieldset>
-
-        <fieldset>
-          <legend class="pg-l">Quelle ambiance ?</legend>
-          <div class="pg-opts">
-            <label><input type="radio" name="envie" value="sensations" checked /><span>Sensations</span></label>
-            <label><input type="radio" name="envie" value="detente" /><span>Détente</span></label>
-            <label><input type="radio" name="envie" value="defis" /><span>Défis par équipes</span></label>
+        <fieldset hidden>
+          <legend tabindex="-1">Votre groupe</legend>
+          <div class="pg-2">
+            <div><label class="pg-l" for="pg-nb">Nombre de personnes</label><input class="pg-in" id="pg-nb" name="nb" type="number" inputmode="numeric" min="10" max="1500" value="50" autocomplete="off" /></div>
+            <div><label class="pg-l" for="pg-date">Date <small>(facultatif)</small></label><input class="pg-in" id="pg-date" name="date" type="date" autocomplete="off" /></div>
           </div>
+          <span class="pg-l" id="pg-ages">Quels âges&nbsp;?</span>
+          <div class="pg-pil" role="group" aria-labelledby="pg-ages">{ages.map(([v, t]) => <label><input type="radio" name="age" value={v} checked={v === 'mixte'} /><span>{t}</span></label>)}</div>
+          <span class="pg-l" id="pg-envies">Quelle ambiance&nbsp;?</span>
+          <div class="pg-pil" role="group" aria-labelledby="pg-envies">{envies.map(([v, t]) => <label><input type="radio" name="envie" value={v} checked={v === 'sensations'} /><span>{t}</span></label>)}</div>
         </fieldset>
-
-        <label class="pg-l" for="pg-date">Quelle date ? <small>(facultatif)</small></label>
-        <input id="pg-date" name="date" type="date" />
+        <fieldset hidden>
+          <legend tabindex="-1">Où envoyer le devis&nbsp;?</legend>
+          <div class="pg-2">
+            <div><label class="pg-l" for="pg-org">Organisme</label><input class="pg-in" id="pg-org" name="org" autocomplete="organization" /></div>
+            <div><label class="pg-l" for="pg-nom">Votre nom</label><input class="pg-in" id="pg-nom" name="nom" autocomplete="name" /></div>
+            <div><label class="pg-l" for="pg-mel">Email</label><input class="pg-in" id="pg-mel" name="mel" type="email" autocomplete="email" /></div>
+            <div><label class="pg-l" for="pg-tel">Téléphone <small>(facultatif)</small></label><input class="pg-in" id="pg-tel" name="tel" type="tel" autocomplete="tel" /></div>
+          </div>
+          <p class="pg-note">Ce site n'enregistre rien. Vous envoyez vous-même la demande à l'étape suivante.</p>
+        </fieldset>
+        <fieldset hidden>
+          <legend tabindex="-1">Votre demande est prête, il reste à l'envoyer</legend>
+          <div class="pg-env">
+            {site.email && <a class="bt nuit" data-pg-mail data-mail={site.email} href={`mailto:${site.email}`}>Envoyer par email</a>}
+            <a class={`bt ${site.email ? 'ligne-b' : 'nuit'}`} data-pg-sms href={`sms:${site.phoneIntl}`}>Envoyer par SMS</a>
+            <button type="button" class="bt ligne-b" data-pg-copy>Copier la demande</button>
+            <button type="button" class="bt ligne-b" data-pg-print>Imprimer / PDF</button>
+          </div>
+          <p class="pg-note">Le SMS s'ouvre déjà rempli sur votre téléphone. Depuis un ordinateur, copiez la demande, ou appelez le <a href={`tel:${site.phoneIntl}`}>{site.phone}</a> avec ce programme sous les yeux.</p>
+        </fieldset>
+        <p class="pg-err" role="alert"></p>
+        <div class="pg-nav"><button type="button" class="bt ligne-b" data-pg-pre hidden>Retour</button><button type="submit" class="bt nuit" data-pg-sui>Continuer</button></div>
       </form>
 
       <div class="pg-bon" data-pg-bon aria-live="polite">
-        <div class="pg-tete">
-          <span>Pass <b>Nautique</b> Var</span>
-          <span>Programme groupe</span>
+        <div class="pg-tete"><img src="/media/g-arena-1.webp" loading="lazy" width="1080" height="720" alt="Le parc aquatique du lac de l'Aréna un jour d'été" /><h3 data-pg-titre></h3></div>
+        <div class="pg-corps">
+          <dl>
+            <div><dt>Groupe</dt><dd data-pg-n></dd></div><div><dt>Date</dt><dd data-pg-d></dd></div>
+            <div><dt>Lieu</dt><dd data-pg-lieu></dd></div><div><dt>Arrivée</dt><dd data-pg-bus></dd></div>
+          </dl>
+          <ol class="pg-prog" data-pg-prog></ol>
+          <div class="pg-prep"><p>À préparer</p><ul data-pg-prep></ul></div>
+          <p class="pg-pied">Proposition indicative, à confirmer par devis selon la date et les places. <span style="white-space:nowrap">{site.phone}</span></p>
         </div>
-        <p class="pg-titre" data-pg-titre></p>
-        <p class="pg-meta" data-pg-meta></p>
-        <ol class="pg-prog" data-pg-prog></ol>
-        <div class="pg-prep">
-          <p>À préparer</p>
-          <ul data-pg-prep></ul>
-        </div>
-        <p class="pg-pied">Proposition indicative, à confirmer par devis selon la date et les places. <span style="white-space:nowrap">{site.phone}</span></p>
       </div>
     </div>
-    <div class="pg-cta">
-      <a class="bt nuit" data-pg-sms href={`sms:${site.phoneIntl}`}>Demander le devis par SMS</a>
-      {site.email && <a class="bt ligne-b" data-pg-mail data-mail={site.email} href={`mailto:${site.email}`}>Demander par email</a>}
-      <button type="button" class="bt ligne-b" data-pg-print>Imprimer / PDF</button>
-      <button type="button" class="bt ligne-b" data-pg-copy>Copier le programme</button>
-    </div>
+    <slot />
   </div>
 </section>
 
 <script>
-  const NB = [10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1000, 1500];
   const PUBLIC: Record<string, { t: string; prep: string[] }> = {
     camping: { t: 'Sortie vacanciers', prep: ['Le nombre de places à prévoir', "Le nombre d'animateurs présents", 'Le jour qui revient chaque semaine'] },
     mairie: { t: 'Sortie jeunesse', prep: ["L'effectif, les âges et le nombre d'animateurs", "Les attestations d'aisance aquatique pour le kayak et le paddle", 'Le nom du service pour le devis'] },
@@ -114,41 +117,59 @@ const publics = [
   }
 
   const form = document.querySelector<HTMLFormElement>('[data-pg-form]');
-  const bon = document.querySelector<HTMLElement>('[data-pg-bon]');
-  if (form && bon) {
+  if (form) {
     const q = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
-    let texte = '';
-    const liste = (el: HTMLElement, items: string[]) => el.replaceChildren(...items.map((i) => Object.assign(document.createElement('li'), { textContent: i })));
-    function maj() {
-      const d = new FormData(form!);
-      const nb = NB[Number(d.get('nb'))];
-      const pub = PUBLIC[String(d.get('public'))];
-      const p = programme(String(d.get('age')), String(d.get('envie')), nb);
-      const j = String(d.get('date') || '');
+    const fs = [...form.querySelectorAll('fieldset')], err = q('.pg-err'), pre = q<HTMLButtonElement>('[data-pg-pre]'), sui = q<HTMLButtonElement>('[data-pg-sui]');
+    const champ = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    let texte = '', et = 0;
+    const el = (t: string, x: string) => Object.assign(document.createElement(t), { textContent: x });
+    const maj = () => {
+      const v = (n: string) => String(new FormData(form).get(n) ?? '').trim();
+      const nb = Number(v('nb')) || 0, pub = PUBLIC[v('public')], p = programme(v('age'), v('envie'), nb), lac = p.lieu.startsWith('Lac'), j = v('date');
       const quand = j ? new Date(j + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date à fixer';
-      q('[data-pg-nb]').textContent = String(nb);
+      const qui = nb ? nb.toLocaleString('fr-FR') + ' personnes' : 'Nombre à préciser';
       q('[data-pg-titre]').textContent = pub.t;
-      q('[data-pg-meta]').textContent = `${nb} personnes${nb > 60 ? ', par petits groupes en roulement' : ''} · ${quand} · ${p.lieu}`;
-      q('[data-pg-prog]').replaceChildren(...p.etapes.map(([m, t]) => {
-        const li = document.createElement('li');
-        li.append(Object.assign(document.createElement('b'), { textContent: m }), Object.assign(document.createElement('span'), { textContent: t }));
-        return li;
-      }));
-      liste(q('[data-pg-prep]'), pub.prep);
-      texte = [`Bonjour, je souhaite un devis groupe.`, `${pub.t} : ${nb} personnes, ${quand}.`, p.lieu, ...p.etapes.map(([m, t]) => `${m} : ${t}`)].join('\n');
-      const corps = encodeURIComponent(texte);
-      (q('[data-pg-sms]') as HTMLAnchorElement).href = (q('[data-pg-sms]') as HTMLAnchorElement).href.split('?')[0] + '?body=' + corps;
-      const m = document.querySelector<HTMLAnchorElement>('[data-pg-mail]');
-      if (m) m.href = `mailto:${m.dataset.mail}?subject=${encodeURIComponent('Devis groupe : ' + pub.t)}&body=${corps}`;
-    }
-    form.addEventListener('input', maj);
-    form.addEventListener('submit', (e) => e.preventDefault());
+      q('[data-pg-n]').textContent = qui;
+      q('[data-pg-d]').textContent = quand;
+      q('[data-pg-lieu]').textContent = p.lieu;
+      q('[data-pg-bus]').textContent = !lac || nb < 20 ? 'Parking gratuit' : nb > 750 ? "Jusqu'à 15 bus, parking gratuit" : `Environ ${Math.ceil(nb / 50)} bus, parking gratuit`;
+      q('[data-pg-prog]').replaceChildren(...p.etapes.map(([m, t]) => { const li = document.createElement('li'); li.append(el('b', m), el('span', t)); return li; }));
+      q('[data-pg-prep]').replaceChildren(...pub.prep.map((x) => el('li', x)));
+      texte = ['Bonjour, je souhaite un devis groupe.', `${pub.t} : ${qui}, ${quand}.`, p.lieu, ...p.etapes.map(([m, t]) => `${m} : ${t}`), [v('org'), v('nom')].filter(Boolean).join(', '), [v('mel'), v('tel')].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+      const corps = encodeURIComponent(texte), sms = q<HTMLAnchorElement>('[data-pg-sms]'), m = q<HTMLAnchorElement>('[data-pg-mail]');
+      sms.href = sms.href.split('?')[0] + '?body=' + corps;
+      if (m) m.href = `mailto:${m.dataset.mail}?subject=${encodeURIComponent('Devis groupe : ' + pub.t + ', ' + qui)}&body=${corps}`;
+    };
+    const pas = (k: number, vise = true) => {
+      et = k; fs.forEach((f, i) => (f.hidden = i !== k));
+      const b = q('.pg-eta'); b.querySelectorAll('i').forEach((e, i) => e.classList.toggle('ok', i <= k)); b.setAttribute('aria-label', k < 3 ? `Étape ${k + 1} sur 3` : 'Terminé');
+      pre.hidden = k === 0; sui.hidden = k === 3; sui.textContent = k === 2 ? 'Préparer ma demande' : 'Continuer'; err.textContent = '';
+      if (vise) { fs[k].querySelector('legend')!.focus({ preventScroll: true }); if (form.getBoundingClientRect().top < 0) form.scrollIntoView(); }
+    };
+    form.addEventListener('input', (e) => { maj(); err.textContent = ''; (e.target as Element).removeAttribute('aria-invalid'); });
+    pre.addEventListener('click', () => pas(et - 1));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ko: [string, string][] = [], n = Number(champ('nb').value);
+      if (et === 1 && !(n >= 10 && n <= 1500 && Number.isInteger(n))) ko.push(['nb', 'Indiquez un nombre entre 10 et 1 500.']);
+      if (et === 2) {
+        if (!champ('org').value.trim()) ko.push(['org', "Il manque le nom de l'organisme."]);
+        if (!champ('nom').value.trim()) ko.push(['nom', 'Il manque votre nom.']);
+        if (!/^\S+@\S+\.\S+$/.test(champ('mel').value.trim())) ko.push(['mel', "L'email semble incomplet."]);
+      }
+      form.querySelectorAll<HTMLInputElement>('.pg-in').forEach((i) => i.setAttribute('aria-invalid', String(ko.some((k) => k[0] === i.name))));
+      if (ko.length) { err.textContent = ko[0][1]; champ(ko[0][0]).focus(); return; }
+      pas(et + 1);
+    });
     q('[data-pg-print]').addEventListener('click', () => window.print());
     q('[data-pg-copy]').addEventListener('click', async (e) => {
       const b = e.currentTarget as HTMLButtonElement;
-      try { await navigator.clipboard.writeText(texte); b.textContent = 'Programme copié'; } catch { b.textContent = 'Copie impossible, imprimez-le'; }
-      setTimeout(() => (b.textContent = 'Copier le programme'), 2500);
+      try { await navigator.clipboard.writeText(texte); b.textContent = 'Demande copiée'; } catch { b.textContent = 'Copie impossible, imprimez-la'; }
+      setTimeout(() => (b.textContent = 'Copier la demande'), 2500);
     });
-    maj();
+    // Le curseur de l'accueil remplit le nombre tant que la personne n'est pas à l'étape 2.
+    document.addEventListener('nombre', (e) => { if (et === 0) { champ('nb').value = String((e as CustomEvent).detail); maj(); } });
+    const n0 = document.querySelector('[data-nbo]'); if (n0) champ('nb').value = '300';
+    pas(0, false); maj();
   }
 </script>

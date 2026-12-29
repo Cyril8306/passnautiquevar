@@ -2,6 +2,7 @@
 import Mer from '../../layouts/Mer.astro';
 import Entete from '../../components/Entete.astro';
 import Questions from '../../components/Questions.astro';
+import Securite from '../../components/Securite.astro';
 import ProgrammeGroupe from '../../components/ProgrammeGroupe.astro';
 import { site } from '../../data/site';
 import { groupes } from '../../data/groupes';
@@ -56,6 +57,7 @@ const schema = [
     </div>
   </section>
   <ProgrammeGroupe cle={g.cle} />
+  <Securite />
   <section class="groupes">
     <div class="large preuves-g">
       <h2>{g.prouver.titre}</h2>

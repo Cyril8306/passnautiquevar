@@ -132,6 +132,13 @@
           "dev": "Les tout-petits (2-5 ans) profitent d'un espace et d'un tarif adaptés, pendant que les enfants dès 6 ans et les adultes accèdent à l'ensemble des structures gonflables et toboggans du parc. La tour de saut de 12 m est une option réservée aux 8 ans et plus. Pour les autres détails d'accès, appelez le 07 69 95 38 31."
         },
         {
+          "question": "Le lac de l'Aréna est-il surveillé ?",
+          "isAI": false,
+          "status": "answered",
+          "lead": "Oui. Des maîtres-nageurs sauveteurs sont présents autour du lac et au cœur des activités, avec des postes de surveillance en hauteur.",
+          "dev": "Les gilets sont fournis et les consignes de sécurité sont expliquées avant d'aller sur l'eau. Les enfants restent sous la responsabilité de leurs accompagnants."
+        },
+        {
           "question": "Faut-il savoir nager pour le parc aquatique ?",
           "isAI": true,
           "status": "a_valider",
@@ -175,6 +182,13 @@
           "status": "answered",
           "lead": "Oui. Le parc aquatique de l'Aréna propose plusieurs points de restauration sur place, ouverts 7j/7 : un restaurant, un snack et un bar. Vous déjeunez ou grignotez sans quitter le parc, entre deux passages sur les structures.",
           "dev": "Pratique pour une journée entière : vous n'êtes pas obligé de prévoir votre repas. Si vous préférez apporter le vôtre, des tables de pique-nique sont à disposition. Pour les horaires précis de la restauration, appelez le 07 69 95 38 31."
+        },
+        {
+          "question": "Peut-on louer un transat ou privatiser un carbet ?",
+          "isAI": false,
+          "status": "answered",
+          "lead": "Oui. Des transats se louent au bord du lac, et des carbets, des paillotes à l'ombre, se privatisent pour une famille ou un groupe.",
+          "dev": "Appelez le 07 69 95 38 31 avant de venir pour connaître les places du jour."
         },
         {
           "question": "Combien de temps faut-il prévoir pour une journée au parc ?",
