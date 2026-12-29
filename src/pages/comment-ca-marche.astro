@@ -3,9 +3,9 @@ import Mer from '../layouts/Mer.astro';
 import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = "Comment ça marche : le bon Pass Nautique Var";
+const title = "Comment réserver une activité nautique | Pass Nautique Var";
 const description =
-  "Vous choisissez au comptoir de La Gaillarde, aux Issambres, vous payez une fois, vous repartez avec un bon valable sur les 10 bases nautiques du réseau.";
+  "Un seul numéro, le 07 69 95 38 31, pour réserver sur les 10 bases nautiques du réseau, dont le lac de l'Aréna. Bon à offrir sans date imposée.";
 
 const schema = [
   {
@@ -19,38 +19,39 @@ const schema = [
 ];
 
 const content = `
-<h2>Le bon, c'est quoi exactement</h2>
-<p>Le bon, c'est votre droit d'accès à l'activité, déjà payé. Vous le présentez le jour J sur la bonne base, et c'est réglé.</p>
+<h2>Un seul numéro pour les 10 bases</h2>
+<p>Vous n'avez pas à chercher quelle base propose quoi. Au <strong>07 69 95 38 31</strong>, on vous oriente vers l'activité, la base et le créneau qui conviennent à votre groupe, à l'âge des enfants et à la météo.</p>
+
+<h2>Une question avant d'appeler ?</h2>
+<p>L'assistant du site, en bas de l'écran, répond aux questions les plus courantes à toute heure : horaires, âges, parking, activités. S'il n'est pas sûr d'une réponse, il vous le dit et vous donne le téléphone.</p>
+
+<h2>Le bon à offrir</h2>
 <ul>
-<li>Il n'est pas daté à l'heure près : vous choisissez votre moment.</li>
-<li>Il est <strong>offrable</strong>. Cadeau, anniversaire, fin de séjour : vous payez, vous donnez le bon à qui vous voulez.</li>
-<li>Il vaut sur la base qui opère l'activité, partout dans le réseau de l'Est-Var.</li>
+<li>Il est <strong>offrable</strong> : cadeau, anniversaire, fin de séjour.</li>
+<li>Il n'a pas de date imposée : la personne choisit son moment.</li>
+<li>Il s'utilise sur la base qui opère l'activité.</li>
 </ul>
 
-<h2>Pourquoi le comptoir plutôt qu'en ligne</h2>
-<p>Parce que c'est plus simple. Pas de compte à créer, pas de recherche base par base. Ici, un seul passage, un seul interlocuteur, un seul paiement, et un vrai conseil pour choisir.</p>
-
-<h2>Ce que vous pouvez régler en un seul passage</h2>
-<p>Tout, en une fois. Plusieurs activités et plusieurs personnes sur le même passage au comptoir. Vous organisez la semaine de toute la famille ou du groupe d'un coup.</p>
+<h2>Ce que vous pouvez réserver</h2>
+<p>Plusieurs activités et plusieurs personnes, en un seul appel.</p>
 <ul>
 <li><strong>Parc aquatique géant</strong> sur le lac de l'Aréna (Roquebrune-sur-Argens) : toboggans, structures gonflables, tyrolienne, accrobranche, espace enfants 2-8 ans. Pass demi-journée ou journée.</li>
 <li><strong>Glisse tractée</strong> : parachute ascensionnel, ski nautique, wakeboard, baby-ski, bouées tractées.</li>
 <li><strong>Bateaux</strong> : bateau sans permis (vous pilotez vous-même, aucun permis requis pour cette catégorie) ou balade avec capitaine (vous êtes passager).</li>
-<li><strong>Au départ de la plage de La Gaillarde</strong> : kayak, paddle, pédalo, scooter sous-marin.</li>
+<li><strong>Au lac et aux Issambres</strong> : kayak, paddle, pédalo. En mer s'ajoutent les trottinettes des mers et le scooter sous-marin.</li>
 </ul>
-<p>Vous mélangez ce que vous voulez, pour qui vous voulez, sur un seul bon récapitulatif.</p>
 `;
 ---
 <Mer title={title} description={description} path="/comment-ca-marche/" schema={schema} image="/media/v/pedalo.webp">
-  <Entete clip="pedalo" alt="Pédalo à toboggan vu du ciel sur une eau turquoise" h1="Comment réserver une activité nautique au comptoir"
-    bref="Vous passez au comptoir de La Gaillarde, aux Issambres. Vous choisissez, vous payez sur place, et vous repartez avec un bon et une facture. Le bon est valable sur la base qui opère l'activité, parmi les 10 bases du réseau, d'Agay à Pampelonne." />
+  <Entete clip="pedalo" alt="Pédalo à toboggan vu du ciel sur une eau turquoise" h1="Comment réserver une activité nautique"
+    bref="Vous appelez le 07 69 95 38 31, vous dites qui vient et quel jour, et on vous propose l'activité, la base et le créneau. Le même numéro répond pour les 10 bases du réseau, d'Agay à Pampelonne, dont la principale, le lac de l'Aréna." />
   <section class="blanc">
     <div class="large">
       <div class="chapeau"><h2>Les 3 étapes</h2></div>
       <ol class="pas">
-        <li><h3>Vous passez au comptoir</h3><p>Un seul comptoir : la base nautique de La Gaillarde, sur la plage, aux Issambres. Rien à réserver avant, aucun compte à créer.</p></li>
-        <li><h3>Vous payez une fois</h3><p>Un seul règlement couvre tout le catalogue des 10 bases, pour une ou plusieurs personnes.</p></li>
-        <li><h3>Vous repartez avec votre bon</h3><p>On vous remet un bon et une facture. Vous venez le jour qui vous arrange, sur la base de l'activité.</p></li>
+        <li><h3>Vous choisissez</h3><p>Au lac de l'Aréna ou en mer. L'assistant du site vous aide si vous hésitez.</p></li>
+        <li><h3>Vous réservez</h3><p>Par téléphone au <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>{site.regiondo && <Fragment>, ou <a href={site.regiondo} target="_blank" rel="sponsored noopener">en ligne</a></Fragment>}.</p></li>
+        <li><h3>Vous profitez</h3><p>Vous venez sur la base de l'activité, au jour convenu.</p></li>
       </ol>
     </div>
   </section>

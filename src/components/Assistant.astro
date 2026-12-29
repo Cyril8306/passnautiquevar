@@ -8,7 +8,7 @@ import { site } from '../data/site';
 </button>
 <div class="causer" id="causer" role="dialog" aria-labelledby="causer-t" hidden data-causer>
   <header>
-    <p><strong id="causer-t">Votre question</strong>Assistant automatique, réponses du comptoir</p>
+    <p><strong id="causer-t">Votre question</strong>Assistant automatique, réponses vérifiées</p>
     <button type="button" aria-label="Fermer l'assistant" data-ferme>×</button>
   </header>
   <div class="fil-c" role="log" aria-live="polite" data-fil></div>
@@ -42,7 +42,7 @@ import { site } from '../data/site';
     const moi = el('p', 'moi', q); fil.append(moi); bas(moi);
     await charge();
     const r = repond?.(q);
-    if (r) dit(r.t, r.l); else dit(["Je n'arrive pas à charger mes réponses. Le comptoir, lui, répond."], [[$('[data-tel-c]').textContent!, $<HTMLAnchorElement>('[data-tel-c]').href]]);
+    if (r) dit(r.t, r.l); else dit(["Je n'arrive pas à charger mes réponses. Au téléphone, on vous répond."], [[$('[data-tel-c]').textContent!, $<HTMLAnchorElement>('[data-tel-c]').href]]);
     bas(moi);
   };
   const ouvre = () => {
@@ -55,6 +55,7 @@ import { site } from '../data/site';
   };
   const ferme = () => { boite.hidden = true; bulle.setAttribute('aria-expanded', 'false'); bulle.focus(); };
   bulle.addEventListener('click', ouvre);
+  document.querySelectorAll('[data-causer-ouvre]').forEach((b) => b.addEventListener('click', ouvre));
   $('[data-ferme]').addEventListener('click', ferme);
   boite.addEventListener('keydown', (e) => { if (e.key === 'Escape') ferme(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const q = champ.value.trim(); if (!q) return; champ.value = ''; demande(q); });

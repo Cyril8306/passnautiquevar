@@ -1,6 +1,6 @@
 // Moteur de l'assistant : il choisit une réponse déjà publiée, il n'en écrit jamais.
 // Question sans réponse validée = il le dit et donne le téléphone.
-export interface Base { tel: string; telIntl: string; horaires: string; carte: string; faq: { s: string; q: string; a: string }[]; act: { n: string; u: string; b: string }[]; villes: { n: string; u: string; b: string }[]; groupes: { n: string; u: string }[]; }
+export interface Base { tel: string; telIntl: string; horaires: string; carte: string; resa: string; adresse: string; faq: { s: string; q: string; a: string }[]; act: { n: string; u: string; b: string }[]; villes: { n: string; u: string; b: string }[]; groupes: { n: string; u: string }[]; }
 export interface Reponse { t: string[]; l: [string, string][]; sur: boolean; }
 
 export const norm = (t: string) => ` ${t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()} `;
@@ -82,15 +82,15 @@ export function creer(b: Base) {
     if (s.includes('famille') && !s.includes('prix')) s = [...s.filter((x) => x !== 'famille'), 'petit', 'age'];
     const a = activites(n); const r = racines(n);
     const lienA = (k?: string): [string, string][] => (k && ACT[k][1] >= 0 ? [[b.act[ACT[k][1]].n, b.act[ACT[k][1]].u]] : []);
-    const ignore = (q?: string): Reponse => ({ sur: false, t: [q ? `«\u00a0${q}\u00a0?\u00a0» La réponse se confirme au comptoir.` : "Je n'ai pas de réponse sûre à cette question.", `Appelez le ${b.tel}, on vous répond directement.`], l: [appel, ...lienA(a[0])] });
+    const ignore = (q?: string): Reponse => ({ sur: false, t: [q ? `«\u00a0${q}\u00a0?\u00a0» La réponse se confirme par téléphone.` : "Je n'ai pas de réponse sûre à cette question.", `Appelez le ${b.tel}, on vous répond directement.`], l: [appel, ...lienA(a[0])] });
     if (!n.trim()) return { sur: true, t: ['Posez-moi votre question en quelques mots.'], l: [] };
     if (/ (urgence|noyade|secours|accident|noie)(?= )/.test(n)) return { sur: true, t: ["Urgence en mer : appelez le 196, le sauvetage en mer, ou le 112."], l: [["Appeler le 196", 'tel:196'], ['Appeler le 112', 'tel:112']] };
     if (/^ (bonjour|salut|coucou|bonsoir|hello|hey|slt|bjr)( \w+)? $/.test(n)) return { sur: true, t: ['Bonjour ! Dites-moi ce que vous cherchez : une activité, une ville, un groupe, les horaires…'], l: [] };
-    if (/^ (merci|ok|super|parfait|top|d accord)( \w+){0,3} $/.test(n)) return { sur: true, t: ['Avec plaisir. À bientôt sur la plage de La Gaillarde !'], l: [] };
-    if (/ (humain|conseiller|quelqu un|contact\w*|joindre|numero|appeler|mail|email)(?= )/.test(n) && !s.includes('cadeau')) return { sur: true, t: [`Le comptoir répond au ${b.tel}.`, `${b.horaires}.`], l: [appel] };
-    if (s.includes('prix')) return { sur: true, t: ['Je ne donne pas de prix ici : les tarifs se demandent au comptoir ou par téléphone.', `Le ${b.tel} vous répond tout de suite${s.includes('groupe') ? ', et un groupe reçoit un devis sur mesure' : ''}.`], l: [appel, ...(s.includes('groupe') ? [['Programme de groupe', '/groupes/#programme'] as [string, string]] : lienA(a[0]))] };
+    if (/^ (merci|ok|super|parfait|top|d accord)( \w+){0,3} $/.test(n)) return { sur: true, t: ['Avec plaisir. À bientôt au lac de l\'Aréna !'], l: [] };
+    if (/ (humain|conseiller|quelqu un|contact\w*|joindre|numero|appeler|mail|email)(?= )/.test(n) && !s.includes('cadeau')) return { sur: true, t: [`On vous répond au ${b.tel}.`], l: [appel] };
+    if (s.includes('prix')) return { sur: true, t: ['Je ne donne pas de prix ici : les tarifs se demandent par téléphone.', `Le ${b.tel} vous répond tout de suite${s.includes('groupe') ? ', et un groupe reçoit un devis sur mesure' : ''}.`], l: [appel, ...(s.includes('groupe') ? [['Programme de groupe', '/groupes/#programme'] as [string, string]] : lienA(a[0]))] };
     if (s.includes('chien') || / jet /.test(n)) return ignore();
-    if (/ (do|you|the|what|how|where|when|open|price|english|hello|please)(?= ).* (do|you|the|is|are|much|open|speak|english|can|your|to)(?= )/.test(n)) return { sur: true, t: ['Sorry, I only answer in French.', `Please call the desk: +33 ${b.tel.slice(1)}.`], l: [['Call the desk', `tel:${b.telIntl}`]] };
+    if (/ (do|you|the|what|how|where|when|open|price|english|hello|please)(?= ).* (do|you|the|is|are|much|open|speak|english|can|your|to)(?= )/.test(n)) return { sur: true, t: ['Sorry, I only answer in French.', `Please call us: +33 ${b.tel.slice(1)}.`], l: [['Call us', `tel:${b.telIntl}`]] };
     if (a.includes('accro') && !s.some((x) => x !== 'lieu' && x !== 'famille')) return { sur: true, t: ["L'accrobranche et la tyrolienne géante sont au lac de l'Aréna, à Roquebrune-sur-Argens.", `L'âge, la taille et la durée se confirment au ${b.tel}.`], l: [[b.act[0].n, b.act[0].u], appel] };
 
     const nb = +(n.match(/ (?:a|sommes|pour|etes) (\d{2,4})(?= )(?! ans)/)?.[1] ?? 0);
@@ -113,12 +113,12 @@ export function creer(b: Base) {
     }
     const v = V.find((x) => n.includes(` ${x.k} `) || (x.k === 'ramatuelle' && n.includes(' pampelonne ')) || (x.k === 'les issambres' && n.includes(' issambres ')));
     if (v && !a.length && !s.filter((x) => x !== 'lieu' && x !== 'famille').length) return { sur: true, t: [v.b], l: [[v.n, v.u]] };
-    if (s.includes('lieu') && !a.length && s.every((x) => ['lieu', 'horaire', 'reserver', 'bon'].includes(x))) return { sur: true, t: ['Le comptoir est sur la plage de La Gaillarde, aux Issambres (83380), dans le Var.', `${b.horaires}.`], l: [["Ouvrir l'itinéraire", b.carte], ['Nous trouver', '/nous-trouver/']] };
+    if (s.includes('lieu') && !a.length && s.every((x) => ['lieu', 'horaire', 'reserver', 'bon'].includes(x))) return { sur: true, t: [`La base principale est le lac de l'Aréna\u00a0: ${b.adresse}, dans le Var.`, `${b.horaires}.`, "Les autres bases vont d'Agay à Pampelonne : dites-moi votre ville."], l: [["Ouvrir l'itinéraire", b.carte], ['Nous trouver', '/nous-trouver/']] };
     const precis = s.filter((x) => !['lieu', 'famille', 'bon', 'difference', 'niveau'].includes(x));
     // Une activité, sans question précise : sa réponse directe
     if (a.length && !precis.length && !(m && top >= 5.2 && m.a)) { const k = ACT[a[0]][1]; if (k >= 0) return { sur: true, t: [b.act[k].b], l: [[b.act[k].n, b.act[k].u], appel] }; }
     // La question précise doit porter sur le même sujet, sinon on ne devine pas
-    if (m && top >= (precis.length ? 1.6 : 2.6) && (!precis.length || precis.some((x) => m!.s2.includes(x)))) return m.a ? { sur: true, t: [m.a], l: [...lienA(m.act[0]), ['Toutes les questions', '/faq/']] } : ignore(m.q.replace(/\s*\?$/, ''));
+    if (m && top >= (precis.length ? 1.6 : 2.6) && (!precis.length || precis.some((x) => m!.s2.includes(x)))) return m.a ? { sur: true, t: [m.a], l: [...(b.resa && s.includes('reserver') ? [['Réserver en ligne', b.resa] as [string, string]] : []), ...(s.includes('reserver') ? [appel] : []), ...lienA(m.act[0]), ['Toutes les questions', '/faq/']] } : ignore(m.q.replace(/\s*\?$/, ''));
     return ignore();
   };
 }

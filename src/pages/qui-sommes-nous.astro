@@ -3,9 +3,9 @@ import Mer from '../layouts/Mer.astro';
 import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = "Qui sommes-nous : le comptoir de La Gaillarde | Var";
+const title = "Qui sommes-nous : Pass Nautique Var, lac et mer";
 const description =
-  "Pass Nautique Var est un comptoir sur la plage de La Gaillarde, aux Issambres, adossé à un réseau de bases nautiques présent depuis plus de 30 ans.";
+  "Pass Nautique Var s'appuie sur un réseau de 10 bases nautiques, présent sur la Côte d'Azur depuis plus de 30 ans. Base principale : le lac de l'Aréna.";
 
 const schema = [
   {
@@ -19,30 +19,29 @@ const schema = [
 ];
 
 const content = `
-<p>Pass Nautique Var, c'est un principe simple porté par un comptoir : celui de <strong>La Gaillarde</strong>, sur la plage, aux Issambres. Un seul endroit pour réserver toutes les activités nautiques de l'Est-Var.</p>
+<p>Pass Nautique Var, c'est un principe simple : <strong>un seul numéro</strong> pour les activités nautiques de l'Est-Var, au lac et en mer.</p>
 
-<h2>Un réseau qui pratique la mer depuis plus de 30 ans</h2>
-<p>Le comptoir de La Gaillarde s'appuie sur un réseau de bases nautiques présent sur la Côte d'Azur depuis <strong>plus de 30 ans</strong>. Parc aquatique, ski nautique, parachute ascensionnel, bateau, kayak : ce ne sont pas des activités improvisées pour la saison, mais un savoir-faire construit sur plusieurs décennies, plage après plage, entre Agay et Pampelonne.</p>
-<p>Ce qui change avec Pass Nautique Var, ce n'est pas l'activité : c'est la façon d'y accéder. Un seul comptoir, un seul règlement, un bon simple et sans complication.</p>
+<h2>Un réseau qui pratique l'eau depuis plus de 30 ans</h2>
+<p>Pass Nautique Var s'appuie sur un réseau de bases nautiques présent sur la Côte d'Azur depuis <strong>plus de 30 ans</strong>. Parc aquatique, ski nautique, parachute ascensionnel, bateau, kayak : ce ne sont pas des activités improvisées pour la saison, mais un savoir-faire construit sur plusieurs décennies, entre Agay et Pampelonne.</p>
 
-<h2>Sur place, tout l'été</h2>
-<p>Derrière le comptoir de La Gaillarde, vous trouverez quelqu'un pour vous orienter selon votre profil : une famille avec de jeunes enfants, un groupe qui cherche des sensations, un couple qui veut juste une balade tranquille. Le rôle du comptoir est simple : vous faire gagner du temps et vous aider à choisir parmi des activités qui existent déjà et qui ont fait leurs preuves.</p>
+<h2>Notre base principale : le lac de l'Aréna</h2>
+<p>Elle est au <strong>131 chemin du Lac, à Roquebrune-sur-Argens</strong>. On y trouve le parc aquatique géant, l'accrobranche, la tyrolienne géante, un restaurant et un très grand parking gratuit. Le lac se privatise et accueille des groupes jusqu'à 1 500 personnes.</p>
 
 <h2>Notre méthode</h2>
 <ul>
-<li>Aucune réservation en ligne, aucun compte à créer : on se parle, en vrai, sur la plage.</li>
-<li>Un seul passage au comptoir pour organiser toute votre semaine, toutes activités confondues.</li>
-<li>Un conseil adapté à votre groupe, à l'âge des enfants et à la météo.</li>
-<li>Un bon non daté à l'heure près, offrable, valable sur la base qui opère l'activité choisie.</li>
+<li>Un vrai conseil au téléphone, adapté à votre groupe, à l'âge des enfants et à la météo.</li>
+<li>Un seul appel pour organiser plusieurs activités, au lac et en mer.</li>
+<li>Un assistant sur le site, à toute heure, qui ne donne que des réponses vérifiées et renvoie au téléphone s'il n'est pas sûr.</li>
+<li>Un bon offrable, sans date imposée, pour faire plaisir.</li>
 </ul>
 
 <h2>Nous contacter</h2>
-<p>Une question avant de venir ? Le comptoir de La Gaillarde répond au <strong>${site.phone}</strong>, ou passez directement sur la plage aux Issambres.</p>
+<p>Une question avant de venir ? Appelez le <strong>${site.phone}</strong>.</p>
 `;
 ---
-<Mer title={title} description={description} path="/qui-sommes-nous/" schema={schema} image="/media/v/plage.webp">
-  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Pass Nautique Var, le comptoir de La Gaillarde"
-    bref="Pass Nautique Var est un comptoir installé sur la plage de La Gaillarde, aux Issambres. Il s'appuie sur un réseau de 10 bases nautiques, d'Agay à Pampelonne, présent sur la Côte d'Azur depuis plus de 30 ans." />
+<Mer title={title} description={description} path="/qui-sommes-nous/" schema={schema} image="/media/v/ilot.webp">
+  <Entete clip="ilot" alt="L'îlot bar au toit de paille posé sur le lac de l'Aréna, devant les toboggans" h1="Pass Nautique Var, les activités nautiques au lac et en mer"
+    bref="Pass Nautique Var réunit les activités d'un réseau de 10 bases nautiques, d'Agay à Pampelonne, présent sur la Côte d'Azur depuis plus de 30 ans. La base principale est le lac de l'Aréna, à Roquebrune-sur-Argens." />
   <section class="blanc"><div class="large texte" set:html={content}></div></section>
   <section class="groupes court fin"><div class="large"><h2>Vous êtes 10 ou plus&nbsp;?</h2><p>Campings, colonies, CSE, séminaires et clubs ont leur programme et leur devis.</p><a class="bt soleil" href="/groupes/">Voir les offres de groupe</a></div></section>
 </Mer>

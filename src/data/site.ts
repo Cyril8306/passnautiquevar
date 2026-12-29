@@ -7,37 +7,38 @@
 export const site = {
   name: 'Pass Nautique Var',
   domain: 'https://www.passnautiquevar.fr',
-  tagline: "Toutes les activités de l'Est-Var, un seul comptoir : La Gaillarde.",
+  tagline: "Toutes les activités de l'Est-Var, un seul numéro : 07 69 95 38 31.",
 
   // Contact
   phone: '07 69 95 38 31',
   phoneIntl: '+33769953831',
   email: '', // TODO Cyril : adresse qui recevra les demandes de devis groupe (le bouton apparaît quand elle est remplie)
 
-  // Lieu
-  place: 'Base nautique de La Gaillarde (El Moritto Plage)',
-  street: 'Plage de La Gaillarde', // TODO Cyril : numéro / voie exacte
-  town: 'Les Issambres',
+  // Réservation en ligne : coller ici le lien d'affiliation Regiondo de Cyril.
+  // Vide = aucun bouton ni texte « en ligne » sur le site. Rempli = ils apparaissent partout, avec la mention du lien partenaire.
+  regiondo: '',
+
+  // Base principale : le lac de l'Aréna (décision de Cyril, 29/12/2026)
+  place: "Lac de l'Aréna",
+  street: '131 chemin du Lac',
+  town: 'Roquebrune-sur-Argens',
   city: 'Roquebrune-sur-Argens',
-  postal: '83380',
+  postal: '83520',
   region: 'Var',
   country: 'FR',
 
-  // Coordonnées GPS : plage de La Gaillarde d'après OpenStreetMap (l'ancienne valeur tombait 2 km plus au sud).
-  geo: { lat: 43.3668, lng: 6.7130 },
+  // Coordonnées GPS du chemin du Lac (géocodeur IGN)
+  geo: { lat: 43.4521, lng: 6.6317 },
 
-  // Horaires — confirmés pour juillet-août (document tarifs El Moritto Plage).
-  // TODO Cyril : horaires de juin et septembre (basse saison) à confirmer.
-  hoursHuman: 'Tous les jours, de 9h à 19h en juillet-août',
-  opening: { days: 'Mo,Tu,We,Th,Fr,Sa,Su', opens: '09:00', closes: '19:00' },
+  // Horaires du lac, publiés par le site officiel de la base : 10h-19h en juillet et août.
+  // Ouvert d'avril à octobre ; les horaires hors été varient et se demandent par téléphone.
+  hoursHuman: 'Tous les jours, de 10h à 19h en juillet et août',
+  opening: { days: 'Mo,Tu,We,Th,Fr,Sa,Su', opens: '10:00', closes: '19:00' },
 
-  // Itinéraire (ouvre Google Maps vers la base)
+  // Itinéraire (ouvre Google Maps vers le lac)
   mapsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=Plage+de+La+Gaillarde+Les+Issambres',
+    'https://www.google.com/maps/dir/?api=1&destination=131+chemin+du+Lac+83520+Roquebrune-sur-Argens',
 };
-
-// Note de la fiche Google de la base de La Gaillarde. À mettre à jour ici quand elle change.
-export const avisGoogle = { note: 4.4, nombre: 121 };
 
 // Villes couvertes (rayon d'achat) — sert au schema areaServed
 // Doit correspondre exactement aux pages /activites-nautiques/[ville]/ publiées (site/src/data/villes.ts).

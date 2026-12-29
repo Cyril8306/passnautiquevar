@@ -3,9 +3,9 @@ import Mer from '../layouts/Mer.astro';
 import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
 
-const title = "Nous trouver : plage de La Gaillarde, Les Issambres | Var";
+const title = "Nous trouver : lac de l'Aréna, Roquebrune-sur-Argens";
 const description =
-  "Le comptoir est sur la plage de La Gaillarde, aux Issambres (83380). Tous les jours de 9h à 19h en juillet-août. Itinéraire et téléphone : 07 69 95 38 31.";
+  "Lac de l'Aréna, 131 chemin du Lac, 83520 Roquebrune-sur-Argens. Tous les jours de 10h à 19h en juillet et août. Parking gratuit. Tél. 07 69 95 38 31.";
 
 const schema = [
   {
@@ -19,32 +19,28 @@ const schema = [
 ];
 
 const content = `
-<p>Tout se passe à un seul endroit : la <strong>Base nautique de La Gaillarde</strong>, directement sur la plage, aux <strong>Issambres</strong>, dans le Var. C'est notre comptoir unique. Vous venez, vous réservez, vous payez sur place. Pas de réservation en ligne, pas de compte à créer.</p>
+<p>Notre base principale est au bord du <strong>lac de l'Aréna</strong>, au <strong>131 chemin du Lac, 83520 Roquebrune-sur-Argens</strong>, dans le Var. C'est là que se trouve le parc aquatique géant.</p>
 
-<h2>Un seul comptoir pour les 10 bases du réseau</h2>
-<p>Ce comptoir couvre tout l'Est-Var, <strong>d'Agay à Pampelonne</strong>. En passant nous voir sur la plage de La Gaillarde, vous réglez vos activités pour n'importe laquelle des <strong>10 bases</strong> du réseau.</p>
-<p>Vous repartez avec un bon et une facture. Le bon n'est pas figé sur un créneau précis : vous l'utilisez plus tard, le jour qui vous arrange, sur la base qui opère l'activité. Vous pouvez régler plusieurs activités et plusieurs personnes en un seul passage. Le bon est aussi <strong>offrable</strong> : cadeau, anniversaire, fin de séjour.</p>
-
-<h2>Ce que vous pouvez réserver au comptoir</h2>
+<h2>Venir au lac de l'Aréna</h2>
 <ul>
-<li>Parc aquatique géant sur le lac de l'Aréna (Roquebrune-sur-Argens) : toboggans, structures gonflables, tyrolienne, espace enfants 2-8 ans. Pass demi-journée ou journée.</li>
-<li>Parachute ascensionnel, ski nautique, wakeboard, baby-ski, bouées tractées.</li>
-<li>Bateau sans permis, que vous pilotez vous-même : aucun permis n'est requis pour cette catégorie de location.</li>
-<li>Balade en bateau avec capitaine : vous êtes passager, on s'occupe de tout.</li>
-<li>Kayak, paddle, pédalo et scooter sous-marin au départ de la plage de La Gaillarde.</li>
-<li>Accrobranche.</li>
+<li><strong>Parking</strong> : très grand et gratuit, pour les voitures et jusqu'à 40 bus.</li>
+<li><strong>Horaires</strong> : tous les jours de 10h à 19h en juillet et août. Le lac ouvre d'avril à octobre, avec des horaires qui varient en dehors de l'été.</li>
+<li><strong>Sur place</strong> : restaurant, snack, îlot bar, tables de pique-nique, vestiaires et casiers.</li>
 </ul>
 
-<h2>Un rendez-vous possible aussi à Roquebrune-sur-Argens</h2>
-<p>En dehors des horaires du comptoir de La Gaillarde, un rendez-vous d'achat est aussi possible à <strong>Roquebrune-sur-Argens</strong>, près du lac de l'Aréna : tôt le matin, de <strong>7h30 à 8h30</strong>, ou en soirée <strong>après 19h</strong>. Pratique si vous logez sur ce secteur ou si les horaires du comptoir ne vous arrangent pas.</p>
-<p>Ce rendez-vous se prend uniquement par téléphone : appelez le <strong>${site.phone}</strong> pour convenir d'un horaire.</p>
+<h2>Ce qu'on fait au lac</h2>
+<p>Le <a href="/parc-aquatique-arena/">parc aquatique géant</a>, avec un espace pour les 2 à 8 ans et une tour de saut de 12 m dès 8 ans, l'accrobranche, la tyrolienne géante, les pédalos, les kayaks et les paddles.</p>
+
+<h2>Les bases en mer</h2>
+<p>Le réseau compte 10 bases, <strong>d'Agay à Pampelonne</strong>. Le parachute ascensionnel, le ski nautique, les bouées tractées et les bateaux partent du littoral. Avant de prendre la route, appelez le <strong>${site.phone}</strong> : on vous donne le lieu de départ exact de votre activité.</p>
+<p>Voir les activités par ville : <a href="/activites-nautiques/roquebrune-sur-argens/">Roquebrune-sur-Argens</a>, <a href="/activites-nautiques/les-issambres/">Les Issambres</a>, <a href="/activites-nautiques/saint-aygulf/">Saint-Aygulf</a>, <a href="/activites-nautiques/frejus/">Fréjus</a>, <a href="/activites-nautiques/saint-raphael/">Saint-Raphaël</a>, <a href="/activites-nautiques/agay/">Agay</a>, <a href="/activites-nautiques/sainte-maxime/">Sainte-Maxime</a> et <a href="/activites-nautiques/ramatuelle-pampelonne/">Ramatuelle</a>.</p>
 `;
 ---
-<Mer title={title} description={description} path="/nous-trouver/" schema={schema} image="/media/v/plage.webp">
-  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Nous trouver sur la plage de La Gaillarde, aux Issambres"
-    bref="Le comptoir est directement sur la plage de La Gaillarde, aux Issambres, dans le Var. Vous venez, vous choisissez, vous payez sur place, pour les 10 bases du réseau." />
+<Mer title={title} description={description} path="/nous-trouver/" schema={schema} image="/media/v/parc.webp">
+  <Entete clip="parc" alt="Parc aquatique géant du lac de l'Aréna et sa plage, vus du ciel" lac h1="Nous trouver au lac de l'Aréna, à Roquebrune-sur-Argens"
+    bref="Notre base principale est au lac de l'Aréna, 131 chemin du Lac, à Roquebrune-sur-Argens, dans le Var. Le parking est gratuit. Pour les activités en mer, on vous donne le lieu de départ au téléphone." />
   <section class="reperes" aria-label="Coordonnées"><dl class="large">
-    <div><dt>Adresse</dt><dd>{site.place}, {site.town} ({site.postal})</dd></div>
+    <div><dt>Adresse</dt><dd>{site.place}, {site.street}, {site.postal} {site.town}</dd></div>
     <div><dt>Horaires</dt><dd>{site.hoursHuman}</dd></div>
     <div><dt>Téléphone</dt><dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd></div>
     <div><dt>Y aller</dt><dd><a href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a></dd></div>

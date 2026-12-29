@@ -3,13 +3,12 @@ import Mer from '../layouts/Mer.astro';
 import Vid from '../components/Vid.astro';
 import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
-import Etoiles from '../components/Etoiles.astro';
 import Carte from '../components/Carte.astro';
 import { groupes } from '../data/groupes';
 
 const title = "Activités nautiques et parc aquatique | Var, Côte d'Azur";
 const description =
-  "De 2 à 99 ans, de 1 à 1 500 personnes : parc aquatique géant, parachute, bouées, bateau sans permis. Tout l'Est-Var au comptoir de La Gaillarde.";
+  "De 2 à 99 ans, de 1 à 1 500 personnes : parc aquatique géant, parachute, bouées, bateau sans permis. Lac de l'Aréna et bases en mer, d'Agay à Pampelonne.";
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -34,7 +33,7 @@ const schema = [
     '@type': 'SportsActivityLocation',
     name: site.place,
     description:
-      "Point de vente unique pour toutes les activités nautiques et de loisirs de l'Est-Var, d'Agay à Pampelonne. Réservation et paiement au comptoir de La Gaillarde, bon valable sur les 10 bases du réseau.",
+      "Parc aquatique géant, accrobranche, tyrolienne, pédalo, kayak et paddle au lac de l'Aréna, à Roquebrune-sur-Argens. Base principale d'un réseau de 10 bases nautiques, d'Agay à Pampelonne.",
     url: site.domain,
     telephone: site.phoneIntl,
     address: {
@@ -56,8 +55,8 @@ const schema = [
         dayOfWeek: days,
         opens: site.opening.opens,
         closes: site.opening.closes,
-        validFrom: '2026-07-01',
-        validThrough: '2026-08-31',
+        validFrom: '2027-07-01',
+        validThrough: '2027-08-31',
       },
     ],
     areaServed: areaServed.map((a) => ({ '@type': 'City', name: a })),
@@ -98,7 +97,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
         <a class="bt soleil" href="#activites">Choisir mon activité</a>
         <a class="bt verre" href="/groupes/">On vient en groupe</a>
       </p>
-      <p class="preuve"><Etoiles /> <button type="button" data-fige>Figer les vidéos</button></p>
+      <p class="preuve"><button type="button" data-fige>Figer les vidéos</button></p>
     </div>
   </section>
 
@@ -115,7 +114,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
       </div>
       <div class="reponse" aria-live="polite" data-rep>
         <p class="rep-t">Tout le monde grimpe à la tour de 12 m.</p>
-        <p>Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l'âge minimum se confirme au comptoir.</p>
+        <p>Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l'âge minimum se confirme par téléphone.</p>
         <p class="rep-l"><a href="/parc-aquatique-arena/">Parc aquatique géant</a><a href="/bouees-tractees/">Bouées tractées</a><a href="/kayak-paddle-pedalo/">Pédalo à toboggan</a></p>
       </div>
     </div>
@@ -125,7 +124,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     <div class="large">
       <div class="chapeau">
         <h2>Que faire sur l'eau dans l'Est-Var&nbsp;?</h2>
-        <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. Vous choisissez et vous réglez en une fois au comptoir de La Gaillarde, aux Issambres. Vous repartez avec un bon sans date imposée, que vous pouvez offrir.</p>
+        <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. La base principale est le lac de l'Aréna, à Roquebrune-sur-Argens. Un seul numéro pour tout réserver, et des bons sans date imposée à offrir.</p>
       </div>
       <div class="tuiles">
         {[
@@ -188,11 +187,11 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 
   <section class="blanc">
     <div class="large">
-      <div class="chapeau"><h2>Un passage au comptoir, et c'est réglé</h2></div>
+      <div class="chapeau"><h2>Un appel, et c'est réservé</h2></div>
       <ol class="pas">
-        <li><h3>Vous choisissez</h3><p>Sur la plage de La Gaillarde, avec quelqu'un qui connaît chaque base. Aucun compte à créer.</p></li>
-        <li><h3>Vous payez une fois</h3><p>Toutes les activités, pour toute la famille, sur une seule facture.</p></li>
-        <li><h3>Vous partez quand vous voulez</h3><p>Le bon n'a pas de date imposée. Vous l'utilisez sur la base de l'activité, ou vous l'offrez.</p></li>
+        <li><h3>Vous choisissez</h3><p>Au lac ou en mer. L'assistant du site répond à vos questions, à toute heure.</p></li>
+        <li><h3>Vous réservez</h3><p>Au <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>{site.regiondo && <Fragment>, ou <a href={site.regiondo} target="_blank" rel="sponsored noopener">en ligne</a></Fragment>}. Un seul numéro pour les 10 bases du réseau.</p></li>
+        <li><h3>Vous profitez, ou vous offrez</h3><p>Vous venez sur la base de l'activité. Pour un cadeau, le bon n'a pas de date imposée.</p></li>
       </ol>
     </div>
   </section>
@@ -201,7 +200,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 
   <section class="blanc">
     <div class="large">
-      <div class="chapeau"><h2>Ce qu'en disent les clients</h2><p class="note"><Etoiles /></p><p>Avis laissés sur la fiche Google de la base de La Gaillarde.</p></div>
+      <div class="chapeau"><h2>Ce qu'en disent les clients</h2><p>Avis Google laissés à la base des Issambres, l'une des 10 bases du réseau.</p></div>
       <div class="avis">
         <figure><blockquote>On a adoré cette expérience avec notre pédalo. Une promenade en mer juste incroyable. L'équipe sur place trop agréable, prix raisonnables… et à la fin, les boissons rafraîchissantes. À refaire, merci beaucoup !</blockquote><figcaption>Maria · Local Guide · Avis Google août 2024</figcaption></figure>
         <figure><blockquote>J'ai fait du pédalo et du paddle électrique à la base nautique. Un super accueil de Cyril, très à l'écoute, très sympa et très professionnel. Une très belle expérience, je recommande fortement. Je reviendrai sans faute l'année prochaine. Un grand merci !</blockquote><figcaption>Sandrine R. · Avis Google août 2024</figcaption></figure>
@@ -214,7 +213,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
     <div class="large">
       <h2>Questions fréquentes</h2>
       <div>
-        <details open><summary><h3>Comment réserver une activité nautique à La Gaillarde&nbsp;?</h3></summary><p>Vous passez au comptoir de la base de La Gaillarde, aux Issambres. Vous choisissez vos activités, vous réglez sur place, et vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.</p></details>
+        <details open><summary><h3>Comment réserver une activité nautique&nbsp;?</h3></summary><p>Appelez le {site.phone}. Vous dites combien vous êtes, l'âge des enfants et le jour souhaité, et on vous propose l'activité, la base et le créneau.</p></details>
         <details><summary><h3>À partir de quel âge peut-on venir&nbsp;?</h3></summary><p>Dès 2 ans au parc aquatique du lac de l'Aréna, dans un espace réservé aux 2 à 8 ans. La tour de saut de 12 m est accessible dès 8 ans. Pour les autres activités, l'âge minimum se confirme au {site.phone}.</p></details>
         <details><summary><h3>Peut-on venir en groupe&nbsp;?</h3></summary><p>Oui. Le lac de l'Aréna accueille jusqu'à 1&nbsp;500 personnes et peut être privatisé. Campings, colonies, mairies, CSE et clubs reçoivent un devis sur mesure.</p></details>
         <details><summary><h3>Peut-on offrir un bon à quelqu'un&nbsp;?</h3></summary><p>Oui. Le bon n'a pas de date imposée. La personne qui le reçoit se présente à la base concernée, le jour qui l'arrange.</p></details>
@@ -225,12 +224,12 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
 
   <section id="venir" class="venir">
     <div class="large venir-g">
-      <Vid n="plage" alt="La plage de La Gaillarde aux Issambres et la base nautique vues du ciel" />
+      <Vid n="jeux" alt="Structures gonflables et toboggans du lac de l'Aréna vus du ciel" />
       <div>
-        <h2>On vous attend sur la plage</h2>
-        <p>{site.place}<br />{site.town} ({site.postal}), {site.region}</p>
+        <h2>On vous attend au lac</h2>
+        <p>{site.place}<br />{site.street}, {site.postal} {site.town}</p>
         <p>{site.hoursHuman}</p>
-        <p class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt ligne-b" href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p>
+        <p class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt ligne-b" href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a>{site.regiondo && <a class="bt ligne-b" href={site.regiondo} target="_blank" rel="sponsored noopener">Réserver en ligne</a>}</p>
       </div>
     </div>
   </section>
@@ -262,7 +261,7 @@ const mur = [mer[0], mer[5], mer[1], mer[4], mer[3]];
       q('[data-nb]').textContent = nb === 1 ? 'seul' : nb.toLocaleString('fr-FR');
       let t: string, p: string, l: string[];
       if (age < 8) { t = 'Direction l\'espace des 2 à 8 ans.'; p = 'Il est réservé aux petits, au parc aquatique. En mer, la bouée a une version douce et le pédalo a son toboggan.'; l = ['parc', 'pedalo', 'bouee']; }
-      else if (age < 18) { t = 'Tout le monde grimpe à la tour de 12 m.'; p = 'Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l\'âge minimum se confirme au comptoir.'; l = ['parc', 'bouee', 'pedalo']; }
+      else if (age < 18) { t = 'Tout le monde grimpe à la tour de 12 m.'; p = 'Parc aquatique géant, bouée tractée et pédalo à toboggan : commencez par là. Pour le parachute et le ski, l\'âge minimum se confirme par téléphone.'; l = ['parc', 'bouee', 'pedalo']; }
       else if (age < 60) { t = 'À vous le ciel et le large.'; p = 'Parachute au-dessus du golfe, wakeboard dans le sillage, ou la barre d\'un bateau sans permis.'; l = ['para', 'ski', 'bateau']; }
       else { t = 'La mer, à votre allure.'; p = 'La balade se fait avec un skipper à la barre, le pédalo part du sable, et le parachute ne demande rien à piloter.'; l = ['bateau', 'pedalo', 'para']; }
       if (nb >= 10) { p += ' À ' + nb.toLocaleString('fr-FR') + ', on vous prépare un programme et un devis.'; l = ['grp', ...l.slice(0, 2)]; }

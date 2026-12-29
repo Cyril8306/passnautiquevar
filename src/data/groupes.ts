@@ -41,7 +41,7 @@ export const groupes: Groupe[] = [
     imageAlt: "Parc aquatique gonflable du lac de l'Aréna, à Roquebrune-sur-Argens",
     offres: [
       { titre: 'La sortie de la semaine', texte: "Un jour fixe au parc aquatique géant, avec votre équipe d'animation. Les 2-8 ans ont leur espace, les grands ont la tour de 12 m." },
-      { titre: 'Les bons à l\'accueil', texte: "Vos vacanciers repartent de chez vous avec l'idée, et du comptoir avec leur bon. Il n'est pas daté : ils choisissent leur jour." },
+      { titre: 'Les bons à l\'accueil', texte: "Vous proposez les bons, vos vacanciers choisissent leur activité. Aucune date imposée : chacun vient le jour qui l'arrange." },
       { titre: 'La mer pour les ados', texte: 'Bouées tractées, ski nautique, wakeboard, parachute ascensionnel : de quoi remplir l\'après-midi de ceux qui « s\'ennuient ».' },
     ],
     prouver: {
@@ -52,7 +52,7 @@ export const groupes: Groupe[] = [
     faq: [
       { question: 'Peut-on fixer un jour de sortie chaque semaine ?', answer: 'Oui, c\'est la formule la plus simple pour un camping. On fixe ensemble le jour, la base et le nombre de places, puis on ajuste selon vos arrivées. Appelez le 07 69 95 38 31 pour vérifier les disponibilités.' },
       { question: 'Que faire avec un groupe qui mélange petits et ados ?', answer: 'Le parc aquatique du lac de l\'Aréna répond aux deux : un espace pour les 2 à 8 ans, des parcours de plusieurs niveaux, une tour de saut de 12 m dès 8 ans, de l\'accrobranche et une tyrolienne géante.' },
-      { question: 'Nos vacanciers peuvent-ils venir sans le groupe ?', answer: 'Oui. Ils passent au comptoir de La Gaillarde, aux Issambres, choisissent leurs activités et repartent avec un bon non daté, valable sur la base qui opère l\'activité.' },
+      { question: 'Nos vacanciers peuvent-ils venir sans le groupe ?', answer: 'Oui. Ils appellent le 07 69 95 38 31, choisissent leurs activités et utilisent un bon non daté, valable sur la base qui opère l\'activité.' },
       { question: 'Peut-on manger sur place ?', answer: 'Au parc aquatique, oui : restaurant, snack et bar, plus des tables pour votre pique-nique. Sur les bases en mer, prévoyez votre repas ou demandez-nous une solution au moment du devis.' },
     ],
   },
@@ -133,7 +133,7 @@ export const groupes: Groupe[] = [
     clipAlt: 'Pédalo à toboggan vu du ciel sur une eau turquoise',
     reponse: "Un CSE peut offrir à ses salariés soit une journée des familles au parc aquatique, soit des bons nautiques à utiliser librement pendant l'été. Les bons ne sont pas datés à l'heure près, ils sont valables sur la base qui opère l'activité, et le CSE reçoit une seule facture.",
     image: '/media/act-pedalo.webp',
-    imageAlt: 'Pédalo avec toboggan devant la plage de La Gaillarde, aux Issambres',
+    imageAlt: 'Pédalo avec toboggan devant une plage des Issambres',
     offres: [
       { titre: 'Les bons à distribuer', texte: 'Chaque salarié choisit son jour et vient en famille. Vous réglez une fois, vous distribuez, c\'est fini.' },
       { titre: 'La journée des familles', texte: 'Tout le monde au lac : espace enfants, sensations pour les ados, transats et restaurant pour les autres.' },
@@ -196,7 +196,7 @@ export const groupes: Groupe[] = [
     clipAlt: 'Paddle électrique au large de la plage',
     reponse: "Un club ou une association peut organiser sa sortie de fin d'année au parc aquatique du lac de l'Aréna ou sur les bases en mer, entre Agay et Pampelonne. Le groupe règle en une fois, repart avec une seule facture, et chacun choisit entre sensations et détente.",
     image: '/media/act-paddle.webp',
-    imageAlt: 'Groupe en paddle au coucher du soleil sur la plage de La Gaillarde',
+    imageAlt: 'Groupe en paddle au coucher du soleil aux Issambres',
     cadrage: 'center 62%',
     offres: [
       { titre: 'La sortie des jeunes', texte: 'Fin de saison du foot, du judo ou de la danse : parcours gonflables, tour de saut, pique-nique. Et tout le monde dort dans le bus.' },

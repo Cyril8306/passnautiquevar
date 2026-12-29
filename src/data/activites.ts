@@ -20,9 +20,9 @@ export const activites: Activite[] = [
     name: 'Parc aquatique géant',
     image: '/media/feat-arena.webp',
     imageAlt: "Parc aquatique gonflable géant sur le lac de l'Aréna, à Roquebrune-sur-Argens",
-    title: "Parc aquatique géant lac de l'Aréna | Comptoir La Gaillarde",
-    description: "Parc aquatique géant sur le lac de l'Aréna à Roquebrune-sur-Argens. Achetez votre bon au comptoir de La Gaillarde, aux Issambres : il est offrable et non daté.",
-    h1: "Parc aquatique géant du lac de l'Aréna à Roquebrune-sur-Argens — réservation au comptoir de La Gaillarde",
+    title: "Parc aquatique géant du lac de l'Aréna | Roquebrune, Var",
+    description: "Parc aquatique géant au lac de l'Aréna, à Roquebrune-sur-Argens : espace 2-8 ans, tour de 12 m, grand parking gratuit. Réservez au 07 69 95 38 31.",
+    h1: "Parc aquatique géant du lac de l'Aréna, à Roquebrune-sur-Argens",
     contentHtml: `<h2>Le parc aquatique géant, c'est quoi ?</h2>
 <p>Un immense parc de jeux gonflables installé sur le lac de l'Aréna, à Roquebrune-sur-Argens. On saute, on glisse, on grimpe, on tombe dans l'eau. C'est le produit phare du réseau, le plus demandé de l'été.</p>
 <p>Plusieurs parcours de niveaux différents vous attendent. Il y a un espace pour les enfants de 2 à 8 ans. Une tour de saut de 12 m est accessible dès 8 ans. Un parcours accrobranche, une tyrolienne géante et des trampolines complètent le terrain de jeu — l'un des parcours est même accessible dès 2 ans.</p>
@@ -36,21 +36,21 @@ export const activites: Activite[] = [
 <p>Vous n'avez rien à prévoir. La restauration est ouverte 7j/7 : un restaurant, un snack et un bar. Des tables de pique-nique sont à disposition. Vous trouverez aussi des vestiaires et des casiers.</p>
 <p>Et surtout : un <strong>grand parking gratuit</strong>. Vous vous garez sans stress.</p>
 
-<h2>Comment ça se passe ?</h2>
-<p>Tout se passe au <strong>comptoir de La Gaillarde</strong>, sur la plage, aux Issambres. C'est le point unique où vous réservez et payez toutes les activités du réseau, d'Agay à Pampelonne.</p>
-<p>Passez au comptoir. Vous prenez vos bons pour <strong>toutes les activités du catalogue</strong>, le parc aquatique compris. Il n'y a aucune réservation en ligne.</p>
-<p>Vous repartez avec un bon et une facture. Le bon n'est pas daté à l'heure près : vous l'utilisez plus tard, directement sur la base qui opère l'activité, à Roquebrune-sur-Argens. Le bon est offrable — parfait pour faire plaisir à quelqu'un.</p>
+<h2>Comment réserver ?</h2>
+<p>Appelez le <strong>07 69 95 38 31</strong>. Dites-nous combien vous êtes, l'âge des enfants et le jour qui vous arrange : on vous aide à choisir entre la demi-journée et la journée.</p>
+<p>C'est un cadeau ? Demandez un bon. Il est offrable et n'a pas de date imposée.</p>
 
-<h2>Où réserver ?</h2>
-<p>Au comptoir de La Gaillarde, sur la plage, aux Issambres. Le même passage couvre le parc aquatique du lac de l'Aréna et les activités en mer.</p>
-<p>Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>`,
+<h2>Où se trouve le parc ?</h2>
+<p>Au bord du lac de l'Aréna, notre base principale : <strong>131 chemin du Lac, 83520 Roquebrune-sur-Argens</strong>, dans le Var.</p>
+<p>Le lac est ouvert tous les jours de 10h à 19h en juillet et août. Il ouvre d'avril à octobre, avec des horaires qui varient en dehors de l'été : un appel avant de venir suffit.</p>`,
     faq: [
-      { question: "Où réserve-t-on le parc aquatique du lac de l'Aréna ?", answer: "Au comptoir de La Gaillarde, sur la plage, aux Issambres. C'est le point unique de réservation et de paiement du réseau. Vous repartez avec un bon et une facture, puis vous vous rendez sur place à Roquebrune-sur-Argens.", answered: true },
-      { question: "Comment se passe le passage au comptoir ?", answer: "Vous choisissez vos activités, parc aquatique inclus, vous réglez sur place et vous repartez avec un bon et une facture. Il n'y a aucune réservation en ligne.", answered: true },
-      { question: "À partir de quel âge peut-on accéder au parc ?", answer: "Il y a un espace pour les enfants de 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans, et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, confirmez au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: true },
-      { question: "Le bon peut-il être offert ?", answer: "Oui. Le bon remis au comptoir est offrable. Il n'est pas daté à l'heure près, vous ou la personne à qui vous l'offrez l'utilisez plus tard sur la base qui opère l'activité.", answered: true },
+      { question: "Comment réserver le parc aquatique du lac de l'Aréna ?", answer: "Par téléphone, au 07 69 95 38 31. Vous indiquez le nombre de personnes, l'âge des enfants et le jour souhaité, et on vous oriente vers le pass demi-journée ou journée.", answered: true },
+      { question: "Où se trouve le parc aquatique de l'Aréna ?", answer: "Au lac de l'Aréna, 131 chemin du Lac, 83520 Roquebrune-sur-Argens, dans le Var. Un grand parking gratuit est sur place.", answered: true },
+      { question: "Quels sont les horaires du parc ?", answer: "Le lac de l'Aréna est ouvert tous les jours de 10h à 19h en juillet et août. La saison va d'avril à octobre, avec des horaires qui varient en dehors de l'été : appelez le 07 69 95 38 31.", answered: true },
+      { question: "À partir de quel âge peut-on accéder au parc ?", answer: "Il y a un espace pour les enfants de 2 à 8 ans, une tour de saut de 12 m accessible dès 8 ans, et un parcours accessible dès 2 ans. Pour l'âge ou la taille minimum précis de chaque structure, appelez le 07 69 95 38 31.", answered: true },
+      { question: "Peut-on offrir une entrée au parc ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
       { question: "Y a-t-il un parking sur place ?", answer: "Oui, un grand parking gratuit est disponible sur place, à Roquebrune-sur-Argens.", answered: true },
-      { question: "Les casiers sont-ils gratuits et quels sont les horaires ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Les casiers sont-ils gratuits ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -58,9 +58,9 @@ export const activites: Activite[] = [
     name: 'Parachute ascensionnel',
     image: '/media/card-parachute.webp',
     imageAlt: "Parachute ascensionnel jaune au-dessus de la mer du golfe de Saint-Tropez",
-    title: "Parachute ascensionnel golfe de Saint-Tropez | La Gaillarde",
-    description: "Parachute ascensionnel en mer dans le golfe de Saint-Tropez et l'Est-Var. Réservez au comptoir de La Gaillarde, aux Issambres : bon offrable, non daté.",
-    h1: "Parachute ascensionnel en mer (golfe de Saint-Tropez et Est-Var) — réservez au comptoir de La Gaillarde",
+    title: "Parachute ascensionnel, golfe de Saint-Tropez | Var",
+    description: "Parachute ascensionnel en mer dans le golfe de Saint-Tropez et l'Est-Var, autour des Issambres et de Sainte-Maxime. Réservez au 07 69 95 38 31.",
+    h1: "Parachute ascensionnel en mer, dans le golfe de Saint-Tropez et l'Est-Var",
     contentHtml: `<h2>Le parachute ascensionnel, c'est quoi ?</h2>
 <p>Un bateau vous tracte. La voile se déploie. Vous vous élevez dans les airs, au-dessus de la baie, harnaché sous le parachute.</p>
 <p>La sensation est forte, mais douce. Pas de vitesse brutale. Juste le calme, la vue et le bleu tout autour de vous.</p>
@@ -72,25 +72,21 @@ export const activites: Activite[] = [
 
 <h2>Pour qui ?</h2>
 <p>Le vol se fait harnaché sous la voile, tracté par le bateau. C'est accessible à beaucoup de monde.</p>
-<p>L'âge minimum, le poids minimum et maximum, et la possibilité de voler à deux ou à trois se confirment au comptoir de La Gaillarde. Un coup de fil suffit : 07 69 95 38 31.</p>
+<p>L'âge minimum, le poids minimum et maximum, et la possibilité de voler à deux ou à trois se confirment par téléphone. Un coup de fil suffit : 07 69 95 38 31.</p>
 
 <h2>Comment réserver votre vol</h2>
-<p>Tout se passe au comptoir de La Gaillarde, sur la plage aux Issambres. Pas de réservation en ligne.</p>
-<p>Vous passez au comptoir. Vous réservez votre vol. Vous payez sur place. C'est tout.</p>
-<p>Vous repartez avec un bon et une facture. Le bon n'est pas daté à l'heure près : vous choisissez votre moment. Vous l'utilisez ensuite sur la base qui opère le vol.</p>
-<p>Le bon est offrable. C'est une belle idée de cadeau pour offrir un moment fort en mer, dans le golfe de Saint-Tropez.</p>
+<p>Appelez le <strong>07 69 95 38 31</strong>. On regarde avec vous la base la plus proche, le créneau et les conditions en mer.</p>
+<p>Vous voulez l'offrir ? Le bon est offrable et n'a pas de date imposée. C'est une belle idée de cadeau pour un moment fort dans le golfe de Saint-Tropez.</p>
 
-<h2>L'intérêt du comptoir unique</h2>
-<p>Le comptoir de La Gaillarde réunit toutes les activités nautiques et de loisirs du réseau, d'Agay à Pampelonne. Un seul passage, un seul interlocuteur, tout le catalogue.</p>
-<p>Vous pouvez ajouter d'autres activités lors du même passage, pour plusieurs personnes.</p>
-<p><strong>Passez au comptoir de La Gaillarde, aux Issambres, ou appelez le 07 69 95 38 31.</strong></p>`,
+<h2>Un seul numéro pour toutes les bases</h2>
+<p>Le même numéro répond pour les 10 bases du réseau, d'Agay à Pampelonne. Vous pouvez ajouter une autre activité au même appel, en mer ou au lac de l'Aréna, à Roquebrune-sur-Argens.</p>`,
     faq: [
-      { question: "Où réserve-t-on le parachute ascensionnel ?", answer: "Au comptoir de La Gaillarde, sur la plage aux Issambres. Vous réservez et payez sur place, et vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.", answered: true },
-      { question: "Peut-on combiner le parachute avec d'autres activités ?", answer: "Oui. En un seul passage au comptoir de La Gaillarde, vous réglez le parachute ascensionnel et d'autres activités du catalogue, pour une ou plusieurs personnes.", answered: true },
+      { question: "Comment réserver un vol en parachute ascensionnel ?", answer: "Par téléphone, au 07 69 95 38 31. On vous indique la base la plus proche, les créneaux et les conditions pour voler.", answered: true },
+      { question: "Peut-on combiner le parachute avec d'autres activités ?", answer: "Oui. Un seul appel suffit pour prévoir le parachute ascensionnel et d'autres activités du réseau, pour une ou plusieurs personnes.", answered: true },
       { question: "Où vole-t-on avec le parachute ascensionnel ?", answer: "En mer, dans le golfe de Saint-Tropez et sur l'Est-Var. L'activité est proposée sur plusieurs bases du réseau, autour des Issambres, de Sainte-Maxime et jusqu'à Cannes.", answered: true },
-      { question: "Le bon peut-il être offert en cadeau ?", answer: "Oui. Le bon remis au comptoir est offrable et n'est pas daté à l'heure près. La personne choisit son moment et l'utilise sur la base qui opère le vol.", answered: true },
-      { question: "Quel est l'âge minimum et le poids requis pour voler ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Peut-on voler à deux ou à trois, et se mouille-t-on ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Peut-on offrir un vol en cadeau ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
+      { question: "Quel est l'âge minimum et le poids requis pour voler ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Peut-on voler à deux ou à trois, et se mouille-t-on ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -98,9 +94,9 @@ export const activites: Activite[] = [
     name: 'Ski nautique, wakeboard et baby-ski',
     image: '/media/act-ski.webp',
     imageAlt: "Ski nautique et wakeboard tractés derrière un bateau dans l'Est-Var",
-    title: "Ski nautique & wakeboard Est-Var | Comptoir La Gaillarde",
-    description: "Ski nautique, wakeboard et baby-ski en mer dans l'Est-Var. Réservez au comptoir de La Gaillarde, aux Issambres : bon offrable, non daté.",
-    h1: "Ski nautique, wakeboard et baby-ski dans l'Est-Var — réservez au comptoir de La Gaillarde",
+    title: "Ski nautique, wakeboard et baby-ski dans l'Est-Var",
+    description: "Ski nautique, wakeboard et baby-ski en mer dans l'Est-Var, en séance encadrée, du débutant au confirmé. Réservez votre session au 07 69 95 38 31.",
+    h1: "Ski nautique, wakeboard et baby-ski dans l'Est-Var",
     contentHtml: `<h2>Ski nautique, wakeboard, baby-ski : c'est quoi ?</h2>
 <p>Trois façons de glisser derrière un bateau, en mer, dans l'Est-Var. Vous êtes tracté. Un pilote conduit le bateau. Vous glissez sur l'eau.</p>
 <p>Le <strong>ski nautique</strong> se pratique sur deux skis. Un pied sur chaque ski, vous filez sur la surface, dans le sillage du bateau.</p>
@@ -109,27 +105,25 @@ export const activites: Activite[] = [
 
 <h2>Pour qui ?</h2>
 <p>Pour les débutants curieux comme pour ceux qui veulent progresser. Les sessions sont encadrées : vous n'êtes jamais seul, un pilote reste aux commandes du bateau.</p>
-<p>Le baby-ski ouvre la porte aux plus petits. L'âge à partir duquel un enfant peut commencer se confirme au comptoir, selon l'activité et l'enfant.</p>
+<p>Le baby-ski ouvre la porte aux plus petits. L'âge à partir duquel un enfant peut commencer se confirme par téléphone, selon l'activité et l'enfant.</p>
 
 <h2>Où ça se passe ?</h2>
 <p>En mer, sur la façade Est-Var. Le réseau couvre le littoral de Roquebrune-sur-Argens et Fréjus jusqu'au golfe de Saint-Tropez, en passant par Saint-Raphaël, Agay, Les Issambres, Sainte-Maxime et Ramatuelle.</p>
-<p>Chaque activité est opérée sur la base concernée. Vous réservez, vous choisissez, et vous glissez sur le plan d'eau prévu.</p>
+<p>Chaque activité est opérée sur la base concernée. On vous oriente vers celle qui vous arrange.</p>
 
-<h2>Comment réserver au comptoir</h2>
-<p>Tout passe par un seul point : le <strong>comptoir de la Base de La Gaillarde, aux Issambres</strong>. C'est là qu'on réserve et qu'on paie, sur place.</p>
-<p>Un seul passage suffit pour <strong>toutes les activités du catalogue</strong>. Pas de réservation en ligne, pas de détour.</p>
-<p>Vous repartez avec un <strong>bon</strong> et une facture. Le bon n'est pas daté à l'heure près : vous choisissez votre moment. Il est aussi <strong>offrable</strong> — une belle idée de cadeau pour un proche qui aime les sensations.</p>
-<p>Une question avant de venir ? Appelez le comptoir au <strong>07 69 95 38 31</strong>.</p>
+<h2>Comment réserver une session</h2>
+<p>Appelez le <strong>07 69 95 38 31</strong>. Dites votre niveau et l'âge des participants : on vous propose la base et le créneau.</p>
+<p>Un proche aime les sensations ? Le bon est <strong>offrable</strong> et n'a pas de date imposée.</p>
 
 <h2>Le matériel</h2>
-<p>Les sessions sont encadrées. Le détail du matériel fourni, le nombre de séances pour tenir debout et les conditions précises se confirment directement au comptoir. On vous oriente vers l'activité qui vous convient.</p>`,
+<p>Les sessions sont encadrées. Le détail du matériel fourni, le nombre de séances pour tenir debout et les conditions précises se confirment au même numéro. On vous oriente vers l'activité qui vous convient.</p>`,
     faq: [
       { question: "Quelle est la différence entre ski nautique et wakeboard ?", answer: "Le ski nautique se pratique sur deux skis, un pied sur chacun. Le wakeboard utilise une planche unique, les pieds placés en travers, pour sauter sur la vague du bateau.", answered: true },
-      { question: "À partir de quel âge un enfant peut-il commencer ?", answer: "Le baby-ski est réservé aux enfants de moins de 10 ans : c'est la première approche avant de passer au ski nautique ou au wakeboard classique. L'âge minimum exact au sein de cette tranche se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: true },
-      { question: "Combien de séances faut-il pour tenir debout ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Le matériel est-il fourni ?", answer: "Le détail du matériel fourni se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Où réserver une session de ski nautique ou de wakeboard ?", answer: "Au comptoir de la Base de La Gaillarde, aux Issambres. Vous réservez et payez sur place, puis vous repartez avec un bon et une facture. Aucune réservation en ligne.", answered: true },
-      { question: "Peut-on offrir une session en cadeau ?", answer: "Oui. Vous repartez du comptoir avec un bon, offrable et non daté à l'heure près. La personne choisit son moment pour venir glisser.", answered: true },
+      { question: "À partir de quel âge un enfant peut-il commencer ?", answer: "Le baby-ski est réservé aux enfants de moins de 10 ans : c'est la première approche avant de passer au ski nautique ou au wakeboard classique. L'âge minimum exact au sein de cette tranche se confirme au 07 69 95 38 31.", answered: true },
+      { question: "Combien de séances faut-il pour tenir debout ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Le matériel est-il fourni ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Comment réserver une session de ski nautique ou de wakeboard ?", answer: "Par téléphone, au 07 69 95 38 31. Donnez votre niveau et l'âge des participants, on vous propose une base et un créneau.", answered: true },
+      { question: "Peut-on offrir une session en cadeau ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
     ],
   },
   {
@@ -137,9 +131,9 @@ export const activites: Activite[] = [
     name: 'Bateau sans permis et balade en bateau',
     image: '/media/act-bateau.webp',
     imageAlt: "Sortie en bateau sans permis au départ des Issambres, mer du golfe",
-    title: "Bateau sans permis Les Issambres | Comptoir La Gaillarde",
-    description: "Louez un bateau sans permis ou partez en balade avec skipper au départ des Issambres et du golfe. Réservez au comptoir de La Gaillarde : bon offrable, non daté.",
-    h1: "Bateau sans permis et balade en bateau aux Issambres — comptoir de La Gaillarde",
+    title: "Bateau sans permis et balade en mer aux Issambres | Var",
+    description: "Louez un bateau sans permis ou partez en balade avec skipper au départ des Issambres et du golfe de Saint-Tropez. Réservez au 07 69 95 38 31.",
+    h1: "Bateau sans permis et balade en bateau aux Issambres",
     contentHtml: `<h2>Deux façons de prendre le large</h2>
 <p>Envie de mer au départ des Issambres et du golfe de Saint-Tropez ? Deux formules simples.</p>
 <p><strong>Bateau sans permis :</strong> vous pilotez vous-même. Aucun permis n'est requis pour cette catégorie de location. Un briefing vous est donné au départ, puis vous filez sur l'eau à votre rythme.</p>
@@ -153,20 +147,19 @@ export const activites: Activite[] = [
 </ul>
 
 <h2>Comment réserver</h2>
-<p>Tout se passe au comptoir de La Gaillarde, sur la plage aux Issambres. C'est le point unique du réseau nautique de l'Est-Var, d'Agay à Pampelonne.</p>
-<p>Passez au comptoir, choisissez votre formule, payez sur place. Aucune réservation en ligne, aucun compte à créer : tout se règle au comptoir, de vive voix.</p>
-<p>Vous recevez un bon et une facture. Le bon n'est pas daté à l'heure près : vous choisissez votre moment plus tard, directement sur la base qui opère l'activité. Et <strong>le bon est offrable</strong> — parfait comme cadeau.</p>
+<p>Appelez le <strong>07 69 95 38 31</strong> et choisissez votre formule : vous pilotez, ou un skipper vous emmène. On vous indique le départ et les créneaux.</p>
+<p>Le bon est <strong>offrable</strong> et n'a pas de date imposée : parfait comme cadeau.</p>
 
-<h2>Où se trouve le comptoir</h2>
-<p>Le comptoir est installé sur la plage de la Base de La Gaillarde, aux Issambres, dans le Var. Une question avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>
-<p>Âge minimum pour piloter, zone de navigation autorisée, carburant, durée : ces détails se confirment au comptoir, selon la formule choisie.</p>`,
+<h2>D'où part-on ?</h2>
+<p>Les bateaux partent de la mer, notamment du côté du port des Issambres. Le lieu exact du rendez-vous vous est donné à la réservation.</p>
+<p>Âge minimum pour piloter, zone de navigation autorisée, carburant, durée : ces détails se confirment au même appel, selon la formule choisie.</p>`,
     faq: [
       { question: "Faut-il un permis pour la location de bateau sans permis ?", answer: "Non. Pour cette catégorie de location, aucun permis n'est requis. Vous pilotez vous-même après un briefing donné au départ.", answered: true },
       { question: "Quelle est la différence entre le bateau sans permis et la balade avec skipper ?", answer: "Avec le bateau sans permis, vous pilotez vous-même. Avec la balade encadrée, un skipper tient la barre et vous êtes passager.", answered: true },
-      { question: "Combien de personnes peuvent monter à bord de la balade avec skipper ?", answer: "Le nombre de places dépend du bateau utilisé ce jour-là. Confirmez la capacité au comptoir de La Gaillarde avant de réserver : 07 69 95 38 31.", answered: false },
-      { question: "Où réserver un bateau sans permis aux Issambres ?", answer: "Au comptoir de La Gaillarde, sur la plage, aux Issambres. Vous réservez et payez sur place, puis vous repartez avec un bon et une facture. Il n'y a pas de réservation en ligne.", answered: true },
-      { question: "Le bon peut-il être offert en cadeau ?", answer: "Oui. Le bon est offrable et n'est pas daté à l'heure près : la personne choisit son moment plus tard, sur la base qui opère l'activité.", answered: true },
-      { question: "Quel est l'âge minimum pour piloter et quelle est la zone de navigation ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Combien de personnes peuvent monter à bord de la balade avec skipper ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Comment réserver un bateau sans permis aux Issambres ?", answer: "Par téléphone, au 07 69 95 38 31. On vous indique les créneaux, le lieu de départ et ce qu'il faut savoir avant de prendre la barre.", answered: true },
+      { question: "Peut-on offrir une sortie en bateau ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
+      { question: "Quel est l'âge minimum pour piloter et quelle est la zone de navigation ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
     ],
   },
   {
@@ -174,57 +167,53 @@ export const activites: Activite[] = [
     name: 'Bouées tractées',
     image: '/media/act-bouees.webp',
     imageAlt: "Bouée tractée derrière un bateau dans l'Est-Var, face au massif de l'Estérel",
-    title: "Bouée tractée Est-Var — comptoir de La Gaillarde",
-    description: "Bouée tractée en mer dans l'Est-Var : version douce ou sportive. Réservez au comptoir de La Gaillarde, aux Issambres : bon offrable, non daté.",
-    h1: "Bouée tractée en mer dans l'Est-Var — réservation au comptoir de La Gaillarde",
+    title: "Bouée tractée en mer dans l'Est-Var, douce ou sportive",
+    description: "Bouée tractée en mer entre Agay et le golfe de Saint-Tropez : version douce avec les enfants ou sportive entre amis. Réservez au 07 69 95 38 31.",
+    h1: "Bouée tractée en mer dans l'Est-Var",
     contentHtml: `<h2>La bouée tractée, c'est quoi ?</h2>
 <p>Une bouée gonflable tirée derrière un bateau. Vous vous accrochez, le bateau accélère, la bouée glisse et rebondit sur l'eau. Sensations garanties, du grand classique de la plage.</p>
 <p>Vous choisissez le rythme. En <strong>version douce</strong>, le bateau roule tranquille : c'est calme et adapté aux enfants. En <strong>version plus sportive</strong>, ça envoie : virages, vitesse et éclaboussures.</p>
 
 <h2>Pour qui ?</h2>
 <p>Pour à peu près tout le monde. Les familles qui veulent une première montée en douceur. Les groupes d'amis qui cherchent l'adrénaline. Vous montez, on adapte l'allure à vos envies.</p>
-<p>L'âge minimum et le nombre de personnes par bouée se confirment sur place, selon le modèle. Un doute avant de venir ? Appelez le comptoir au <strong>07 69 95 38 31</strong>.</p>
+<p>L'âge minimum et le nombre de personnes par bouée dépendent du modèle. Un doute avant de venir ? Appelez le <strong>07 69 95 38 31</strong>.</p>
 
 <h2>Où pratiquer dans l'Est-Var ?</h2>
 <p>La bouée tractée est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Selon la journée et la météo, on vous oriente vers la base la plus adaptée : Saint-Raphaël, Agay, Les Issambres, Sainte-Maxime, ou plus loin vers Ramatuelle.</p>
-<p>Vous réservez à un seul endroit. L'activité, elle, se vit sur la base qui l'opère.</p>
+<p>Un seul numéro répond pour toutes ces bases.</p>
 
 <h2>Comment réserver</h2>
-<p>Tout passe par <strong>le comptoir de La Gaillarde</strong>, sur la plage des Issambres. C'est le point unique pour réserver et payer toutes les activités du réseau.</p>
-<p>Le principe est simple :</p>
+<p>Appelez le <strong>07 69 95 38 31</strong>. Le principe est simple :</p>
 <ul>
-<li>Vous passez au comptoir, en maillot, sans rendez-vous.</li>
-<li>Vous choisissez dans <strong>tout le catalogue</strong> et vous réglez sur place.</li>
-<li>On vous remet un <strong>bon</strong> et une facture.</li>
-<li>Le bon n'est pas daté à l'heure près : vous l'utilisez plus tard, quand ça vous arrange, sur la base qui opère l'activité.</li>
+<li>Vous dites combien vous êtes et l'âge des enfants.</li>
+<li>On vous propose l'allure, la base et le créneau.</li>
+<li>Vous pouvez ajouter une autre activité au même appel.</li>
 </ul>
-<p>Il n'y a <strong>aucune réservation en ligne</strong>. Le contact humain au comptoir, c'est ce qui vous garantit le bon conseil.</p>
 
 <h2>Un bon à offrir</h2>
-<p>Le bon est <strong>offrable</strong>. C'est une belle idée cadeau : une montée en bouée tractée à faire quand la personne le souhaite, sans contrainte d'horaire. Passez au comptoir pour le prendre.</p>
-
-<h2>Où nous trouver</h2>
-<p>Comptoir de la Base de La Gaillarde, sur la plage des Issambres, dans l'Est-Var. Une question sur la bouée tractée, un modèle précis, ou une réservation ? Un seul numéro : <strong>07 69 95 38 31</strong>.</p>`,
+<p>Le bon est <strong>offrable</strong>. C'est une belle idée cadeau : une montée en bouée tractée à faire quand la personne le souhaite, sans date imposée.</p>`,
     faq: [
-      { question: "Où réserve-t-on la bouée tractée ?", answer: "Au comptoir de la Base de La Gaillarde, sur la plage des Issambres. C'est le point unique du réseau : vous réservez et payez sur place, et vous repartez avec un bon à utiliser plus tard sur la base qui opère l'activité.", answered: true },
-      { question: "Peut-on régler plusieurs activités en même temps ?", answer: "Oui. En un seul passage au comptoir de La Gaillarde, vous réglez plusieurs activités pour plusieurs personnes. Il n'y a pas de réservation en ligne.", answered: true },
-      { question: "La bouée tractée est-elle adaptée aux enfants ?", answer: "Il existe une version douce, au rythme calme, adaptée aux enfants, et une version plus sportive. L'âge minimum se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Combien de personnes peuvent monter sur une bouée ?", answer: "Cela dépend du modèle de bouée. Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Peut-on offrir la bouée tractée en cadeau ?", answer: "Oui. Le bon remis au comptoir est offrable et n'est pas daté à l'heure près : la personne l'utilise quand elle le souhaite, sur la base qui opère l'activité.", answered: true },
-      { question: "Sur quelles bases pratique-t-on la bouée tractée ?", answer: "Elle est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Le comptoir de La Gaillarde vous oriente vers la base adaptée le jour même : appelez le 07 69 95 38 31.", answered: true },
+      { question: "Comment réserver la bouée tractée ?", answer: "Par téléphone, au 07 69 95 38 31. On vous propose une base, un créneau et l'allure qui convient à votre groupe.", answered: true },
+      { question: "Peut-on prévoir plusieurs activités en même temps ?", answer: "Oui. Un seul appel suffit pour prévoir plusieurs activités du réseau, pour plusieurs personnes.", answered: true },
+      { question: "La bouée tractée est-elle adaptée aux enfants ?", answer: "Il existe une version douce, au rythme calme, adaptée aux enfants, et une version plus sportive. L'âge minimum se confirme au 07 69 95 38 31.", answered: true },
+      { question: "Combien de personnes peuvent monter sur une bouée ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Peut-on offrir la bouée tractée en cadeau ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
+      { question: "Sur quelles bases pratique-t-on la bouée tractée ?", answer: "Elle est proposée sur plusieurs bases en mer du réseau, entre Agay et le golfe de Saint-Tropez. Au 07 69 95 38 31, on vous oriente vers la base adaptée le jour même.", answered: true },
     ],
   },
   {
     slug: 'kayak-paddle-pedalo',
     name: 'Kayak, paddle et pédalo',
     image: '/media/act-paddle.webp',
-    imageAlt: "Cours de paddle au coucher du soleil sur la plage de La Gaillarde, aux Issambres",
-    title: "Kayak, paddle, pédalo aux Issambres | Plage de La Gaillarde",
-    description: "Louez kayak, paddle, paddle géant et pédalo sur la plage de La Gaillarde aux Issambres. Réservation au comptoir, départ direct de la plage.",
-    h1: "Kayak, paddle et pédalo sur la plage de La Gaillarde (Les Issambres) — réservation au comptoir",
-    contentHtml: `<h2>Kayak, paddle et pédalo au départ direct de la plage</h2>
-<p>Envie de partir sur l'eau, à votre rythme, sans moniteur ? La plage de la Base de La Gaillarde, aux Issambres, propose la location de tout le matériel en accès libre. Vous partez en autonomie, vous ramez, vous pédalez, vous rentrez quand vous voulez.</p>
-<p>Au départ direct de la plage, vous trouvez :</p>
+    imageAlt: "Cours de paddle au coucher du soleil, aux Issambres",
+    title: "Kayak, paddle, pédalo : lac de l'Aréna et Les Issambres",
+    description: "Louez kayak, paddle ou pédalo au lac de l'Aréna, à Roquebrune-sur-Argens, ou en mer aux Issambres. Départ du bord, sans moniteur. Tél. 07 69 95 38 31.",
+    h1: "Kayak, paddle et pédalo au lac de l'Aréna et aux Issambres",
+    contentHtml: `<h2>Sur le lac ou en mer, au départ du bord</h2>
+<p>Envie de partir sur l'eau, à votre rythme, sans moniteur ? Vous avez le choix entre l'eau douce et la mer. Vous partez en autonomie, vous ramez, vous pédalez.</p>
+<h3>Au lac de l'Aréna</h3>
+<p>À Roquebrune-sur-Argens, le lac propose <strong>pédalos</strong>, <strong>kayaks</strong> et <strong>paddles</strong>, juste à côté du parc aquatique géant. Le parking est gratuit et la restauration est sur place.</p>
+<h3>En mer, aux Issambres</h3>
 <ul>
 <li><strong>Pédalos</strong> pour une sortie tranquille en famille ou à deux.</li>
 <li><strong>Kayaks</strong> pour longer la côte à votre rythme.</li>
@@ -232,29 +221,21 @@ export const activites: Activite[] = [
 <li><strong>Trottinettes des mers et paddles électriques</strong> pour glisser sans effort.</li>
 <li><strong>Scooter sous-marin</strong> pour explorer sous la surface.</li>
 </ul>
+<p>À Pampelonne, sur la commune de Ramatuelle, une autre base du réseau propose aussi le paddle et le kayak.</p>
 
-<h2>Comment réserver : le comptoir de La Gaillarde</h2>
-<p>Tout se réserve et se paie <strong>sur place, au comptoir de La Gaillarde</strong>. Il n'y a pas de réservation en ligne. Vous venez, vous choisissez votre activité, vous payez au comptoir.</p>
-<p>Le comptoir est le point unique du réseau : c'est ici que vous réservez aussi les autres activités nautiques et de loisirs de l'Est-Var, d'Agay à Pampelonne, en passant par Saint-Raphaël, Fréjus, Roquebrune-sur-Argens, Sainte-Maxime et le golfe de Saint-Tropez.</p>
+<h2>Comment réserver</h2>
+<p>Appelez le <strong>07 69 95 38 31</strong>. On vous dit ce qui est disponible, au lac comme en mer, et on répond à vos questions sur la durée et l'âge des enfants.</p>
+<p>Vous voulez faire plaisir ? Le bon est <strong>offrable</strong> et n'a pas de date imposée.</p>
 
-<h2>Un bon simple, sans date imposée</h2>
-<p>Vous repartez avec un <strong>bon</strong> et une <strong>facture</strong>. Le bon n'est pas daté à l'heure près : vous l'utilisez plus tard, quand vous êtes prêt, sur la base qui opère l'activité.</p>
-
-<h3>Un bon qui s'offre</h3>
-<p>Le bon est <strong>offrable</strong>. C'est une idée de cadeau simple pour une sortie kayak, paddle ou pédalo : vous réservez au comptoir, la personne profite de l'activité quand elle veut.</p>
-
-<h2>Sur place, à votre rythme</h2>
-<p>Toutes ces locations sont des <strong>sorties libres, en autonomie</strong>. Vous gérez votre temps sur l'eau et votre parcours. Pour préparer votre venue, l'équipe du comptoir répond à toutes vos questions au <strong>07 69 95 38 31</strong>.</p>
-
-<h2>Où ça se passe</h2>
-<p>Sur la <strong>plage de la Base de La Gaillarde, aux Issambres</strong> (Var). C'est le point de départ direct pour le kayak, le paddle et le pédalo, et le comptoir unique pour réserver tout le réseau nautique de l'Est-Var.</p>`,
+<h2>Lac ou mer, comment choisir ?</h2>
+<p>Au lac, vous combinez la location avec le parc aquatique, sur une journée complète. En mer, vous longez les criques des Issambres et vous avez plus de choix de matériel. Dans les deux cas, ce sont des <strong>sorties libres, en autonomie</strong>.</p>`,
     faq: [
-      { question: "Où louer un kayak, un paddle ou un pédalo aux Issambres ?", answer: "Directement sur la plage de la Base de La Gaillarde, aux Issambres. Le matériel part directement de la plage et se réserve au comptoir sur place.", answered: true },
-      { question: "Faut-il un moniteur pour partir en kayak ou en paddle ?", answer: "Non. Ces locations sont des sorties libres, en autonomie : vous partez de la plage de La Gaillarde et vous gérez votre parcours à votre rythme.", answered: true },
-      { question: "Peut-on réserver en ligne ?", answer: "Non. La réservation et le paiement se font uniquement sur place, au comptoir de La Gaillarde. Vous repartez avec un bon et une facture.", answered: true },
-      { question: "Le bon peut-il être offert ?", answer: "Oui. Le bon est offrable et n'est pas daté à l'heure près : la personne l'utilise plus tard, sur la base qui opère l'activité.", answered: true },
-      { question: "Faut-il savoir nager et y a-t-il un âge minimum ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
-      { question: "Combien de temps dure une location ?", answer: "Cette information se confirme au comptoir de La Gaillarde : appelez le 07 69 95 38 31.", answered: false },
+      { question: "Où louer un kayak, un paddle ou un pédalo dans l'Est-Var ?", answer: "Au lac de l'Aréna, à Roquebrune-sur-Argens, et en mer aux Issambres. À Pampelonne, une base du réseau propose aussi le paddle et le kayak.", answered: true },
+      { question: "Faut-il un moniteur pour partir en kayak ou en paddle ?", answer: "Non. Ces locations sont des sorties libres, en autonomie : vous partez du bord et vous gérez votre parcours à votre rythme.", answered: true },
+      { question: "Comment réserver un kayak, un paddle ou un pédalo ?", answer: "Par téléphone, au 07 69 95 38 31. On vous dit ce qui est disponible, au lac de l'Aréna comme en mer.", answered: true },
+      { question: "Peut-on offrir une location ?", answer: "Oui. Le bon est offrable et n'a pas de date imposée : la personne choisit son moment, puis l'utilise sur la base qui opère l'activité. Demandez-le au 07 69 95 38 31.", answered: true },
+      { question: "Faut-il savoir nager et y a-t-il un âge minimum ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
+      { question: "Combien de temps dure une location ?", answer: "Cette information se confirme par téléphone, au 07 69 95 38 31.", answered: false },
     ],
   },
 ];

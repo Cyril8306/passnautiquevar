@@ -2,8 +2,8 @@
 // En-tête vidéo commun à toutes les pages intérieures : fil, H1, réponse directe, deux boutons.
 import Vid from './Vid.astro';
 import { site } from '../data/site';
-interface Props { clip: string; alt: string; h1: string; bref: string; slogan?: string; fil?: [string, string][]; large?: boolean; action?: [string, string]; }
-const { clip, alt, h1, bref, slogan, fil = [], large = false, action } = Astro.props;
+interface Props { clip: string; alt: string; h1: string; bref: string; slogan?: string; fil?: [string, string][]; large?: boolean; action?: [string, string]; lac?: boolean; }
+const { clip, alt, h1, bref, slogan, fil = [], large = false, action, lac = false } = Astro.props;
 ---
 <section class="fiche">
   <Vid n={clip} alt={alt} large={large} eager />
@@ -15,7 +15,8 @@ const { clip, alt, h1, bref, slogan, fil = [], large = false, action } = Astro.p
     <p class="act">
       {action && <a class="bt soleil" href={action[1]}>{action[0]}</a>}
       <a class={`bt ${action ? 'verre' : 'soleil'}`} href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a>
-      {!action && <a class="bt verre" href={site.mapsUrl} target="_blank" rel="noopener">Venir au comptoir</a>}
+      {site.regiondo && !action && <a class="bt verre" href={site.regiondo} target="_blank" rel="sponsored noopener">Réserver en ligne</a>}
+      {!action && (lac ? <a class="bt verre" href={site.mapsUrl} target="_blank" rel="noopener">Ouvrir l'itinéraire</a> : !site.regiondo && <button type="button" class="bt verre" data-causer-ouvre>Poser une question</button>)}
     </p>
     <p class="preuve"><button type="button" data-fige>Figer les vidéos</button></p>
   </div>

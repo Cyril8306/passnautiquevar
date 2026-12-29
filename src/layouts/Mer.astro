@@ -46,7 +46,8 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
           <a href="/nous-trouver/">Nous trouver</a>
           <a href="/qui-sommes-nous/">Qui sommes-nous</a>
         </nav>
-        <p>{site.place}, {site.town} ({site.postal}), {site.region}.<br />{site.hoursHuman}. <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
+        <p>{site.place}, {site.street}, {site.postal} {site.town}.<br />{site.hoursHuman}. <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
+        {site.regiondo && <p>Les boutons « Réserver en ligne » mènent à Regiondo. Ce sont des liens partenaires, qui peuvent nous rapporter une commission.</p>}
       </div>
     </footer>
     <Assistant />

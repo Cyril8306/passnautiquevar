@@ -2,13 +2,13 @@
 import Mer from '../layouts/Mer.astro';
 import Entete from '../components/Entete.astro';
 import { site } from '../data/site';
-import faqData from '../data/faq.json';
+import { faq as faqData } from '../data/faq';
 
 const title = 'Questions fréquentes : activités nautiques et parc | Var';
 const description =
   "Réservation, bon à offrir, parc aquatique, parachute, bateau sans permis : les réponses aux questions sur les activités nautiques entre Agay et Pampelonne.";
 
-// FAQPage JSON-LD : UNIQUEMENT les réponses réellement rédigées (les autres renvoient au comptoir).
+// FAQPage JSON-LD : UNIQUEMENT les réponses réellement rédigées (les autres renvoient au téléphone).
 const answered = faqData.sections.flatMap((s) => s.items).filter((it) => it.status === 'answered');
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -31,8 +31,8 @@ const schema = [faqSchema, breadcrumb];
 const ancre = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Mer title={title} description={description} path="/faq/" schema={schema}>
-  <Entete clip="plage" alt="Eau claire devant la plage de La Gaillarde, aux Issambres" h1="Questions fréquentes sur les activités nautiques de l'Est-Var"
-    bref="Réservation, bon, âges, parc aquatique, bateau : les réponses de la base de La Gaillarde, aux Issambres. Votre question n'est pas ici ? Appelez, on vous répond." />
+  <Entete clip="jeux" alt="Structures gonflables du parc aquatique du lac de l'Aréna" h1="Questions fréquentes sur les activités nautiques de l'Est-Var"
+    bref="Réservation, bon à offrir, âges, parc aquatique du lac de l'Aréna, bateau : les réponses aux questions les plus courantes. Votre question n'est pas ici ? Appelez, on vous répond." />
   <section class="blanc">
     <div class="large">
       <nav class="liens sommaire" aria-label="Sujets">{faqData.sections.map((s) => <a href={`#${ancre(s.title)}`}>{s.title}</a>)}</nav>

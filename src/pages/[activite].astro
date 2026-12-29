@@ -57,7 +57,7 @@ const schema = [
 ];
 ---
 <Mer title={a.title} description={a.description} path={`/${a.slug}/`} schema={schema} image={`/media/v/${m.clip}.webp`}>
-  <Entete clip={m.clip} alt={m.alt} h1={m.h1} bref={m.bref} fil={[['Activités', '/#activites']]} />
+  <Entete clip={m.clip} alt={m.alt} h1={m.h1} bref={m.bref} lac={a.slug === 'parc-aquatique-arena'} fil={[['Activités', '/#activites']]} />
   <section class="reperes" aria-label="Repères"><dl class="large">{m.reperes.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
   <section class="blanc"><div class="large texte" set:html={a.contentHtml}></div></section>
   <Questions faq={a.faq} />

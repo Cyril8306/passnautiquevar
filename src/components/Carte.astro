@@ -17,10 +17,9 @@ const lieux = [
     const v = villes.find((x) => x.slug === s)!;
     return { id: s, nom: v.name, court: s === 'ramatuelle-pampelonne' ? 'Pampelonne' : s === 'roquebrune-sur-argens' ? 'Roquebrune' : v.name, xy: pts[s === 'ramatuelle-pampelonne' ? 'pampelonne' : s], href: `/activites-nautiques/${s}/`, clip: v.clip, alt: v.clipAlt, texte: v.reperes.slice(0, 2).map(([a, b]) => `${a}\u00a0: ${b.charAt(0).toLowerCase()}${b.slice(1)}.`), autour: `Dans le réseau, depuis ${v.name} :`, actes: v.phares.map(act).map((a) => (a.h === '/parc-aquatique-arena/' && s !== 'roquebrune-sur-argens' ? { ...a, t: `${a.t} (à Roquebrune)` } : a)), lien: `Tout voir : ${v.name}`, fort: false };
   }),
-  { id: 'comptoir', nom: 'Le comptoir de La Gaillarde', court: 'Le comptoir', xy: pts.comptoir, href: '/nous-trouver/', clip: 'plage', alt: 'Eau claire devant la plage de La Gaillarde, aux Issambres', texte: ['Vous réservez et vous réglez ici, pour les 10 bases du réseau.', `${site.hoursHuman}.`], autour: 'Sur la plage :', actes: [act('kayak-paddle-pedalo')], lien: 'Venir au comptoir', fort: true },
-  { id: 'lac', nom: "Le lac de l'Aréna", court: "Lac de l'Aréna", xy: pts.lac, href: '/parc-aquatique-arena/', clip: 'parc', alt: "Parc aquatique géant du lac de l'Aréna vu du ciel", texte: ['Parc aquatique géant dès 2 ans, tour de saut de 12 m dès 8 ans.', 'Très grand parking gratuit, restaurant, snack et îlot bar.'], autour: 'Sur place :', actes: [act('parc-aquatique-arena')], lien: 'Voir le parc aquatique', fort: true },
+  { id: 'lac', nom: "Le lac de l'Aréna", court: "Lac de l'Aréna", xy: pts.lac, href: '/parc-aquatique-arena/', clip: 'parc', alt: "Parc aquatique géant du lac de l'Aréna vu du ciel", texte: ['Parc aquatique géant dès 2 ans, tour de saut de 12 m dès 8 ans.', `${site.street}, ${site.town}. ${site.hoursHuman}.`, 'Très grand parking gratuit, restaurant, snack et îlot bar.'], autour: 'Sur place :', actes: [act('parc-aquatique-arena')], lien: 'Voir le parc aquatique', fort: true },
 ];
-const depart = lieux.find((l) => l.id === (ici ?? 'comptoir'))!;
+const depart = lieux.find((l) => l.id === (ici ?? 'lac'))!;
 const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, clip, alt, texte, autour, actes, lien }) => [id, { nom, href, clip, alt, texte, autour, actes, lien }]))).replace(/</g, '\\u003c');
 ---
 <section class="cote" aria-labelledby="carte-t">
@@ -82,7 +81,7 @@ const donnees = JSON.stringify(Object.fromEntries(lieux.map(({ id, nom, href, cl
       s('[data-l-actes]').replaceChildren(...l.actes.map((a: any) => Object.assign(document.createElement('a'), { href: a.h, textContent: a.t })));
       const b = s<HTMLAnchorElement>('[data-l-lien]'); b.href = l.href; b.textContent = l.lien; b.hidden = b.pathname === location.pathname;
     };
-    montre(c.querySelector<HTMLElement>('[aria-current]')?.dataset.lieu ?? 'comptoir');
+    montre(c.querySelector<HTMLElement>('[aria-current]')?.dataset.lieu ?? 'lac');
     c.querySelectorAll<HTMLAnchorElement>('[data-lieu]').forEach((a) => a.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault(); montre(a.dataset.lieu!);

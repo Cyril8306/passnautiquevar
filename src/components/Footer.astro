@@ -12,12 +12,11 @@ import { site } from '../data/site';
       <a href="/nous-trouver/">Nous trouver</a>
       <a href="/qui-sommes-nous/">Qui sommes-nous</a>
     </nav>
-    <p>{site.place} — {site.town} ({site.postal}), {site.region}.</p>
+    <p>{site.place}, {site.street}, {site.town} ({site.postal}), {site.region}.</p>
     <p>Téléphone : <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
     <p>{site.hoursHuman}.</p>
     <p class="note">
-      Réservation et paiement au comptoir · Bon valable sur
-      les 10 bases du réseau
+      Réservation au {site.phone} pour les 10 bases du réseau
     </p>
   </div>
 </footer>
