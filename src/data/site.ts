@@ -12,7 +12,7 @@ export const site = {
   // Contact
   phone: '07 69 95 38 31',
   phoneIntl: '+33769953831',
-  email: 'contact@passnautiquevar.fr', // reçoit les demandes de devis
+  email: 'cyril@passnautiquevar.fr', // reçoit les demandes de devis
 
   // Réservation en ligne : coller ici le lien d'affiliation Regiondo de Cyril.
   // Vide = aucun bouton ni texte « en ligne » sur le site. Rempli = ils apparaissent partout, avec la mention du lien partenaire.

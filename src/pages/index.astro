@@ -5,6 +5,7 @@ import { mer } from '../data/mer';
 import { site, areaServed } from '../data/site';
 import Carte from '../components/Carte.astro';
 import Icone from '../components/Icone.astro';
+import Visio from '../components/Visio.astro';
 import Avis from '../components/Avis.astro';
 import Securite from '../components/Securite.astro';
 import ProgrammeGroupe from '../components/ProgrammeGroupe.astro';
@@ -84,16 +85,39 @@ schema.push({
   name: "Activités nautiques dans l'Est-Var",
   itemListElement: mer.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.carte, url: `${site.domain}/${m.slug}/` })),
 } as any);
+
+// Mosaïque de l'accueil et lecteur plein écran : `v` est la grande vidéo.
+const activites = [
+  { v: 'xl/glisse', m: mer[0], p: 'Toboggans géants, parcours gonflables, tour de 12 m et espace pour les 2 à 8 ans.', c: 'toboggan', a: 'Descente du toboggan géant du lac de l\'Aréna, puis survol du parc aquatique', o: '50% 25%' },
+  { v: 'parachute', m: mer[1], p: 'Le golfe vu d\'en haut.', o: '50% 58%' },
+  { v: 'xl/bouee', m: mer[4], p: 'Douce ou sportive.' },
+  { v: 'xl/ski', m: mer[2], p: 'Avec un baby-ski pour les petits.' },
+  { v: 'esterel', m: mer[3], p: 'Face à l\'Estérel, sans permis.', c: 'agay', a: 'Bateau sans permis devant les roches rouges de l\'Estérel, à Agay', o: '50% 50%' },
+  { v: 'xl/pedalo', m: mer[5], p: 'Le toboggan embarqué, au lac ou en mer.', t: 'Pédalo à toboggan', o: '50% 62%' },
+  { v: 'xl/paddle', m: mer[5], p: 'Départ direct du sable.', c: 'paddle', a: 'Paddle électrique sur une eau claire, en gilet de sauvetage', t: 'Paddle, kayak, trottinette' },
+  { v: 'scooter', m: mer[5], p: 'Vous volez sous la surface.', c: 'scooter', a: 'Plongeuse tractée par un scooter sous-marin dans une eau bleue', t: 'Scooter sous-marin' },
+];
+const films = activites.map((x) => ({ v: x.v, t: x.t ?? x.m.carte, p: x.p, h: `/${x.m.slug}/`, paysage: x.v === 'esterel' }));
+films.splice(1, 0, { v: 'xl/tyro', t: 'Tyrolienne', p: 'Le lac défile sous vos pieds.', h: '/parc-aquatique-arena/', paysage: false });
+const trio = [
+  { v: 'xl/survol', t: 'Le parc', o: 'xl/glisse' },
+  { v: 'xl/glisse', t: 'Les toboggans', o: 'xl/glisse' },
+  { v: 'xl/tyro', t: 'La tyrolienne', o: 'xl/tyro' },
+];
 ---
 <Mer title={title} description={description} path="/" schema={schema} image="/media/lac/lac-1200.webp">
-  <section class="ouv">
-    <div class="ouv-g">
+  <section class="ouv" data-ouv>
       <div class="dit">
+        <div class="dit-a">
         <h1>
           <span class="cle">Activités nautiques et parc aquatique dans le Var</span>{" "}
           <span>De <b>2</b> à <b>99</b> ans.</span>{" "}
           <span>De <b>1</b> à <b>1&nbsp;500</b> personnes.</span>
         </h1>
+        <div class="rep" aria-live="polite"><b data-rt>Tout le monde à l'eau, à tour de rôle.</b><p data-rp>Les activités tournent par petits groupes, pour éviter l'attente.</p></div>
+        <p class="pk"><i aria-hidden="true">P</i><span><b>Grand parking gratuit</b> pour voitures et bus</span></p>
+        </div>
+        <div class="dit-b">
         <div class="jeu">
           <label for="nb"><span>Vous serez combien&nbsp;?</span><output for="nb" data-nbo>300</output></label>
           <input id="nb" type="range" min="0" max="18" value="14" autocomplete="off" />
@@ -101,19 +125,28 @@ schema.push({
             <button type="button" data-i="3">Famille</button><button type="button" data-i="11">Un bus</button><button type="button" data-i="12">Une colonie</button><button type="button" data-i="18">Tout le lac</button>
           </div>
         </div>
-        <div class="rep" aria-live="polite"><b data-rt>Tout le monde à l'eau, à tour de rôle.</b><p data-rp>Les activités tournent par petits groupes, pour éviter l'attente.</p></div>
         <div class="act"><a class="bt soleil" data-ca href="#programme">Préparer mon devis</a><a class="bt ligne-b" data-cb href={`tel:${site.phoneIntl}`}>Appeler</a></div>
-        <p class="pk"><i aria-hidden="true">P</i><span><b>Grand parking gratuit</b> pour voitures et bus</span></p>
+        </div>
       </div>
-      <div class="vue" data-lac>
-        <img src="/media/lac/lac-1200.webp" srcset="/media/lac/lac-800.webp 800w, /media/lac/lac-1200.webp 1200w, /media/lac/lac-2048.webp 2048w" sizes="(max-width: 860px) 100vw, 58vw" width="2048" height="1535" fetchpriority="high" alt="Parc aquatique géant du lac de l'Aréna vu du ciel : la maxi tour à toboggans à gauche, les parcours gonflables au centre, la plage devant" />
+      <div class="vue">
+        <div class="plan" data-lac>
+        <img src="/media/lac/lac-1200.webp" srcset="/media/lac/lac-800.webp 800w, /media/lac/lac-1200.webp 1200w, /media/lac/lac-2048.webp 2048w" sizes="(max-width: 860px) 100vw, 100vw" width="2048" height="1535" fetchpriority="high" alt="Parc aquatique géant du lac de l'Aréna vu du ciel : la maxi tour à toboggans à gauche, les parcours gonflables au centre, la plage devant" />
         <canvas aria-hidden="true"></canvas>
         <span class="pt" style="left:18.5%;top:25%">X-Treme Tower</span>
         <span class="pt" style="left:49%;top:max(4.5%,20px)">Pédalos</span>
         <span class="pt pt-s">Surveillance</span>
         <p class="leg">Capacité d'accueil : 1&nbsp;500 personnes</p>
+        </div>
+        <span class="onde" aria-hidden="true"></span>
+        <div class="trio" data-trio hidden>
+          {trio.map((x) => <button type="button" class="volet" data-visio={x.o} aria-label={`Voir en vidéo : ${x.t}`}><Vid n={x.v} alt="" xl /><b>{x.t}</b></button>)}
+          <div class="fin">
+            <p>À vous de plonger.</p>
+            <div class="act"><button type="button" class="bt soleil" data-visio="xl/glisse">Voir les activités en vidéo</button><a class="bt ligne-b" href="#programme">Préparer mon devis</a></div>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="course" aria-hidden="true"></div>
   </section>
 
   <section class="faits" aria-label="En bref"><div class="large">
@@ -130,18 +163,10 @@ schema.push({
         <p>Pass Nautique Var réunit les activités de 10 bases nautiques, d'Agay à Pampelonne, sur le lac et en mer. La base principale est le lac de l'Aréna, à Roquebrune-sur-Argens. Un seul numéro pour tout réserver, et des bons sans date imposée à offrir. <button type="button" class="fige" data-fige>Figer les vidéos</button></p>
       </div>
       <div class="tuiles mos">
-        {[
-          { m: mer[0], p: 'Toboggans géants, parcours gonflables, tour de 12 m et espace pour les 2 à 8 ans.', c: 'toboggan', a: 'Descente du toboggan géant du lac de l\'Aréna, puis survol du parc aquatique', o: '50% 25%' },
-          { m: mer[1], p: 'Le golfe vu d\'en haut.', o: '50% 58%' },
-          { m: mer[4], p: 'Douce ou sportive.' },
-          { m: mer[2], p: 'Avec un baby-ski pour les petits.' },
-          { m: mer[3], p: 'Face à l\'Estérel, sans permis.', c: 'agay', a: 'Bateau sans permis devant les roches rouges de l\'Estérel, à Agay', o: '50% 50%' },
-          { m: mer[5], p: 'Le toboggan embarqué, au lac ou en mer.', t: 'Pédalo à toboggan', o: '50% 50%' },
-          { m: mer[5], p: 'Départ direct du sable.', c: 'paddle', a: 'Paddle électrique sur une eau claire, en gilet de sauvetage', t: 'Paddle, kayak, trottinette' },
-          { m: mer[5], p: 'Vous volez sous la surface.', c: 'scooter', a: 'Plongeuse tractée par un scooter sous-marin dans une eau bleue', t: 'Scooter sous-marin' },
-        ].map((x) => (
-          <a class="tuile" href={`/${x.m.slug}/`} style={x.o && `--o:${x.o}`}>
+        {activites.map((x) => (
+          <a class="tuile" href={`/${x.m.slug}/`} data-visio={x.v} style={x.o && `--o:${x.o}`}>
             <Vid n={x.c ?? x.m.clip} alt={x.a ?? x.m.alt} />
+            <svg class="lire" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
             <span class="tuile-t"><h3>{x.t ?? x.m.carte}</h3><span>{x.p}</span></span>
           </a>
         ))}
@@ -204,6 +229,7 @@ schema.push({
       </div>
     </div>
   </section>
+  <Visio films={films} />
   <nav class="bas" aria-label="Contact rapide"><a class="bt ligne-b" href={`tel:${site.phoneIntl}`}>Appeler</a><a class="bt soleil" href="#programme">Devis groupe</a></nav>
 
   <script>
@@ -228,8 +254,9 @@ schema.push({
     };
     const cadre = () => {
       const w = vue.clientWidth, d = Math.min(devicePixelRatio || 1, 2);
-      cv.width = w * d; cv.height = (w * d * 1535) / 2048;
-      const k = (w * d) / 2048; cx.setTransform(k, 0, 0, k, 0, 0); trace();
+      const l = Math.min(2048, w * d * (calme ? 1 : 1.7));
+      cv.width = l; cv.height = (l * 1535) / 2048;
+      const k = l / 2048; cx.setTransform(k, 0, 0, k, 0, 0); trace();
     };
     const va = () => {
       cancelAnimationFrame(raf);
@@ -253,6 +280,45 @@ schema.push({
     r.addEventListener('input', maj);
     rac.forEach((b) => b.addEventListener('click', () => { r.value = b.dataset.i!; maj(); }));
     maj();
+    // Le plongeon : la page qui défile rapproche la caméra de la tour, puis les vidéos s'ouvrent en rond.
+    if (document.documentElement.classList.contains('plonge')) {
+      const ouv = q('[data-ouv]'), dit = q('.dit'), trio = q('[data-trio]'), onde = q('.onde'), img = vue.querySelector('img')!, reperes = [...vue.querySelectorAll<HTMLElement>('.pt, .leg')];
+      const scene = vue.parentElement!, borne = (x: number) => Math.min(1, Math.max(0, x)), lisse = (x: number) => x * x * (3 - 2 * x);
+      let prevu = 0;
+      const pose = () => {
+        prevu = 0;
+        const y = scrollY, H = scene.clientHeight, W = scene.clientWidth, total = ouv.offsetHeight - H, large = innerWidth > 860;
+        if (y > total + H) return;
+        if (y > 10 && img.sizes !== '2048px') img.sizes = '2048px';
+        const w = vue.offsetWidth, h = vue.offsetHeight, x0 = vue.offsetLeft, y0 = vue.offsetTop;
+        const fin = total - H * .95, t = borne((y - H * .12) / (fin - H * .12));
+        // Arrivée : la tour (15,5 % ; 13 % de la photo) au centre, sans jamais découvrir un bord.
+        const s1 = Math.max((W * 2.3) / w, (H * 1.45) / h);
+        const x1 = Math.min(0, Math.max(W - w * s1, W / 2 - w * s1 * .155)), y1 = Math.min(0, Math.max(H - h * s1, H / 2 - h * s1 * .13));
+        let u = (Math.pow(s1, lisse(t)) - 1) / (s1 - 1);
+        if (!large) {
+          // Téléphone : la photo couvre l'écran au moment où le texte finit de passer.
+          const yr = Math.max(1, dit.offsetTop + dit.offsetHeight - H), uc = borne((H - y0 - h) / (y1 - y0 + h * (s1 - 1)));
+          u = y < yr ? (uc * Math.max(0, y)) / yr : uc + (1 - uc) * lisse(borne((y - yr) / (fin - yr)));
+        }
+        const s = 1 + (s1 - 1) * u;
+        vue.style.transform = u ? `translate(${(x1 - x0) * u}px, ${(y1 - y0) * u}px) scale(${s})` : '';
+        reperes.forEach((e) => (e.style.opacity = String(1 - borne(t * 5))));
+        if (large) { const o = 1 - borne((y - H * .05) / (H * .45)); dit.style.opacity = String(o); dit.inert = o < .1; scene.style.setProperty('--o', String(o)); }
+        else { dit.style.opacity = ''; dit.inert = false; }
+        // Ouverture ronde, depuis la tour.
+        const o = borne((y - (fin - H * .3)) / (H * .7)), cx = x1 + w * s1 * .155, cy = y1 + h * s1 * .13;
+        const vu = t > .25; if (trio.hidden === vu) trio.hidden = !vu;
+        const ray = lisse(o) * Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.02;
+        trio.style.clipPath = o < 1 ? `circle(${ray}px at ${cx}px ${cy}px)` : 'none';
+        trio.style.pointerEvents = o > .9 ? '' : 'none'; trio.inert = o < .9;
+        trio.style.setProperty('--m', String(1 - lisse(o))); trio.classList.toggle('la', o > .8);
+        const px = (k: number) => `${Math.max(0, ray + k)}px`;
+        onde.style.background = o > 0 && o < 1 ? `radial-gradient(circle at ${cx}px ${cy}px, #fff0 ${px(-26)}, #ffffff80 ${px(-2)}, #fff ${px(-1)}, #fff ${px(4)}, #ffffff59 ${px(5)}, #ffffff40 ${px(14)}, #fff0 ${px(52)})` : 'none';
+      };
+      const demande = () => { prevu ||= requestAnimationFrame(pose); };
+      addEventListener('scroll', demande, { passive: true }); addEventListener('resize', demande); pose();
+    }
     // La photo d'abord, la foule ensuite.
     const foule = () => Promise.all([fetch('/media/lac/places.json').then((x) => x.json()), new Promise((ok, ko) => { AT.onload = ok; AT.onerror = ko; AT.src = '/media/lac/perso.webp'; })])
       .then(([p]) => { pts = p; ordre = pts.map((_, i) => i).sort((a, b) => pts[a][1] - pts[b][1]); vu = 0; new ResizeObserver(cadre).observe(vue); va(); }).catch(() => {});

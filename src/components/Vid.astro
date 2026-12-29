@@ -1,8 +1,8 @@
 ---
 // Image indexable + vidéo muette chargée seulement quand elle devient visible (voir Mer.astro).
-interface Props { n: string; alt: string; eager?: boolean; large?: boolean; }
-const { n, alt, eager = false, large = false } = Astro.props;
-const [w, h] = large ? [1280, 716] : [540, 960];
+interface Props { n: string; alt: string; eager?: boolean; large?: boolean; xl?: boolean; }
+const { n, alt, eager = false, large = false, xl = false } = Astro.props;
+const [w, h] = large ? [1280, 716] : xl ? [576, 1024] : [540, 960];
 ---
 <div class="vid">
   <img src={`/media/v/${n}.webp`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />

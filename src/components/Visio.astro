@@ -1,0 +1,67 @@
+---
+// Les activités en vidéo plein écran, une par écran. Rien n'est chargé avant l'ouverture.
+import { site } from '../data/site';
+interface Film { v: string; t: string; p: string; h: string; paysage?: boolean; }
+interface Props { films: Film[]; }
+const { films } = Astro.props;
+---
+<dialog class="visio" aria-label="Les activités en vidéo">
+  <div class="visio-l" data-visio-l tabindex="-1">
+    {films.map((f, i) => (
+      <article class:list={['film', { paysage: f.paysage }]} data-film={f.v} aria-label={`${f.t}, vidéo ${i + 1} sur ${films.length}`}>
+        <img class="flou" data-src={`/media/v/${f.v}.webp`} alt="" />
+        <div class="film-c">
+          <img data-src={`/media/v/${f.v}.webp`} alt="" />
+          <video data-src={`/media/v/${f.v}.mp4`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <div class="film-t">
+            <p class="film-h">{f.t}</p>
+            <p>{f.p}</p>
+            <div class="act"><a class="bt soleil" href={`tel:${site.phoneIntl}`}>Appeler le {site.phone}</a><a class="bt ligne-b" href={f.h}>En savoir plus</a></div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="visio-n" aria-live="polite"><b data-visio-n>1</b> / {films.length}</p>
+  <button type="button" class="rond visio-x" data-visio-x aria-label="Fermer les vidéos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  <div class="visio-f">
+    <button type="button" class="rond" data-visio-d="-1" aria-label="Vidéo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg></button>
+    <button type="button" class="rond" data-visio-d="1" aria-label="Vidéo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button>
+  </div>
+</dialog>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('.visio')!, l = d.querySelector<HTMLElement>('[data-visio-l]')!;
+  const films = [...l.querySelectorAll<HTMLElement>('.film')], num = d.querySelector('[data-visio-n]')!;
+  const fl = [...d.querySelectorAll<HTMLButtonElement>('[data-visio-d]')];
+  let ici = 0;
+  const doux = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth') as ScrollBehavior;
+  const calme = () => document.documentElement.hasAttribute('data-calme');
+  const affiche = (f?: HTMLElement) => f?.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); });
+  const joue = (v: HTMLVideoElement) => { if (!v.src) { v.src = v.dataset.src!; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); } v.muted = true; v.play().catch(() => {}); };
+  const va = (i: number) => {
+    ici = i; num.textContent = String(i + 1);
+    films.forEach((f, k) => { const v = f.querySelector('video')!; if (k === i && !calme()) joue(v); else v.pause(); });
+    [i, i + 1, i - 1].forEach((k) => affiche(films[k]));
+    fl[0].disabled = i === 0; fl[1].disabled = i === films.length - 1;
+  };
+  const io = new IntersectionObserver((es) => { if (d.open) es.forEach((e) => { if (e.isIntersecting) va(films.indexOf(e.target as HTMLElement)); }); }, { root: l, threshold: 0.6 });
+  films.forEach((f) => { io.observe(f); f.querySelector('video')!.addEventListener('click', (e) => { const v = e.currentTarget as HTMLVideoElement; v.paused ? joue(v) : v.pause(); }); });
+  const ouvre = (n: string) => {
+    const i = Math.max(0, films.findIndex((f) => f.dataset.film === n));
+    d.showModal(); document.documentElement.classList.add('visio-ouverte');
+    history.pushState({ visio: 1 }, '');
+    l.scrollTo({ top: films[i].offsetTop, behavior: 'instant' }); va(i); l.focus({ preventScroll: true });
+  };
+  const ferme = () => { if (history.state?.visio) history.back(); else d.close(); };
+  addEventListener('popstate', () => { if (d.open) d.close(); });
+  d.addEventListener('cancel', (e) => { e.preventDefault(); ferme(); });
+  d.addEventListener('close', () => { document.documentElement.classList.remove('visio-ouverte'); films.forEach((f) => f.querySelector('video')!.pause()); });
+  d.querySelector('[data-visio-x]')!.addEventListener('click', ferme);
+  const pas = (n: number) => films[ici + n]?.scrollIntoView({ behavior: doux() });
+  fl.forEach((b) => b.addEventListener('click', () => pas(+b.dataset.visioD!)));
+  d.addEventListener('keydown', (e) => { const n = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key]; if (n) { e.preventDefault(); pas(n); } });
+  document.querySelectorAll<HTMLElement>('[data-visio]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); ouvre(a.dataset.visio!);
+  }));
+</script>

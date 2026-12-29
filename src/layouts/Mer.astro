@@ -12,7 +12,7 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
   <head>
     <Head title={title} description={description} path={path} image={image} mer />
     <Schema items={schema} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('plonge');</script>
   </head>
   <body>
     <a class="saut" href="#contenu">Aller au contenu</a>
