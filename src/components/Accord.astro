@@ -1,0 +1,50 @@
+---
+/* Accord pour Microsoft Clarity : rien n'est chargé avant un clic sur « Accepter ».
+   Choix gardé 6 mois. Refus aussi simple que l'accord. Navigateur « ne pas suivre » = refus. */
+---
+<section class="accord" data-accord aria-label="Votre accord pour les cookies" data-nosnippet hidden>
+  <p><strong>Des cookies pour améliorer le site ?</strong> Microsoft Clarity enregistrerait vos clics et vos défilements. Choix modifiable en bas de page. <a href="/comptage-des-visites/#clarity">En savoir plus</a></p>
+  <div><button type="button" data-non>Refuser</button><button type="button" data-oui>Accepter</button></div>
+</section>
+<script>
+  const ID = '101gf9o33od', CLE = 'accord-clarity', DUREE = 180 * 864e5;
+  const w = window as any;
+  const boite = document.querySelector<HTMLElement>('[data-accord]')!;
+  const suiviRefuse = (navigator as any).globalPrivacyControl === true || navigator.doNotTrack === '1';
+  const lire = () => {
+    try { const c = JSON.parse(localStorage.getItem(CLE) || 'null'); return c && Date.now() - c.date < DUREE ? c.choix : null; } catch { return null; }
+  };
+  const garder = (choix: string) => { try { localStorage.setItem(CLE, JSON.stringify({ choix, date: Date.now() })); } catch {} };
+  const lancer = () => {
+    if (w.clarity) return;
+    w.clarity = function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+    w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.clarity.ms/tag/' + ID;
+    document.head.appendChild(s);
+  };
+  const effacer = () => {
+    const h = location.hostname, d = h.replace(/^www\./, '');
+    for (const n of ['_clck', '_clsk']) for (const o of ['', '; domain=' + h, '; domain=.' + h, '; domain=' + d, '; domain=.' + d]) document.cookie = n + '=; Max-Age=0; path=/' + o;
+  };
+  const etat = () => document.querySelectorAll('[data-accord-etat]').forEach((e) => {
+    e.textContent = suiviRefuse ? 'Votre navigateur demande à ne pas être suivi : Clarity ne se charge pas.' : lire() === 'oui' ? 'Vous avez accepté Clarity dans ce navigateur.' : 'Clarity n\'est pas chargé dans ce navigateur.';
+  });
+  const montrer = (oui: boolean) => { boite.hidden = !oui; document.documentElement.toggleAttribute('data-accord-ouvert', oui); };
+  let retour: HTMLElement | null = null;
+  const fermer = () => { montrer(false); etat(); retour?.focus(); retour = null; };
+
+  boite.querySelector('[data-oui]')!.addEventListener('click', () => { garder('oui'); lancer(); fermer(); });
+  boite.querySelector('[data-non]')!.addEventListener('click', () => {
+    const actif = !!w.clarity;
+    garder('non'); fermer();
+    if (actif) { w.clarity('consent', false); setTimeout(() => { effacer(); location.reload(); }, 400); } else effacer();
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-accord-ouvrir]').forEach((b) => {
+    b.hidden = suiviRefuse;
+    b.addEventListener('click', () => { retour = b; montrer(true); boite.querySelector('button')!.focus(); });
+  });
+  if (suiviRefuse || lire() !== 'oui') effacer(); // Clarity peut réécrire ses cookies en quittant la page
+  etat();
+  if (!suiviRefuse) { const c = lire(); if (c === 'oui') lancer(); else if (!c) montrer(true); }
+</script>

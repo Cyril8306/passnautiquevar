@@ -1,12 +1,21 @@
 ---
 import Mer from '../layouts/Mer.astro';
 ---
-<Mer title="Comptage des visites | Pass Nautique Var" description="Comment ce site compte ses visites sans cookie, et comment refuser d'être compté." path="/comptage-des-visites/">
+<Mer title="Visites et cookies | Pass Nautique Var" description="Comment ce site compte ses visites sans cookie, ce que Microsoft Clarity enregistre si vous l'acceptez, et comment refuser ou changer d'avis." path="/comptage-des-visites/">
   <section class="blanc" style="padding-top:7rem"><div class="large texte">
-    <h1>Comptage des visites</h1>
+    <h1>Visites et cookies</h1>
+    <p>Ce site utilise deux outils. Umami compte les visites, sans cookie. Microsoft Clarity ne se charge que si vous cliquez sur « Accepter ».</p>
+    <h2>Le comptage des visites, sans cookie</h2>
     <p>Pour savoir combien de personnes lisent chaque page, nous utilisons Umami, un outil de comptage installé sur notre propre serveur. Il ne dépose aucun cookie.</p>
   <p>Pour chaque page vue, il enregistre la page, le nom du site d’où vous venez, votre navigateur, votre système, votre type d’appareil, votre langue et une localisation approximative (pays, région, ville). Votre adresse IP est raccourcie avant d’arriver dans l’outil et n’est pas conservée. Pour ne pas compter deux fois la même personne, l’outil calcule un code à partir de l’adresse raccourcie et du navigateur. Ce code change chaque jour et diffère d’un site à l’autre : il ne permet pas de vous suivre.</p>
   <p>Ces chiffres servent uniquement à des statistiques globales, ne sont transmis à personne et sont effacés au bout de 25 mois. Base légale : notre intérêt légitime à savoir quelles pages sont utiles. Vous pouvez vous y opposer à tout moment avec le bouton ci-dessous. Rien n’est compté si votre navigateur demande à ne pas être suivi.</p>
   <choix-comptage></choix-comptage>
+  <h2 id="clarity">Microsoft Clarity, seulement avec votre accord</h2>
+  <p>Clarity nous montre comment les pages sont utilisées : clics, mouvements, défilements, pages vues et type d'appareil. Il peut rejouer une visite sous forme d'enregistrement. Ce que vous tapez dans les champs est masqué. Nous nous en servons pour repérer ce qui gêne la lecture et corriger le site.</p>
+  <p>Avec votre accord, Clarity dépose deux cookies sur ce site : <strong>_clck</strong> reconnaît votre navigateur d'une visite à l'autre, <strong>_clsk</strong> relie les pages d'une même visite. Microsoft peut aussi déposer ses propres cookies depuis ses domaines : CLID, ANONCHK, MR, MUID et SM. Microsoft indique que MUID sert notamment à la publicité et à la mesure d'audience. Nous signalons à Clarity que vous n'acceptez pas le stockage publicitaire.</p>
+  <p>Les données sont reçues par Microsoft et stockées sur ses serveurs Azure. Elles peuvent être transférées aux États-Unis, dans le cadre de clauses contractuelles types. Les enregistrements sont gardés 30 jours, ou 9 mois si nous les marquons. Les cartes de clics sont gardées 9 mois. Pour en savoir plus : <a href="https://privacy.microsoft.com/fr-fr/privacystatement" rel="noopener">déclaration de confidentialité de Microsoft</a>.</p>
+  <p>La base légale est votre consentement. Refuser ne change rien à l'utilisation du site. Votre choix est gardé 6 mois dans votre navigateur, puis nous vous reposons la question. Vous pouvez le modifier à tout moment, ici ou en bas de chaque page.</p>
+  <p data-accord-etat role="status"></p>
+  <button class="cookies-b" type="button" data-accord-ouvrir hidden>Gérer mes cookies</button>
   </div></section>
 </Mer>

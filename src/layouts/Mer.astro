@@ -3,6 +3,7 @@ import '../styles/mer.css';
 import Head from '../components/Head.astro';
 import Schema from '../components/Schema.astro';
 import Assistant from '../components/Assistant.astro';
+import Accord from '../components/Accord.astro';
 import { site } from '../data/site';
 interface Props { title: string; description: string; path?: string; image?: string; schema?: Record<string, unknown>[]; }
 const { title, description, path = '', image, schema = [] } = Astro.props;
@@ -46,13 +47,15 @@ const { title, description, path = '', image, schema = [] } = Astro.props;
           <a href="/faq/">FAQ</a>
           <a href="/nous-trouver/">Nous trouver</a>
           <a href="/qui-sommes-nous/">Qui sommes-nous</a>
-          <a href="/comptage-des-visites/">Comptage des visites</a>
+          <a href="/comptage-des-visites/">Visites et cookies</a>
+          <button type="button" data-accord-ouvrir hidden>Gérer mes cookies</button>
         </nav>
         <p>{site.place}, {site.street}, {site.postal} {site.town}.<br />{site.hoursHuman}. <a href={`tel:${site.phoneIntl}`}>{site.phone}</a>, <a href={`mailto:${site.email}`}>{site.email}</a></p>
         {site.regiondo && <p>Les boutons « Réserver en ligne » mènent à Regiondo. Ce sont des liens partenaires, qui peuvent nous rapporter une commission.</p>}
       </div>
     </footer>
     <Assistant />
+    <Accord />
     <script>
       const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
       let fige = !!calme;

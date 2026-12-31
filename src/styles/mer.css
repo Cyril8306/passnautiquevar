@@ -524,3 +524,18 @@ html:not(.js) .lire { display: none; }
 .fild p { margin: 0; }
 @media (max-width: 560px) { .fild li { grid-template-columns: 1fr; } .tab :is(th, td) { padding: .6rem .65rem; } .tab table { font-size: .92rem; } }
 @media (max-width: 480px) { .bulle { transition: opacity .2s, visibility .2s; } .barre:not(.pleine) ~ .bulle { opacity: 0; visibility: hidden; } }
+
+/* Accord Clarity : deux boutons identiques, refuser est aussi simple qu'accepter */
+.accord { position: fixed; left: 1rem; right: 13rem; bottom: 1rem; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; max-width: 1000px; padding: .5rem .6rem .5rem 1.1rem; border-radius: var(--r); background: #fff; color: var(--nuit); box-shadow: 0 6px 24px rgba(6, 40, 61, .4); }
+.accord p { margin: 0; font-size: .86rem; line-height: 1.35; }
+.accord div { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.accord button { min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--nuit); border-radius: 99px; background: #fff; color: var(--nuit); font: 700 .95rem/1 var(--x); cursor: pointer; }
+.accord button:hover { background: var(--nuit); color: #fff; }
+.pied nav button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cookies-b { min-height: 44px; padding: .6rem 1.1rem; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 960px) {
+  .accord { display: block; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); padding: .75rem .9rem .9rem; }
+  .accord p { margin-bottom: .6rem; }
+  html[data-accord-ouvert] .bulle { display: none; }
+}
+@media print { .accord { display: none !important; } }
